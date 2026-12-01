@@ -1,0 +1,47 @@
+# Roadmap — Loot Ledger
+
+Legenda: 👤 = ação do Matheus · 🤖 = ação do Claude · ✅ = feito
+
+## Etapa 0 — Fundação (concluída)
+- ✅ Plano e decisões de produto (`docs/PLANO.md`)
+- ✅ Mockup no Figma (8 telas, paleta azul/amarelo, marca Loot Ledger)
+- ✅ Repositório GitHub + Supabase `hunt-inteligence` (sa-east-1, Free)
+
+## Etapa 1 — Desbloqueios (👤, antes de codar as features)
+1. 👤 Aprovar o mockup (ou listar ajustes finais).
+2. 👤 Enviar 2–3 logs reais do Hunt Analyser (pode anonimizar) — base do parser e dos testes.
+3. 👤 Enviar a URL de uma página de personagem do RubinOT — base do scraper.
+4. 👤 Criar app no Discord Developer Portal e colar Client ID/Secret no painel do Supabase
+   (Authentication → Providers → Discord). O secret nunca passa pelo chat; o Claude informa a Redirect URL.
+5. 👤 (Opcional) Sprites oficiais em `public/sprites/` e renomear o repo para `loot-ledger`.
+
+## Etapa 2 — Scaffold (🤖) · Marco M1: site no ar na Vercel
+1. Next.js (App Router) + TypeScript + Tailwind + shadcn/ui, tokens do Figma, shell (sidebar/tab bar).
+2. Páginas vazias: landing, onboarding, dashboard, importar, evolução, guia, termos/privacidade.
+3. Lint, typecheck e testes (Vitest) + GitHub Actions.
+4. Projeto na Vercel ligado ao repo; env vars do Supabase (URL + publishable key).
+
+## Etapa 3 — Login e banco (🤖) · Marco M2: entrar com Discord
+1. Supabase Auth com Discord, callback, middleware protegendo rotas.
+2. Migrations: profiles, characters, character_snapshots, hunts, hunt_monsters, hunt_items, spots + RLS.
+3. Revisão com os advisors de segurança do Supabase.
+
+## Etapa 4 — Importar hunt + Dashboard (🤖) · Marco M3: MVP utilizável
+1. Parser do Hunt Analyser (módulo puro + testes com os logs reais).
+2. Tela de importação com prévia, validação e dedupe por hash.
+3. Dashboard: KPIs, XP/h por sessão, top monstros, últimas hunts.
+
+## Etapa 5 — Personagem e evolução (🤖)
+1. Scraper RubinOT (após checar termos/robots), com cache e rate limit; fallback manual.
+2. Cron diário na Vercel (Hobby permite 1x/dia) gravando snapshots.
+3. Tela de evolução: gráfico de level, marcos, XP por semana.
+
+## Etapa 6 — Guia de hunts e builds (🤖) · Marco M4: beta fechado
+1. View agregada por spot × vocação × faixa de level (mediana XP/h e lucro/h).
+2. Só exibir com mínimo de amostras; selo de confiança; remoção de outliers.
+3. Build sugerida a partir do set informado no onboarding.
+
+## Etapa 7 — Lançamento
+1. 🤖 Mobile, SEO, páginas legais (LGPD), anti-abuso.
+2. 👤 Beta com amigos/guild, coletar feedback.
+3. 👤 Domínio próprio (opcional) e divulgação na comunidade RubinOT.
