@@ -27,9 +27,9 @@ Legenda: 👤 = ação do Matheus · 🤖 = ação do Claude · ✅ = feito
 3. ✅ Revisão com os advisors de segurança do Supabase.
 
 ## Etapa 4 — Importar hunt + Dashboard (🤖) · Marco M3: MVP utilizável
-1. Parser do Hunt Analyser (módulo puro + testes com os logs reais).
-2. Tela de importação com prévia, validação e dedupe por hash.
-3. Dashboard: KPIs, XP/h por sessão, top monstros, últimas hunts.
+1. ✅ Parser do Hunt Analyser (módulo puro + testes). ⚠️ Testado com exemplos no formato padrão do Tibia; falta validar com logs reais do RubinOT.
+2. ✅ Tela de importação com prévia ao vivo, validação, dedupe por hash e detecção automática do spot pelos monstros.
+3. ✅ Dashboard: KPIs, XP/h por sessão, top monstros, últimas hunts.
 
 ## Etapa 5 — Personagem e evolução (🤖)
 1. Scraper RubinOT (após checar termos/robots), com cache e rate limit; fallback manual.
