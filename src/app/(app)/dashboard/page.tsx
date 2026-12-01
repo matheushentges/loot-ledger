@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import Link from "next/link";
 import { Suspense } from "react";
 import { ButtonLink, Card, EmptyState, PageHeader } from "@/components/ui";
 import { getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
@@ -110,7 +111,7 @@ async function DashboardContent() {
                       ? new Date(h.started_at).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" })
                       : "—"}
                   </td>
-                  <td className="font-medium">{h.spot?.name ?? <span className="text-faint">não detectado</span>}</td>
+                  <td className="font-medium">{h.spot ? <Link href={`/guia/${h.spot.slug}`} className="hover:text-yellow hover:underline">{h.spot.name}</Link> : <span className="text-faint">não detectado</span>}</td>
                   <td className="font-mono">{formatDuration(h.duration_seconds)}</td>
                   <td className="font-mono">{formatCompact(perHour(h.raw_xp ?? h.xp, h.duration_seconds))}</td>
                   <td className={`font-mono ${(h.balance ?? 0) < 0 ? "text-negative" : ""}`}>{formatCompact(perHour(h.balance, h.duration_seconds))}</td>

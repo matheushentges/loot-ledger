@@ -47,6 +47,9 @@ export async function saveHunt(_prev: ImportState, form: FormData): Promise<Impo
     spotId = spot?.id ?? null;
   }
 
+  const { data: character } = await supabase.from("characters").select("vocation, level").eq("id", characterId).maybeSingle();
+  if (!character) return { error: "Personagem não encontrado." };
+
   const logHash = createHash("sha256").update(normalizeForHash(log)).digest("hex");
   const { data: hunt, error } = await supabase
     .from("hunts")
@@ -54,6 +57,8 @@ export async function saveHunt(_prev: ImportState, form: FormData): Promise<Impo
       user_id: user.id,
       character_id: characterId,
       spot_id: spotId,
+      char_vocation: character.vocation,
+      char_level: character.level,
       started_at: h.startLocal ? localToIso(h.startLocal, tzOffset) : new Date().toISOString(),
       duration_seconds: h.durationSeconds,
       raw_xp: h.rawXp,

@@ -41,9 +41,13 @@ O site do RubinOT bloqueia acesso automatizado (desafio do Cloudflare em todas a
 5. 👤 Pedir à staff do RubinOT um acesso oficial (API/webservice) para sincronizar level automaticamente.
 
 ## Etapa 6 — Guia de hunts e builds (🤖) · Marco M4: beta fechado
-1. View agregada por spot × vocação × faixa de level (mediana XP/h e lucro/h).
-2. Só exibir com mínimo de amostras; selo de confiança; remoção de outliers.
-3. Build sugerida a partir do set informado no onboarding.
+1. ✅ Funções agregadas no banco (`community_spot_stats`, `community_spot_sets`): medianas de XP/h e lucro/h por
+   spot × vocação × faixa de level, só com ≥ 3 jogadores e ≥ 5 hunts; nunca expõem dados individuais.
+2. ✅ Guia com filtros (vocação, level, objetivo), padrão = personagem do usuário; comunidade primeiro, depois TibiaWiki;
+   selo de confiança Baixa/Média/Alta. Monk usa o menor level recomendado entre as vocações.
+3. ✅ Página de cada spot (`/guia/[slug]`): dados do TibiaWiki, medianas por vocação e sets mais usados por quem
+   vai bem (≥ 3 jogadores acima da mediana).
+4. ℹ️ O ranking da comunidade só aparece quando houver hunts suficientes de jogadores diferentes.
 
 ## Etapa 6.5 — Rotas de hunt (🤖) · conteúdo próprio, sem copiar outros sites
 Decisões: rotas criadas pela comunidade com curadoria do admin; mapa base do

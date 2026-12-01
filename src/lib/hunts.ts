@@ -11,7 +11,7 @@ export type HuntRow = {
   loot: number | null;
   supplies: number | null;
   damage: number | null;
-  spot: { name: string } | null;
+  spot: { name: string; slug: string } | null;
 };
 
 export type DashboardData = {
@@ -26,7 +26,7 @@ export async function getDashboard(characterId: string, days = 30): Promise<Dash
   const since = new Date(Date.now() - days * 86_400_000).toISOString();
   const { data } = await supabase
     .from("hunts")
-    .select("id, started_at, duration_seconds, raw_xp, xp, balance, loot, supplies, damage, spot:spots(name)")
+    .select("id, started_at, duration_seconds, raw_xp, xp, balance, loot, supplies, damage, spot:spots(name, slug)")
     .eq("character_id", characterId)
     .gte("started_at", since)
     .order("started_at", { ascending: false })
