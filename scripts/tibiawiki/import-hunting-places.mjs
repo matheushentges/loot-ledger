@@ -42,6 +42,7 @@ async function listCategory() {
 }
 
 // ---------- parsing ----------
+/** @param {string} text @returns {{ fields: Record<string, string>, end: number } | null} */
 export function parseInfobox(text) {
   const start = text.indexOf('{{Infobox Hunt');
   if (start === -1) return null;

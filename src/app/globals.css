@@ -1,0 +1,37 @@
+@import "tailwindcss";
+
+/* Tokens espelhados das variáveis do Figma (coleção "Tokens"). */
+@theme {
+  --color-ink: #070b17; /* bg/base */
+  --color-surface: #0e1528; /* bg/surface */
+  --color-raised: #16203a; /* bg/raised */
+  --color-line: #1e2a4a; /* border/default */
+  --color-line-strong: #2f4272; /* border/strong */
+  --color-yellow: #facc15; /* brand/yellow */
+  --color-blue: #2563eb; /* brand/blue */
+  --color-blue-soft: #13244f; /* brand/blue-soft */
+  --color-fg: #eef3ff; /* text/primary */
+  --color-muted: #9aa8c7; /* text/muted */
+  --color-faint: #66769b; /* text/faint */
+  --color-positive: #4ade80;
+  --color-negative: #f87171;
+  --color-info: #60a5fa;
+  --color-discord: #5865f2;
+
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  --font-mono: var(--font-jetbrains), ui-monospace, monospace;
+  --font-display: var(--font-cinzel), serif;
+}
+
+html {
+  color-scheme: dark;
+}
+
+body {
+  background: var(--color-ink);
+  color: var(--color-fg);
+}
+
+.pixelated {
+  image-rendering: pixelated;
+}
