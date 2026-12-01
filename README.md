@@ -1,9 +1,11 @@
-# Tibia Hunt Intel
+# Loot Ledger
 
 Plataforma web (pt-BR) para jogadores de RubinOT: análise de hunts a partir do Hunt Analyser do jogo,
 evolução do personagem e guia de hunts/builds por vocação, level e set.
 
-**Status:** planejamento e mockup. Código ainda não iniciado.
+**Status:** mockup aprovado em partes; scaffold do app a seguir.
+
+![Loot Ledger](public/brand/logo-mark.svg)
 
 ## Stack planejada
 Next.js (App Router) + TypeScript + Tailwind · Supabase (Auth com Discord, Postgres + RLS) · Vercel.
