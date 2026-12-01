@@ -41,6 +41,18 @@ Legenda: 👤 = ação do Matheus · 🤖 = ação do Claude · ✅ = feito
 2. Só exibir com mínimo de amostras; selo de confiança; remoção de outliers.
 3. Build sugerida a partir do set informado no onboarding.
 
+## Etapa 6.5 — Rotas de hunt (🤖) · conteúdo próprio, sem copiar outros sites
+Decisões: rotas criadas pela comunidade com curadoria do admin; mapa base do
+[tibia-map-data](https://github.com/tibiamaps/tibia-map-data) (README libera uso em outros projetos; creditar tibiamaps.io;
+imagens do mapa © CipSoft). 👤 Confirmar se o mapa do RubinOT é igual ao do Tibia global.
+1. Pré-processar os PNGs de cada andar (00–15) em tiles; viewer com Leaflet (`CRS.Simple`) e troca de andar.
+2. Banco: `routes` (spot, autor, status rascunho/pendente/publicada, vocações, faixa de level, requisitos, supplies, dicas),
+   `route_waypoints` (ordem, x, y, z, tipo: andar/escada/corda/buraco, nota), `route_pois` (respawn, NPC, depot, safe spot, lure),
+   `route_votes`. RLS: autor edita rascunho; só admin publica.
+3. Editor: clicar no mapa para criar waypoints e POIs por andar; setas de direção e marcação de troca de andar.
+4. Página da rota: trajeto por andar, requisitos e dicas, POIs e XP/h e lucro/h medianos das hunts importadas no spot.
+5. Fila de moderação para o admin e votos/comentários.
+
 ## Etapa 7 — Lançamento
 1. 🤖 Mobile, SEO, páginas legais (LGPD), anti-abuso.
 2. 👤 Beta com amigos/guild, coletar feedback.
