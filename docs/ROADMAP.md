@@ -16,10 +16,10 @@ Legenda: 👤 = ação do Matheus · 🤖 = ação do Claude · ✅ = feito
 5. 👤 (Opcional) Sprites oficiais em `public/sprites/` e renomear o repo para `loot-ledger`.
 
 ## Etapa 2 — Scaffold (🤖) · Marco M1: site no ar na Vercel
-1. Next.js (App Router) + TypeScript + Tailwind + shadcn/ui, tokens do Figma, shell (sidebar/tab bar).
-2. Páginas vazias: landing, onboarding, dashboard, importar, evolução, guia, termos/privacidade.
-3. Lint, typecheck e testes (Vitest) + GitHub Actions.
-4. Projeto na Vercel ligado ao repo; env vars do Supabase (URL + publishable key).
+1. ✅ Next.js (App Router) + TypeScript + Tailwind + Tailwind v4, tokens do Figma, shell (sidebar/tab bar).
+2. ✅ Páginas vazias: landing, onboarding, dashboard, importar, evolução, guia, termos/privacidade.
+3. ✅ Lint, typecheck e testes (Vitest) + GitHub Actions.
+4. ✅ Projeto na Vercel ligado ao repo; env vars do Supabase (URL + publishable key).
 
 ## Etapa 3 — Login e banco (🤖) · Marco M2: entrar com Discord
 1. Supabase Auth com Discord, callback, middleware protegendo rotas.
