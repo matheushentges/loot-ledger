@@ -45,6 +45,9 @@ Legenda: 👤 = ação do Matheus · 🤖 = ação do Claude · ✅ = feito
 Decisões: rotas criadas pela comunidade com curadoria do admin; mapa base do
 [tibia-map-data](https://github.com/tibiamaps/tibia-map-data) (README libera uso em outros projetos; creditar tibiamaps.io;
 imagens do mapa © CipSoft). 👤 Confirmar se o mapa do RubinOT é igual ao do Tibia global.
+0. ✅ Importador do TibiaWiki (`scripts/tibiawiki/import-hunting-places.mjs`) via API oficial, licença CC-BY-SA:
+   444 hunting places com cidade, coordenadas (288), level/skill por vocação, nota de XP/loot, melhores loots e
+   criaturas por andar em `data/tibiawiki/hunting-places.json`. Próximo: carregar na tabela `spots` e exibir crédito/link.
 1. Pré-processar os PNGs de cada andar (00–15) em tiles; viewer com Leaflet (`CRS.Simple`) e troca de andar.
 2. Banco: `routes` (spot, autor, status rascunho/pendente/publicada, vocações, faixa de level, requisitos, supplies, dicas),
    `route_waypoints` (ordem, x, y, z, tipo: andar/escada/corda/buraco, nota), `route_pois` (respawn, NPC, depot, safe spot, lure),
