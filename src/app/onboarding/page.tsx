@@ -1,23 +1,11 @@
 import type { Metadata } from "next";
 import { LogoMark } from "@/components/brand/pixel-art";
 import { Wordmark } from "@/components/shell/app-shell";
+import { OnboardingForm } from "./onboarding-form";
 
 export const metadata: Metadata = { title: "Cadastrar personagem" };
 
 const STEPS = ["Conta Discord", "Personagem", "Primeira hunt"];
-
-function Field({ label, placeholder }: { label: string; placeholder: string }) {
-  return (
-    <label className="flex flex-1 flex-col gap-1.5 text-[13px] font-medium text-muted">
-      {label}
-      <input
-        disabled
-        placeholder={placeholder}
-        className="rounded-lg border border-line-strong bg-ink px-3.5 py-3 text-sm text-fg placeholder:text-faint"
-      />
-    </label>
-  );
-}
 
 export default function OnboardingPage() {
   return (
@@ -45,14 +33,7 @@ export default function OnboardingPage() {
         <p className="text-sm leading-relaxed text-muted">
           Buscamos level e vocação pelo nome no RubinOT. Você informa o set que está usando para refinar as recomendações.
         </p>
-        <Field label="Nome do personagem" placeholder="Ex.: Sir Valdemar" />
-        <div className="flex flex-col gap-3 sm:flex-row">
-          <Field label="Set equipado" placeholder="Ex.: Soul War (completo)" />
-          <Field label="Objetivo principal" placeholder="Mais XP/h" />
-        </div>
-        <button type="button" disabled className="rounded-lg bg-yellow py-3.5 text-sm font-semibold text-ink opacity-60">
-          Disponível após o login com Discord
-        </button>
+        <OnboardingForm />
       </section>
     </div>
   );

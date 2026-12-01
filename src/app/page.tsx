@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LogoMark } from "@/components/brand/pixel-art";
 import { Wordmark } from "@/components/shell/app-shell";
 import { Chip } from "@/components/ui";
+import { DiscordLoginButton } from "@/components/auth/discord-login-button";
 
 const FEATURES = [
   "Importação em segundos, sem baixar nada",
@@ -49,16 +50,9 @@ export default function LandingPage() {
         <div className="flex flex-col gap-5 rounded-2xl border border-line-strong bg-surface p-8">
           <h2 className="text-[22px] font-bold">Entrar na plataforma</h2>
           <p className="text-sm leading-relaxed text-muted">Use sua conta do Discord. Sem senha para criar ou lembrar.</p>
-          <button
-            type="button"
-            disabled
-            className="rounded-[10px] bg-discord py-3.5 text-[15px] font-semibold text-white opacity-60"
-            title="O login com Discord entra na próxima etapa"
-          >
-            Continuar com Discord (em breve)
-          </button>
-          <Link href="/dashboard" className="text-center text-sm font-medium text-yellow hover:underline">
-            Ver prévia do painel
+          <DiscordLoginButton />
+          <Link href="/guia" className="text-center text-sm font-medium text-yellow hover:underline">
+            Explorar o guia de hunts sem login
           </Link>
           <p className="text-xs leading-relaxed text-faint">
             Ao continuar você aceita os{" "}

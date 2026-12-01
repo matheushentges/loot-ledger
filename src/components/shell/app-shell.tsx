@@ -2,6 +2,7 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { LogoMark } from "@/components/brand/pixel-art";
 import { SidebarLinks, TabBarLinks } from "./nav-links";
+import { UserPanel } from "./user-panel";
 
 export function Wordmark({ size = 15 }: { size?: number }) {
   return (
@@ -23,13 +24,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <SidebarLinks />
         </Suspense>
         <div className="flex-1" />
-        <div className="rounded-xl border border-line bg-raised p-3.5">
-          <p className="text-[10px] font-semibold tracking-[0.08em] text-faint">PERSONAGEM ATIVO</p>
-          <p className="mt-1.5 text-sm font-semibold">Nenhum personagem</p>
-          <Link href="/onboarding" className="text-xs text-muted underline-offset-2 hover:text-yellow hover:underline">
-            Cadastrar personagem
-          </Link>
-        </div>
+        <Suspense fallback={<div className="h-28 animate-pulse rounded-xl bg-raised" />}>
+          <UserPanel />
+        </Suspense>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">

@@ -22,9 +22,9 @@ Legenda: 👤 = ação do Matheus · 🤖 = ação do Claude · ✅ = feito
 4. ✅ Projeto na Vercel ligado ao repo; env vars do Supabase (URL + publishable key).
 
 ## Etapa 3 — Login e banco (🤖) · Marco M2: entrar com Discord
-1. Supabase Auth com Discord, callback, middleware protegendo rotas.
-2. Migrations: profiles, characters, character_snapshots, hunts, hunt_monsters, hunt_items, spots + RLS.
-3. Revisão com os advisors de segurança do Supabase.
+1. ✅ Supabase Auth com Discord, callback, proxy protegendo rotas; cadastro manual de personagem.
+2. ✅ Migrations: profiles, characters, character_snapshots, hunts, hunt_monsters, hunt_items, spots + RLS; 444 spots carregados do TibiaWiki.
+3. ✅ Revisão com os advisors de segurança do Supabase.
 
 ## Etapa 4 — Importar hunt + Dashboard (🤖) · Marco M3: MVP utilizável
 1. Parser do Hunt Analyser (módulo puro + testes com os logs reais).
