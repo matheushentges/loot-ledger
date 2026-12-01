@@ -32,9 +32,13 @@ Legenda: 👤 = ação do Matheus · 🤖 = ação do Claude · ✅ = feito
 3. ✅ Dashboard: KPIs, XP/h por sessão, top monstros, últimas hunts.
 
 ## Etapa 5 — Personagem e evolução (🤖)
-1. Scraper RubinOT (após checar termos/robots), com cache e rate limit; fallback manual.
-2. Cron diário na Vercel (Hobby permite 1x/dia) gravando snapshots.
-3. Tela de evolução: gráfico de level, marcos, XP por semana.
+O site do RubinOT bloqueia acesso automatizado (desafio do Cloudflare em todas as páginas; `robots.txt` proíbe
+`/api/` e `/webservices/`). Por isso não há scraper: a evolução é estimada sem depender do site deles.
+1. ✅ Fórmula oficial de XP do Tibia (`src/lib/tibia-exp.ts`) com testes.
+2. ✅ Linha do tempo: snapshot do level informado + XP das hunts importadas → level estimado, % e level ups.
+3. ✅ Tela de evolução: level atual, XP 30d, média/dia, dias até o próximo level, gráfico, marcos e XP por semana.
+4. ✅ Correção manual do level (gera novo snapshot).
+5. 👤 Pedir à staff do RubinOT um acesso oficial (API/webservice) para sincronizar level automaticamente.
 
 ## Etapa 6 — Guia de hunts e builds (🤖) · Marco M4: beta fechado
 1. View agregada por spot × vocação × faixa de level (mediana XP/h e lucro/h).

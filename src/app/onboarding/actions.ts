@@ -2,6 +2,7 @@
 
 import { redirect } from "next/navigation";
 import { createClient } from "@/lib/supabase/server";
+import { expForLevel } from "@/lib/tibia-exp";
 
 export type OnboardingState = { error?: string };
 
@@ -37,6 +38,6 @@ export async function createCharacter(_prev: OnboardingState, form: FormData): P
     return { error: "Não foi possível salvar. Tente de novo." };
   }
 
-  await supabase.from("character_snapshots").insert({ character_id: character.id, level });
+  await supabase.from("character_snapshots").insert({ character_id: character.id, level, experience: expForLevel(level) });
   redirect("/dashboard");
 }
