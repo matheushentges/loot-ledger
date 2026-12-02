@@ -88,6 +88,10 @@ export function parseHuntLog(input: string): ParseResult {
   if (rawXp == null && xp == null && loot == null) {
     return { ok: false, error: "Não reconheci o formato. Copie pelo botão de copiar do Hunt Analyser e cole aqui sem editar." };
   }
+  // Valores fora da realidade distorcem as médias da comunidade: recusamos em vez de salvar.
+  if (durationSeconds > 24 * 3600) return { ok: false, error: "Sessões com mais de 24h não são aceitas. Divida a hunt em sessões menores." };
+  const xpPerHour = ((xp ?? rawXp ?? 0) * 3600) / durationSeconds;
+  if (xpPerHour > 100_000_000) return { ok: false, error: "XP/h acima de 100M parece um erro no log. Confira o texto colado." };
   if (balance == null && loot != null && supplies != null) {
     balance = loot - supplies;
     warnings.push("Balance calculado a partir de Loot − Supplies.");

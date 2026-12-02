@@ -66,6 +66,10 @@ imagens do mapa © CipSoft). 👤 Confirmar se o mapa do RubinOT é igual ao do 
 6. Próximo: comentários nas rotas.
 
 ## Etapa 7 — Lançamento
-1. 🤖 Mobile, SEO, páginas legais (LGPD), anti-abuso.
-2. 👤 Beta com amigos/guild, coletar feedback.
-3. 👤 Domínio próprio (opcional) e divulgação na comunidade RubinOT.
+1. ✅ Menu da conta no celular (rotas, personagens, meus dados, moderação, sair).
+2. ✅ LGPD: termos e política de privacidade completos (controlador Matheus Hentges, contato via issues do GitHub);
+   página "Meus dados" com exportação em JSON e exclusão da conta pelo próprio usuário.
+3. ✅ Anti-abuso: limites no banco (60 hunts/hora, 10 rotas/dia) e recusa de sessões > 24h ou XP/h > 100M.
+4. ✅ SEO: robots.txt, sitemap.xml (páginas públicas + 444 spots) e metadados Open Graph.
+5. 👤 Beta com amigos/guild, coletar feedback e logs reais do Hunt Analyser do RubinOT.
+6. 👤 Domínio próprio (opcional; atualizar `NEXT_PUBLIC_SITE_URL` e as URLs do Supabase/Discord) e divulgação.

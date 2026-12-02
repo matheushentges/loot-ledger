@@ -1,6 +1,7 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { LogoMark } from "@/components/brand/pixel-art";
+import { MobileUserMenu } from "./mobile-user-menu";
 import { SidebarLinks, TabBarLinks } from "./nav-links";
 import { UserPanel } from "./user-panel";
 
@@ -32,7 +33,12 @@ export function AppShell({ children }: { children: ReactNode }) {
       <div className="flex min-w-0 flex-1 flex-col">
         <header className="flex items-center gap-2.5 px-5 py-4 md:hidden">
           <LogoMark size={26} />
-          <Wordmark size={14} />
+          <span className="flex-1">
+            <Wordmark size={14} />
+          </span>
+          <Suspense fallback={<div className="size-[30px] rounded-full bg-raised" />}>
+            <MobileUserMenu />
+          </Suspense>
         </header>
         <main className="flex-1 px-5 pb-28 pt-2 md:px-8 md:py-7">{children}</main>
       </div>

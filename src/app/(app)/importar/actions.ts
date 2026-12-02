@@ -76,6 +76,7 @@ export async function saveHunt(_prev: ImportState, form: FormData): Promise<Impo
 
   if (error) {
     if (error.code === "23505") return { error: "Essa hunt já foi importada." };
+    if (error.message?.includes("RATE_LIMIT")) return { error: "Você atingiu o limite de 60 hunts por hora. Tente de novo mais tarde." };
     return { error: "Não foi possível salvar a hunt. Confira se o personagem é seu e tente de novo." };
   }
 

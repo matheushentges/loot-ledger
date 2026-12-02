@@ -43,7 +43,7 @@ export async function UserPanel() {
         )}
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13px] font-medium">{user.username}</p>
-          <p className="text-[11px] text-muted">via Discord</p>
+          <Link href="/conta" className="text-[11px] text-muted hover:text-yellow hover:underline">Meus dados</Link>
         </div>
         <form action="/auth/signout" method="post">
           <button type="submit" className="text-[11px] text-muted hover:text-negative">

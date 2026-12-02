@@ -76,6 +76,7 @@ export async function saveRoute(_prev: RouteFormState, form: FormData): Promise<
     ]);
   } else {
     const { data, error } = await supabase.from("routes").insert({ ...fields, author_id: user.id }).select("id").single();
+    if (error?.message?.includes("RATE_LIMIT")) return { error: "Você atingiu o limite de 10 rotas por dia. Tente de novo amanhã." };
     if (error || !data) return { error: "Não foi possível criar a rota. Tente de novo." };
     routeId = data.id as string;
   }

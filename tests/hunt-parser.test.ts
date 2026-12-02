@@ -63,6 +63,15 @@ describe("parseHuntLog", () => {
     expect(parseHuntLog("Session: 01:00h\nqualquer coisa").ok).toBe(false);
   });
 
+  it("recusa sessões maiores que 24h e XP/h absurdo", () => {
+    const longa = parseHuntLog("Session: 25:00h\nRaw XP Gain: 1,000");
+    expect(longa.ok).toBe(false);
+    if (!longa.ok) expect(longa.error).toMatch(/24h/);
+    const absurdo = parseHuntLog("Session: 01:00h\nRaw XP Gain: 500,000,000");
+    expect(absurdo.ok).toBe(false);
+    if (!absurdo.ok) expect(absurdo.error).toMatch(/100M/);
+  });
+
   it("identifica o Party Hunt Analyser e explica", () => {
     const r = parseHuntLog("Session data: From 2025-11-28, 21:04:12 to 2025-11-28, 22:04:12\nSession: 01:00h\nLoot Type: Market\nLoot: 10");
     expect(r.ok).toBe(false);
