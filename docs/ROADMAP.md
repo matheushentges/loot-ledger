@@ -55,14 +55,15 @@ Decisões: rotas criadas pela comunidade com curadoria do admin; mapa base do
 imagens do mapa © CipSoft). 👤 Confirmar se o mapa do RubinOT é igual ao do Tibia global.
 0. ✅ Importador do TibiaWiki (`scripts/tibiawiki/import-hunting-places.mjs`) via API oficial, licença CC-BY-SA:
    444 hunting places com cidade, coordenadas (288), level/skill por vocação, nota de XP/loot, melhores loots e
-   criaturas por andar em `data/tibiawiki/hunting-places.json`. Próximo: carregar na tabela `spots` e exibir crédito/link.
-1. Pré-processar os PNGs de cada andar (00–15) em tiles; viewer com Leaflet (`CRS.Simple`) e troca de andar.
-2. Banco: `routes` (spot, autor, status rascunho/pendente/publicada, vocações, faixa de level, requisitos, supplies, dicas),
-   `route_waypoints` (ordem, x, y, z, tipo: andar/escada/corda/buraco, nota), `route_pois` (respawn, NPC, depot, safe spot, lure),
-   `route_votes`. RLS: autor edita rascunho; só admin publica.
-3. Editor: clicar no mapa para criar waypoints e POIs por andar; setas de direção e marcação de troca de andar.
-4. Página da rota: trajeto por andar, requisitos e dicas, POIs e XP/h e lucro/h medianos das hunts importadas no spot.
-5. Fila de moderação para o admin e votos/comentários.
+   criaturas por andar em `data/tibiawiki/hunting-places.json`, carregados na tabela `spots`.
+1. ✅ Mapa com Leaflet (`CRS.Simple`) sobrepondo o PNG inteiro de cada andar (2560×2048, 1 px = 1 sqm), sem tiles;
+   troca de andar e créditos tibiamaps.io / CipSoft.
+2. ✅ Banco: `routes`, `route_points`, `route_pois`, `route_votes` com RLS (autor edita antes de publicar e nunca
+   publica; só admin publica; placar por trigger; quem votou não é exposto). Testado com usuários falsos.
+3. ✅ Editor: clicar no mapa para criar o trajeto e os pontos de interesse por andar, com tipos de troca de andar.
+4. ✅ Página da rota: trajeto por andar, requisitos, supplies, dicas, POIs, votos e medianas da comunidade do spot.
+5. ✅ Fila de moderação para o admin; rotas listadas na página de cada spot.
+6. Próximo: comentários nas rotas.
 
 ## Etapa 7 — Lançamento
 1. 🤖 Mobile, SEO, páginas legais (LGPD), anti-abuso.

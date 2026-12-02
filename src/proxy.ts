@@ -26,7 +26,12 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
-  if (!user && PROTECTED.some((p) => path === p || path.startsWith(`${p}/`))) {
+  const needsLogin =
+    PROTECTED.some((p) => path === p || path.startsWith(`${p}/`)) ||
+    path === "/rotas/nova" ||
+    path === "/rotas/moderacao" ||
+    /^\/rotas\/[^/]+\/editar$/.test(path);
+  if (!user && needsLogin) {
     const url = request.nextUrl.clone();
     url.pathname = "/";
     url.search = `?next=${encodeURIComponent(path)}`;

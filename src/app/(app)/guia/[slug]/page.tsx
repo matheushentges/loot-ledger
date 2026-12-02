@@ -5,6 +5,7 @@ import { Suspense } from "react";
 import { Card, Chip, PageHeader, Stars } from "@/components/ui";
 import { VOCATION_LABEL } from "@/lib/auth";
 import { getSpotCommunity } from "@/lib/community";
+import { getPublishedRoutes } from "@/lib/route-data";
 import { confidence, VOCATIONS } from "@/lib/guide";
 import { formatCompact } from "@/lib/hunt-parser";
 import { spotSlug } from "@/lib/spot-match";
@@ -61,6 +62,27 @@ async function Community({ slug }: { slug: string }) {
   );
 }
 
+async function SpotRoutes({ slug }: { slug: string }) {
+  const routes = await getPublishedRoutes({ spotSlug: slug, limit: 10 });
+  return (
+    <div className="flex flex-col gap-2">
+      {routes.length === 0 ? (
+        <p className="text-sm text-muted">Nenhuma rota publicada para este spot ainda.</p>
+      ) : (
+        <ul className="flex flex-col divide-y divide-line">
+          {routes.map((r) => (
+            <li key={r.id} className="flex items-center gap-3 py-2 text-sm">
+              <Link href={`/rotas/${r.id}`} className="flex-1 font-medium hover:text-yellow hover:underline">{r.title}</Link>
+              <span className="font-mono text-xs text-muted">{r.score > 0 ? `+${r.score}` : r.score}</span>
+            </li>
+          ))}
+        </ul>
+      )}
+      <Link href={`/rotas/nova?spot=${slug}`} className="text-xs font-semibold text-yellow hover:underline">+ Desenhar uma rota para este spot</Link>
+    </div>
+  );
+}
+
 export default async function SpotPage({ params }: { params: Params }) {
   const { slug } = await params;
   const place = findPlace(slug);
@@ -76,6 +98,11 @@ export default async function SpotPage({ params }: { params: Params }) {
           <Card title="Dados da comunidade" right="medianas por vocação">
             <Suspense fallback={<div className="h-24 animate-pulse rounded-lg bg-raised" />}>
               <Community slug={slug} />
+            </Suspense>
+          </Card>
+          <Card title="Rotas da comunidade">
+            <Suspense fallback={<div className="h-16 animate-pulse rounded-lg bg-raised" />}>
+              <SpotRoutes slug={slug} />
             </Suspense>
           </Card>
           <Card title="Criaturas por andar">

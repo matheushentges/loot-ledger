@@ -1,0 +1,152 @@
+"use client";
+
+import "leaflet/dist/leaflet.css";
+import type * as Leaflet from "leaflet";
+import { useEffect, useRef, useState } from "react";
+import {
+  floorUrl, fromLatLng, GROUND_FLOOR, MAP_BOUNDS, POI_COLOR, POI_TYPE_LABEL, POINT_KIND_LABEL, toLatLng,
+  type RoutePoi, type RoutePoint,
+} from "@/lib/routes";
+
+type Props = {
+  points: RoutePoint[];
+  pois: RoutePoi[];
+  floor: number;
+  onFloorChange: (z: number) => void;
+  floorsHighlighted?: number[];
+  editable?: boolean;
+  onMapClick?: (x: number, y: number, z: number) => void;
+  center?: { x: number; y: number } | null;
+  className?: string;
+};
+
+const FLOOR_CHANGE = new Set(["stairs_up", "stairs_down", "rope", "hole", "ladder", "teleport"]);
+
+function floorLabel(z: number) {
+  if (z === GROUND_FLOOR) return `Andar ${z} (térreo)`;
+  return z < GROUND_FLOOR ? `Andar ${z} (+${GROUND_FLOOR - z})` : `Andar ${z} (−${z - GROUND_FLOOR})`;
+}
+
+export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted = [], editable, onMapClick, center, className = "h-[480px]" }: Props) {
+  const el = useRef<HTMLDivElement>(null);
+  const map = useRef<Leaflet.Map | null>(null);
+  const L = useRef<typeof Leaflet | null>(null);
+  const overlay = useRef<Leaflet.ImageOverlay | null>(null);
+  const drawings = useRef<Leaflet.LayerGroup | null>(null);
+  const [ready, setReady] = useState(false);
+  const clickRef = useRef(onMapClick);
+  const floorRef = useRef(floor);
+  useEffect(() => {
+    clickRef.current = onMapClick;
+    floorRef.current = floor;
+  }, [onMapClick, floor]);
+  const initialCenter = useRef(center ?? (points[0] ? { x: points[0].x, y: points[0].y } : { x: 32369, y: 32241 }));
+
+  // cria o mapa uma única vez
+  useEffect(() => {
+    let cancelled = false;
+    (async () => {
+      const lib = await import("leaflet");
+      if (cancelled || !el.current || map.current) return;
+      L.current = lib;
+      const bounds: Leaflet.LatLngBoundsExpression = [[-MAP_BOUNDS.height, 0], [0, MAP_BOUNDS.width]];
+      const m = lib.map(el.current, {
+        crs: lib.CRS.Simple, minZoom: -2, maxZoom: 4, zoomSnap: 0.5, attributionControl: true,
+        maxBounds: lib.latLngBounds(bounds).pad(0.1),
+      });
+      m.attributionControl.setPrefix(false);
+      m.attributionControl.addAttribution('Mapa: <a href="https://tibiamaps.io" target="_blank" rel="noopener">tibiamaps.io</a> · © CipSoft');
+      const c = initialCenter.current;
+      m.setView(toLatLng(c.x + 0.5, c.y + 0.5), 2);
+      m.on("click", (e: Leaflet.LeafletMouseEvent) => {
+        const { x, y } = fromLatLng(e.latlng.lat, e.latlng.lng);
+        clickRef.current?.(x, y, floorRef.current);
+      });
+      drawings.current = lib.layerGroup().addTo(m);
+      map.current = m;
+      setReady(true);
+    })();
+    return () => {
+      cancelled = true;
+      map.current?.remove();
+      map.current = null;
+    };
+  }, []);
+
+  // troca a imagem do andar e redesenha
+  useEffect(() => {
+    {
+      const lib = L.current, m = map.current, group = drawings.current;
+      if (!ready || !lib || !m || !group) return;
+      const bounds: Leaflet.LatLngBoundsExpression = [[-MAP_BOUNDS.height, 0], [0, MAP_BOUNDS.width]];
+      overlay.current?.remove();
+      overlay.current = lib.imageOverlay(floorUrl(floor), bounds, { className: "pixelated", crossOrigin: true }).addTo(m);
+      overlay.current.bringToBack();
+
+      group.clearLayers();
+      const cell = (x: number, y: number) => toLatLng(x + 0.5, y + 0.5);
+      for (let i = 1; i < points.length; i++) {
+        const a = points[i - 1], b = points[i];
+        if (a.z === floor && b.z === floor) {
+          lib.polyline([cell(a.x, a.y), cell(b.x, b.y)], { color: "#FACC15", weight: 3, opacity: 0.9 }).addTo(group);
+        }
+      }
+      points.forEach((p, i) => {
+        if (p.z !== floor) return;
+        const change = FLOOR_CHANGE.has(p.kind);
+        lib
+          .circleMarker(cell(p.x, p.y), {
+            radius: change ? 7 : i === 0 ? 6 : 4,
+            color: change ? "#0B1020" : "#1E3A8A",
+            weight: 2,
+            fillColor: i === 0 ? "#4ADE80" : change ? "#FACC15" : "#2563EB",
+            fillOpacity: 1,
+          })
+          .bindTooltip(`${i + 1}. ${POINT_KIND_LABEL[p.kind]}${p.note ? ` — ${p.note}` : ""}`)
+          .addTo(group);
+      });
+      for (const p of pois) {
+        if (p.z !== floor) continue;
+        lib
+          .circleMarker(cell(p.x, p.y), { radius: 8, color: "#0B1020", weight: 2, fillColor: POI_COLOR[p.type], fillOpacity: 0.95 })
+          .bindTooltip(`${POI_TYPE_LABEL[p.type]}${p.label ? `: ${p.label}` : ""}`)
+          .addTo(group);
+      }
+    }
+  }, [ready, floor, points, pois]);
+
+  return (
+    <div className="flex flex-col gap-2">
+      <div className="flex flex-wrap items-center gap-2">
+        <label className="text-xs text-muted">
+          Andar{" "}
+          <select
+            value={floor}
+            onChange={(e) => onFloorChange(Number(e.target.value))}
+            className="ml-1 rounded-md border border-line-strong bg-ink px-2 py-1 text-xs text-fg"
+          >
+            {Array.from({ length: 16 }, (_, z) => (
+              <option key={z} value={z}>
+                {floorLabel(z)}
+                {floorsHighlighted.includes(z) ? " •" : ""}
+              </option>
+            ))}
+          </select>
+        </label>
+        {floorsHighlighted.length > 1 &&
+          floorsHighlighted.map((z) => (
+            <button
+              key={z}
+              type="button"
+              onClick={() => onFloorChange(z)}
+              className={`rounded-md px-2 py-1 font-mono text-xs ${z === floor ? "bg-yellow text-ink" : "border border-line-strong text-muted hover:text-fg"}`}
+            >
+              {z}
+            </button>
+          ))}
+        {editable && <span className="text-xs text-faint">Clique no mapa para adicionar.</span>}
+      </div>
+      <div ref={el} className={`w-full overflow-hidden rounded-lg border border-line bg-black ${editable ? "cursor-crosshair" : ""} ${className}`} />
+    </div>
+  );
+}

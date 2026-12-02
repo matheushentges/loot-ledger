@@ -36,10 +36,4 @@ export async function getMyCharacters(): Promise<Character[]> {
   return data ?? [];
 }
 
-export const VOCATION_LABEL: Record<string, string> = {
-  knight: "Knight",
-  paladin: "Paladin",
-  sorcerer: "Sorcerer",
-  druid: "Druid",
-  monk: "Monk",
-};
+export { VOCATION_LABELS as VOCATION_LABEL } from "./labels";
