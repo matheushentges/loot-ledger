@@ -67,3 +67,26 @@ body {
     animation: none;
   }
 }
+
+/* Ícones animados do Tibia: quadro parado, animam no hover/foco do elemento em volta. */
+.ti-icon > * { grid-area: 1 / 1; }
+.ti-anim { visibility: hidden; }
+:is(a, button, label, summary, .ti-host):is(:hover, :focus-visible) .ti-anim,
+:is(label):has(input:checked) .ti-anim { visibility: visible; }
+:is(a, button, label, summary, .ti-host):is(:hover, :focus-visible) .ti-still,
+:is(label):has(input:checked) .ti-still { visibility: hidden; }
+@media (prefers-reduced-motion: reduce) {
+  .ti-icon .ti-anim { visibility: hidden !important; }
+  .ti-icon .ti-still { visibility: visible !important; }
+}
+
+/* Marcadores do minimapa do Tibia no mapa (Leaflet). */
+.map-marker {
+  display: grid;
+  place-items: center;
+  background: center / contain no-repeat;
+  image-rendering: pixelated;
+  color: #3b2410;
+  font: 800 11px/1 ui-monospace, monospace;
+  filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.7));
+}

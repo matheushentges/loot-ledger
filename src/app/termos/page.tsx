@@ -75,6 +75,11 @@ export default function TermosPage() {
             O mapa vem do projeto <a href="https://tibiamaps.io" target="_blank" rel="noopener noreferrer">tibiamaps.io</a>. As
             imagens do mapa são da CipSoft.
           </li>
+          <li>
+            Os ícones de itens, outfits, marcadores do minimapa e da interface vêm do{" "}
+            <a href="https://tibia.fandom.com" target="_blank" rel="noopener noreferrer">TibiaWiki</a> (CC-BY-SA). A arte é da
+            CipSoft.
+          </li>
         </ul>
       </section>
 

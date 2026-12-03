@@ -1,5 +1,6 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
+import { TibiaIcon } from "@/components/tibia-icon";
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
   return (
@@ -56,10 +57,12 @@ export function ButtonLink({ href, children, variant = "secondary" }: { href: st
 
 export function Stars({ value }: { value: number | null }) {
   if (value == null) return <span className="text-faint">—</span>;
+  const full = Math.max(0, Math.min(5, value));
   return (
-    <span aria-label={`${value} de 5`} className="tracking-tight">
-      <span className="text-yellow">{"★".repeat(value)}</span>
-      <span className="text-line-strong">{"★".repeat(Math.max(0, 5 - value))}</span>
+    <span role="img" aria-label={`${full} de 5`} className="inline-flex items-center gap-px align-[-2px]">
+      {Array.from({ length: 5 }, (_, i) => (
+        <TibiaIcon key={i} name={i < full ? "ind.star" : "ind.star-empty"} size={13} className={i < full ? "" : "opacity-50"} />
+      ))}
     </span>
   );
 }

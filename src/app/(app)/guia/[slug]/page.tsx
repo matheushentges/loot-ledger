@@ -1,5 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
+import { TibiaIcon } from "@/components/tibia-icon";
+import { coinFor, type TibiaIconKey } from "@/lib/tibia-icons";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense, type ReactNode } from "react";
@@ -48,10 +50,13 @@ function Section({ title, right, children }: { title: string; right?: ReactNode;
   );
 }
 
-function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
+function Stat({ label, value, hint, icon }: { label: string; value: string; hint?: string; icon?: TibiaIconKey }) {
   return (
     <div className="flex-1 px-4 py-3">
-      <p className="text-[10px] font-semibold tracking-[0.08em] text-faint">{label}</p>
+      <p className="flex items-center gap-1.5 text-[10px] font-semibold tracking-[0.08em] text-faint">
+        {icon && <TibiaIcon name={icon} size={12} />}
+        {label}
+      </p>
       <p className="font-mono text-xl font-medium">{value}</p>
       {hint && <p className="text-[10px] text-faint">{hint}</p>}
     </div>
@@ -80,8 +85,8 @@ async function HeaderStats({ place, slug }: { place: HuntingPlace; slug: string 
   return (
     <div className="flex divide-x divide-line rounded-xl border border-line bg-surface">
       <Stat label="NÍVEL RECOMENDADO" value={recommendedLevelText(place)} />
-      <Stat label="XP/H" value={best ? formatCompact(best.stats.median_xp_h) : "—"} hint={best ? `mediana · ${VOCATION_LABEL[best.vocation]}` : "sem dados da comunidade"} />
-      <Stat label="LUCRO/H" value={best ? formatCompact(best.stats.median_profit_h) : "—"} hint={best ? `${best.stats.players} jogadores` : "importe suas hunts"} />
+      <Stat label="XP/H" icon="ind.xp" value={best ? formatCompact(best.stats.median_xp_h) : "—"} hint={best ? `mediana · ${VOCATION_LABEL[best.vocation]}` : "sem dados da comunidade"} />
+      <Stat label="LUCRO/H" icon={coinFor(best?.stats.median_profit_h ?? 0)} value={best ? formatCompact(best.stats.median_profit_h) : "—"} hint={best ? `${best.stats.players} jogadores` : "importe suas hunts"} />
     </div>
   );
 }
@@ -188,8 +193,8 @@ function CreatureRow({ c }: { c: Creature }) {
         <div className="min-w-0 flex-1">
           <a href={c.url} target="_blank" rel="noopener noreferrer" className="font-bold uppercase tracking-wide hover:text-yellow">{c.name}</a>
           {c.isBoss && <span className="ml-2 text-[10px] font-semibold text-negative">BOSS</span>}
-          <p className="font-mono text-xs"><span className="text-negative">♥</span> {c.hp?.toLocaleString("pt-BR") ?? "—"}</p>
-          <p className="font-mono text-xs"><span className="text-yellow">xp</span> {c.exp?.toLocaleString("pt-BR") ?? "—"}</p>
+          <p className="flex items-center gap-1.5 font-mono text-xs"><TibiaIcon name="ind.hp" size={11} alt="HP" /> {c.hp?.toLocaleString("pt-BR") ?? "—"}</p>
+          <p className="flex items-center gap-1.5 font-mono text-xs"><TibiaIcon name="ind.xp" size={11} alt="XP" /> {c.exp?.toLocaleString("pt-BR") ?? "—"}</p>
         </div>
         <div className="flex flex-col gap-1.5">
           <CharmBadge pick={majorCharm(c)} />

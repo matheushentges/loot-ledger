@@ -1,7 +1,9 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ButtonLink, Chip, EmptyState, PageHeader } from "@/components/ui";
+import { TibiaIcon } from "@/components/tibia-icon";
 import { getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
+import { outfitFor } from "@/lib/tibia-icons";
 
 export const metadata: Metadata = { title: "Meus personagens" };
 
@@ -19,8 +21,9 @@ async function CharacterList() {
   return (
     <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
       {characters.map((c) => (
-        <article key={c.id} className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-5">
-          <div className="flex items-center gap-2">
+        <article key={c.id} className="ti-host flex flex-col gap-2 rounded-xl border border-line bg-surface p-5">
+          <div className="flex items-center gap-3">
+            <TibiaIcon name={outfitFor(c.vocation)} size={48} />
             <h2 className="flex-1 text-lg font-bold">{c.name}</h2>
             <Chip tone="yellow">Lv {c.level ?? "?"}</Chip>
           </div>

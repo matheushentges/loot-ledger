@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { TibiaIcon } from "@/components/tibia-icon";
+import { coinFor, type TibiaIconKey } from "@/lib/tibia-icons";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ButtonLink, Card, EmptyState, PageHeader } from "@/components/ui";
@@ -8,10 +10,13 @@ import { getDashboard } from "@/lib/hunts";
 
 export const metadata: Metadata = { title: "Dashboard" };
 
-function Kpi({ label, value }: { label: string; value: string }) {
+function Kpi({ label, value, icon }: { label: string; value: string; icon?: TibiaIconKey }) {
   return (
     <div className="rounded-xl border border-line bg-surface p-4 md:p-5">
-      <p className="text-[13px] text-muted">{label}</p>
+      <p className="flex items-center gap-1.5 text-[13px] text-muted">
+        {icon && <TibiaIcon name={icon} size={16} />}
+        {label}
+      </p>
       <p className="mt-2 font-mono text-2xl font-medium md:text-[28px]">{value}</p>
     </div>
   );
@@ -54,8 +59,8 @@ async function DashboardContent() {
     <>
       <p className="-mt-4 mb-6 text-sm text-muted">{subtitle}</p>
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-        <Kpi label="XP/h médio" value={formatCompact(totals.xpPerHour)} />
-        <Kpi label="Lucro/h médio" value={`${formatCompact(totals.profitPerHour)} gp`} />
+        <Kpi label="XP/h médio" icon="ind.xp" value={formatCompact(totals.xpPerHour)} />
+        <Kpi label="Lucro/h médio" icon={coinFor(totals.profitPerHour ?? 0)} value={`${formatCompact(totals.profitPerHour)} gp`} />
         <Kpi label="Hunts registradas" value={String(totals.count)} />
         <Kpi label="Tempo ativo" value={formatDuration(totals.seconds)} />
       </div>

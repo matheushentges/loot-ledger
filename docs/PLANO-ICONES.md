@@ -1,6 +1,6 @@
 # Plano: trocar os ícones genéricos pelos ícones do Tibia
 
-Status: aguardando aprovação. A página "Ícones do Tibia" no Figma ainda não foi criada: o MCP do Figma
+Status: implementado (menu, outfits, marcadores do mapa e indicadores). A página no Figma ficou pendente:
 (plano Starter) atingiu o limite de chamadas. A prévia visual está em `docs/design/icones-tibia.png`.
 
 ## Decisões

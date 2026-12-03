@@ -1,7 +1,17 @@
 "use client";
 
 import { useActionState } from "react";
+import { TibiaIcon } from "@/components/tibia-icon";
+import { outfitFor } from "@/lib/tibia-icons";
 import { createCharacter, type OnboardingState } from "./actions";
+
+const VOCATIONS = [
+  ["knight", "Knight"],
+  ["paladin", "Paladin"],
+  ["sorcerer", "Sorcerer"],
+  ["druid", "Druid"],
+  ["monk", "Monk"],
+] as const;
 
 const input = "rounded-lg border border-line-strong bg-ink px-3.5 py-3 text-sm text-fg placeholder:text-faint focus:border-yellow focus:outline-none";
 const label = "flex flex-1 flex-col gap-1.5 text-[13px] font-medium text-muted";
@@ -15,18 +25,22 @@ export function OnboardingForm() {
         Nome do personagem
         <input name="name" required minLength={2} maxLength={40} placeholder="Ex.: Sir Valdemar" className={input} />
       </label>
+      <fieldset className="flex flex-col gap-1.5">
+        <legend className="mb-1.5 text-[13px] font-medium text-muted">Vocação</legend>
+        <div className="grid grid-cols-5 gap-2">
+          {VOCATIONS.map(([value, name]) => (
+            <label
+              key={value}
+              className="flex cursor-pointer flex-col items-center gap-1 rounded-lg border border-line-strong bg-ink px-1 py-2.5 text-xs font-medium text-muted has-[:checked]:border-yellow has-[:checked]:text-fg has-[:focus-visible]:outline-2 has-[:focus-visible]:outline-yellow"
+            >
+              <input type="radio" name="vocation" value={value} required className="sr-only" />
+              <TibiaIcon name={outfitFor(value)} size={44} />
+              {name}
+            </label>
+          ))}
+        </div>
+      </fieldset>
       <div className="flex flex-col gap-3 sm:flex-row">
-        <label className={label}>
-          Vocação
-          <select name="vocation" required defaultValue="" className={input}>
-            <option value="" disabled>Escolha…</option>
-            <option value="knight">Knight</option>
-            <option value="paladin">Paladin</option>
-            <option value="sorcerer">Sorcerer</option>
-            <option value="druid">Druid</option>
-            <option value="monk">Monk</option>
-          </select>
-        </label>
         <label className={label}>
           Level
           <input name="level" type="number" required min={1} max={5000} placeholder="Ex.: 412" className={input} />

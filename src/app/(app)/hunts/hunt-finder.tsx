@@ -3,6 +3,9 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
+import { Stars } from "@/components/ui";
+import { TibiaIcon } from "@/components/tibia-icon";
+import { coinFor } from "@/lib/tibia-icons";
 import { ELEMENT_COLOR, ELEMENT_ICON, ELEMENT_LABEL, ELEMENTS, type Element } from "@/lib/elements";
 import type { HuntCard } from "@/lib/hunt-cards";
 import { minLevel } from "@/lib/hunt-level";
@@ -18,10 +21,6 @@ type Sort = "nome" | "level-asc" | "level-desc" | "exp" | "loot" | "comunidade";
 const PAGE = 24;
 const control = "rounded-lg border border-line-strong bg-ink px-3 py-2.5 text-sm text-fg focus:border-yellow focus:outline-none";
 
-function Stars({ value }: { value: number | null }) {
-  if (value == null) return <span className="text-faint">—</span>;
-  return <span className="text-yellow">{"★".repeat(value)}<span className="text-line-strong">{"★".repeat(5 - value)}</span></span>;
-}
 
 export function HuntFinder({ cards, community, routeCounts }: Props) {
   const [q, setQ] = useState("");
@@ -145,8 +144,8 @@ export function HuntFinder({ cards, community, routeCounts }: Props) {
                 <div><p className="text-[10px] text-faint">LEVEL</p><p className="font-mono text-sm">{lvl != null ? `${lvl}+` : "—"}</p></div>
                 {stat ? (
                   <>
-                    <div><p className="text-[10px] text-faint">XP/H</p><p className="font-mono text-sm">{formatCompact(stat.xp)}</p></div>
-                    <div><p className="text-[10px] text-faint">LUCRO/H</p><p className="font-mono text-sm">{formatCompact(stat.profit)}</p></div>
+                    <div><p className="text-[10px] text-faint">XP/H</p><p className="flex items-center gap-1 font-mono text-sm"><TibiaIcon name="ind.xp" size={12} />{formatCompact(stat.xp)}</p></div>
+                    <div><p className="text-[10px] text-faint">LUCRO/H</p><p className="flex items-center gap-1 font-mono text-sm"><TibiaIcon name={coinFor(stat.profit)} size={14} />{formatCompact(stat.profit)}</p></div>
                   </>
                 ) : (
                   <>

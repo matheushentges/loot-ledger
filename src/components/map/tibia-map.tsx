@@ -4,9 +4,10 @@ import "leaflet/dist/leaflet.css";
 import type * as Leaflet from "leaflet";
 import { useEffect, useRef, useState } from "react";
 import {
-  floorUrl, fromLatLng, GROUND_FLOOR, MAP_BOUNDS, POI_COLOR, POI_TYPE_LABEL, POINT_KIND_LABEL, toLatLng,
+  floorUrl, fromLatLng, GROUND_FLOOR, MAP_BOUNDS, POI_TYPE_LABEL, POINT_KIND_LABEL, toLatLng,
   type RoutePoi, type RoutePoint,
 } from "@/lib/routes";
+import { END_MARKER, POI_MARKER, POINT_MARKER, START_MARKER, STOP_MARKER, tibiaIcon, type TibiaIconKey } from "@/lib/tibia-icons";
 
 type Props = {
   points: RoutePoint[];
@@ -53,6 +54,16 @@ function arrowIcon(lib: typeof Leaflet, angle: number) {
     iconSize: [10, 10],
     iconAnchor: [5, 5],
     html: `<span style="display:block;width:10px;height:10px;transform:rotate(${angle.toFixed(0)}deg)"><span style="display:block;margin:1px 0 0 2px;width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:7px solid #FACC15;filter:drop-shadow(0 0 1px #0B1020) drop-shadow(0 0 1px #0B1020)"></span></span>`,
+  });
+}
+
+/** Marcador do minimapa do Tibia (11×11 px ampliado sem suavizar), com texto opcional por cima (nº da parada). */
+function markerIcon(lib: typeof Leaflet, key: TibiaIconKey, size: number, text = "") {
+  return lib.divIcon({
+    className: "",
+    iconSize: [size, size],
+    iconAnchor: [size / 2, size / 2],
+    html: `<span class="map-marker" style="width:${size}px;height:${size}px;background-image:url(${tibiaIcon(key).src})">${text}</span>`,
   });
 }
 
@@ -209,38 +220,34 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
           if (i !== 0 && !p.note && !change) return;
           n++;
           if (p.z !== floor) return;
-          const bg = i === 0 ? "#4ADE80" : change ? "#FACC15" : "#2563EB";
+          const last = i === points.length - 1;
+          const icon =
+            i === 0
+              ? markerIcon(lib, START_MARKER, 28)
+              : change
+                ? markerIcon(lib, POINT_MARKER[p.kind] ?? STOP_MARKER, 24)
+                : last
+                  ? markerIcon(lib, END_MARKER, 24)
+                  : markerIcon(lib, STOP_MARKER, 24, String(n));
           lib
-            .marker(cell(p.x, p.y), {
-              zIndexOffset: 1000,
-              icon: lib.divIcon({
-                className: "",
-                iconSize: [20, 20],
-                html: `<span style="display:grid;place-items:center;width:20px;height:20px;border-radius:9999px;background:${bg};border:2px solid #0B1020;color:${i === 0 || change ? "#0B1020" : "#fff"};font:700 10px/1 ui-monospace,monospace">${n}</span>`,
-              }),
-            })
+            .marker(cell(p.x, p.y), { zIndexOffset: 1000, icon })
             .bindTooltip(`${n}. ${change ? POINT_KIND_LABEL[p.kind] : i === 0 ? "Início" : "Parada"}${p.note && p.note !== "Parada" ? ` — ${p.note}` : ""}`)
             .addTo(group);
         });
       }
       points.forEach((p, i) => {
         if (stopsOnly || p.z !== floor) return;
-        const change = FLOOR_CHANGE.has(p.kind);
-        lib
-          .circleMarker(cell(p.x, p.y), {
-            radius: change ? 7 : i === 0 ? 6 : 4,
-            color: change ? "#0B1020" : "#1E3A8A",
-            weight: 2,
-            fillColor: i === 0 ? "#4ADE80" : change ? "#FACC15" : "#2563EB",
-            fillOpacity: 1,
-          })
-          .bindTooltip(`${i + 1}. ${POINT_KIND_LABEL[p.kind]}${p.note ? ` — ${p.note}` : ""}`)
-          .addTo(group);
+        const key = i === 0 ? START_MARKER : POINT_MARKER[p.kind] ?? (i === points.length - 1 ? END_MARKER : null);
+        const label = `${i + 1}. ${i === 0 ? "Início" : POINT_KIND_LABEL[p.kind]}${p.note ? ` — ${p.note}` : ""}`;
+        const marker = key
+          ? lib.marker(cell(p.x, p.y), { zIndexOffset: 500, icon: markerIcon(lib, key, i === 0 ? 28 : 24) })
+          : lib.circleMarker(cell(p.x, p.y), { radius: 3.5, color: "#1E3A8A", weight: 2, fillColor: "#FACC15", fillOpacity: 1 });
+        marker.bindTooltip(label).addTo(group);
       });
       for (const p of pois) {
         if (p.z !== floor) continue;
         lib
-          .circleMarker(cell(p.x, p.y), { radius: 8, color: "#0B1020", weight: 2, fillColor: POI_COLOR[p.type], fillOpacity: 0.95 })
+          .marker(cell(p.x, p.y), { zIndexOffset: 800, icon: markerIcon(lib, POI_MARKER[p.type], 26) })
           .bindTooltip(`${POI_TYPE_LABEL[p.type]}${p.label ? `: ${p.label}` : ""}`)
           .addTo(group);
       }

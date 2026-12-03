@@ -1,6 +1,8 @@
 import Image from "next/image";
 import Link from "next/link";
+import { TibiaIcon } from "@/components/tibia-icon";
 import { getCurrentUser, getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
+import { outfitFor } from "@/lib/tibia-icons";
 
 export async function UserPanel() {
   const user = await getCurrentUser();
@@ -15,15 +17,18 @@ export async function UserPanel() {
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="rounded-xl border border-line bg-raised p-3.5">
+      <div className="ti-host rounded-xl border border-line bg-raised p-3.5">
         <p className="text-[10px] font-semibold tracking-[0.08em] text-faint">PERSONAGEM ATIVO</p>
         {active ? (
-          <>
-            <p className="mt-1.5 text-sm font-semibold">{active.name}</p>
-            <p className="text-xs text-muted">
-              {active.vocation ? VOCATION_LABEL[active.vocation] : "Vocação ?"} · Level {active.level ?? "?"}
-            </p>
-          </>
+          <div className="mt-1.5 flex items-center gap-2.5">
+            <TibiaIcon name={outfitFor(active.vocation)} size={36} />
+            <div className="min-w-0">
+              <p className="truncate text-sm font-semibold">{active.name}</p>
+              <p className="text-xs text-muted">
+                {active.vocation ? VOCATION_LABEL[active.vocation] : "Vocação ?"} · Level {active.level ?? "?"}
+              </p>
+            </div>
+          </div>
         ) : (
           <>
             <p className="mt-1.5 text-sm font-semibold">Nenhum personagem</p>
@@ -43,10 +48,14 @@ export async function UserPanel() {
         )}
         <div className="min-w-0 flex-1">
           <p className="truncate text-[13px] font-medium">{user.username}</p>
-          <Link href="/conta" className="text-[11px] text-muted hover:text-yellow hover:underline">Meus dados</Link>
+          <Link href="/conta" className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-yellow hover:underline">
+            <TibiaIcon name="ui.account" size={14} />
+            Meus dados
+          </Link>
         </div>
         <form action="/auth/signout" method="post">
-          <button type="submit" className="text-[11px] text-muted hover:text-negative">
+          <button type="submit" className="inline-flex items-center gap-1 text-[11px] text-muted hover:text-negative">
+            <TibiaIcon name="ui.logout" size={16} />
             Sair
           </button>
         </form>

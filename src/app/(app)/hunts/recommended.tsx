@@ -1,6 +1,8 @@
 // Aba "Recomendadas para mim" de /hunts (antigo /guia): ranking por vocação, level e objetivo,
 // com medianas da comunidade na faixa de level quando houver hunts suficientes.
 import Link from "next/link";
+import { TibiaIcon } from "@/components/tibia-icon";
+import { coinFor } from "@/lib/tibia-icons";
 import { Card, Chip, Stars } from "@/components/ui";
 import { getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
 import { getCommunityStats } from "@/lib/community";
@@ -58,11 +60,13 @@ function SpotCard({ r, top }: { r: Recommendation; top: boolean }) {
           <div className="flex gap-6">
             <div>
               <p className="text-[11px] text-faint">XP/h</p>
-              <p className="font-mono text-xl font-medium">{formatCompact(stats.median_xp_h)}</p>
+              <p className="flex items-center gap-1.5 font-mono text-xl font-medium">
+                <TibiaIcon name="ind.xp" size={16} />{formatCompact(stats.median_xp_h)}</p>
             </div>
             <div>
               <p className="text-[11px] text-faint">Lucro/h</p>
-              <p className="font-mono text-xl font-medium">{formatCompact(stats.median_profit_h)} gp</p>
+              <p className="flex items-center gap-1.5 font-mono text-xl font-medium">
+                <TibiaIcon name={coinFor(stats.median_profit_h)} size={20} />{formatCompact(stats.median_profit_h)} gp</p>
             </div>
           </div>
           <div className="flex items-center gap-2 text-xs text-muted">

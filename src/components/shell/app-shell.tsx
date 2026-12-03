@@ -2,7 +2,9 @@ import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { LogoMark } from "@/components/brand/pixel-art";
 import { MobileUserMenu } from "./mobile-user-menu";
-import { SidebarLinks, TabBarLinks } from "./nav-links";
+import { getMyCharacters } from "@/lib/auth";
+import { outfitFor } from "@/lib/tibia-icons";
+import { SidebarLinks, SidebarList, TabBarLinks, TabBarList } from "./nav-links";
 import { UserPanel } from "./user-panel";
 
 export function Wordmark({ size = 15 }: { size?: number }) {
@@ -13,6 +15,13 @@ export function Wordmark({ size = 15 }: { size?: number }) {
   );
 }
 
+/** Menu com o outfit da vocação do personagem principal (lê a sessão: fica dentro de <Suspense>). */
+async function Nav({ variant }: { variant: "sidebar" | "tabbar" }) {
+  const [main] = await getMyCharacters();
+  const outfit = outfitFor(main?.vocation);
+  return variant === "sidebar" ? <SidebarLinks outfit={outfit} /> : <TabBarLinks outfit={outfit} />;
+}
+
 export function AppShell({ children }: { children: ReactNode }) {
   return (
     <div className="flex min-h-dvh">
@@ -21,8 +30,8 @@ export function AppShell({ children }: { children: ReactNode }) {
           <LogoMark size={28} />
           <Wordmark />
         </Link>
-        <Suspense fallback={<div className="h-64" />}>
-          <SidebarLinks />
+        <Suspense fallback={<SidebarList />}>
+          <Nav variant="sidebar" />
         </Suspense>
         <div className="flex-1" />
         <Suspense fallback={<div className="h-28 animate-pulse rounded-xl bg-raised" />}>
@@ -44,8 +53,8 @@ export function AppShell({ children }: { children: ReactNode }) {
       </div>
 
       <div className="fixed inset-x-0 bottom-0 border-t border-line bg-surface px-2 py-2.5 md:hidden">
-        <Suspense fallback={<div className="h-10" />}>
-          <TabBarLinks />
+        <Suspense fallback={<TabBarList />}>
+          <Nav variant="tabbar" />
         </Suspense>
       </div>
     </div>

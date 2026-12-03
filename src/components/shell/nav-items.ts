@@ -1,12 +1,13 @@
-import type { SpriteName } from "@/components/brand/pixel-art";
+import type { TibiaIconKey } from "@/lib/tibia-icons";
 
-export type NavItem = { href: string; label: string; short: string; sprite: SpriteName; mobile: boolean };
+/** `icon: "outfit"` usa o outfit da vocação do personagem principal. */
+export type NavItem = { href: string; label: string; short: string; icon: TibiaIconKey | "outfit"; mobile: boolean };
 
 export const NAV_ITEMS: NavItem[] = [
-  { href: "/dashboard", label: "Dashboard", short: "Início", sprite: "chest", mobile: true },
-  { href: "/importar", label: "Importar hunt", short: "Importar", sprite: "scroll", mobile: true },
-  { href: "/evolucao", label: "Evolução", short: "Evolução", sprite: "sword", mobile: true },
-  { href: "/hunts", label: "Hunting places", short: "Hunts", sprite: "skull", mobile: true },
-  { href: "/rotas", label: "Rotas de hunt", short: "Rotas", sprite: "map", mobile: false },
-  { href: "/personagens", label: "Meus personagens", short: "Chars", sprite: "helmet", mobile: false },
+  { href: "/dashboard", label: "Dashboard", short: "Início", icon: "nav.dashboard", mobile: true },
+  { href: "/importar", label: "Importar hunt", short: "Importar", icon: "nav.import", mobile: true },
+  { href: "/evolucao", label: "Evolução", short: "Evolução", icon: "nav.evolution", mobile: true },
+  { href: "/hunts", label: "Hunting places", short: "Hunts", icon: "nav.hunts", mobile: true },
+  { href: "/rotas", label: "Rotas de hunt", short: "Rotas", icon: "nav.routes", mobile: false },
+  { href: "/personagens", label: "Meus personagens", short: "Chars", icon: "outfit", mobile: false },
 ];

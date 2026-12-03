@@ -1,0 +1,290 @@
+{
+ "source": "https://tibia.fandom.com",
+ "license": "Imagens do TibiaWiki (CC-BY-SA). Arte do Tibia © CipSoft GmbH.",
+ "fetchedAt": "2026-12-03T01:58:08+00:00",
+ "icons": {
+  "ind.crystal": {
+   "w": 20,
+   "h": 19,
+   "source": "https://tibia.fandom.com/wiki/File:Crystal_Coin.gif",
+   "src": "/icons/ui/ind-crystal.webp"
+  },
+  "ind.gold": {
+   "w": 20,
+   "h": 19,
+   "source": "https://tibia.fandom.com/wiki/File:Gold_Coin.gif",
+   "src": "/icons/ui/ind-gold.webp"
+  },
+  "ind.hp": {
+   "w": 9,
+   "h": 9,
+   "source": "https://tibia.fandom.com/wiki/File:Health_Icon.gif",
+   "src": "/icons/ui/ind-hp.webp"
+  },
+  "ind.mana": {
+   "w": 16,
+   "h": 16,
+   "source": "https://tibia.fandom.com/wiki/File:Mana_Icon.gif",
+   "src": "/icons/ui/ind-mana.webp"
+  },
+  "ind.platinum": {
+   "w": 20,
+   "h": 19,
+   "source": "https://tibia.fandom.com/wiki/File:Platinum_Coin.gif",
+   "src": "/icons/ui/ind-platinum.webp"
+  },
+  "ind.star": {
+   "w": 11,
+   "h": 12,
+   "source": "https://tibia.fandom.com/wiki/File:Bestiary_Level_Medium.gif",
+   "src": "/icons/ui/ind-star.webp"
+  },
+  "ind.star-empty": {
+   "w": 11,
+   "h": 12,
+   "source": "https://tibia.fandom.com/wiki/File:Bestiary_Level_Medium.gif",
+   "src": "/icons/ui/ind-star-empty.webp"
+  },
+  "ind.xp": {
+   "w": 9,
+   "h": 9,
+   "source": "https://tibia.fandom.com/wiki/File:Experience_Icon.gif",
+   "src": "/icons/ui/ind-xp.webp"
+  },
+  "marker.bag": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Bag.png",
+   "src": "/icons/ui/marker-bag.webp"
+  },
+  "marker.blank": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Blank.png",
+   "src": "/icons/ui/marker-blank.webp"
+  },
+  "marker.cross": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Cross.png",
+   "src": "/icons/ui/marker-cross.webp"
+  },
+  "marker.exclamation": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Exclamation.png",
+   "src": "/icons/ui/marker-exclamation.webp"
+  },
+  "marker.flag": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Flag.png",
+   "src": "/icons/ui/marker-flag.webp"
+  },
+  "marker.green-down": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Green_Down.png",
+   "src": "/icons/ui/marker-green-down.webp"
+  },
+  "marker.green-up": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Green_Up.png",
+   "src": "/icons/ui/marker-green-up.webp"
+  },
+  "marker.lips": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Lips.png",
+   "src": "/icons/ui/marker-lips.webp"
+  },
+  "marker.lock": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Lock.png",
+   "src": "/icons/ui/marker-lock.webp"
+  },
+  "marker.money": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Money.png",
+   "src": "/icons/ui/marker-money.webp"
+  },
+  "marker.number": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Number.png",
+   "src": "/icons/ui/marker-number.webp"
+  },
+  "marker.plus": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Plus.png",
+   "src": "/icons/ui/marker-plus.webp"
+  },
+  "marker.question": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Question.png",
+   "src": "/icons/ui/marker-question.webp"
+  },
+  "marker.red-down": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Red_Down.png",
+   "src": "/icons/ui/marker-red-down.webp"
+  },
+  "marker.red-left": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Red_Left.png",
+   "src": "/icons/ui/marker-red-left.webp"
+  },
+  "marker.red-right": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Red_Right.png",
+   "src": "/icons/ui/marker-red-right.webp"
+  },
+  "marker.red-up": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Red_Up.png",
+   "src": "/icons/ui/marker-red-up.webp"
+  },
+  "marker.shovel": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Shovel.png",
+   "src": "/icons/ui/marker-shovel.webp"
+  },
+  "marker.skull": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Skull.png",
+   "src": "/icons/ui/marker-skull.webp"
+  },
+  "marker.star": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Star.png",
+   "src": "/icons/ui/marker-star.webp"
+  },
+  "marker.sword": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Sword.png",
+   "src": "/icons/ui/marker-sword.webp"
+  },
+  "marker.tick": {
+   "w": 11,
+   "h": 11,
+   "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Tick.png",
+   "src": "/icons/ui/marker-tick.webp"
+  },
+  "nav.dashboard": {
+   "w": 32,
+   "h": 23,
+   "source": "https://tibia.fandom.com/wiki/File:Chest.gif",
+   "src": "/icons/ui/nav-dashboard.webp"
+  },
+  "nav.evolution": {
+   "w": 31,
+   "h": 31,
+   "source": "https://tibia.fandom.com/wiki/File:Exercise_Sword.gif",
+   "src": "/icons/ui/nav-evolution.webp",
+   "still": "/icons/ui/nav-evolution-still.webp"
+  },
+  "nav.hunts": {
+   "w": 15,
+   "h": 19,
+   "source": "https://tibia.fandom.com/wiki/File:Skull_(Item).gif",
+   "src": "/icons/ui/nav-hunts.webp"
+  },
+  "nav.import": {
+   "w": 24,
+   "h": 22,
+   "source": "https://tibia.fandom.com/wiki/File:Scroll.gif",
+   "src": "/icons/ui/nav-import.webp"
+  },
+  "nav.routes": {
+   "w": 29,
+   "h": 29,
+   "source": "https://tibia.fandom.com/wiki/File:Treasure_Map.gif",
+   "src": "/icons/ui/nav-routes.webp"
+  },
+  "outfit.druid": {
+   "w": 36,
+   "h": 36,
+   "source": "https://tibia.fandom.com/wiki/File:Outfit_Druid_Male_Addon_3.gif",
+   "src": "/icons/ui/outfit-druid.webp",
+   "still": "/icons/ui/outfit-druid-still.webp"
+  },
+  "outfit.knight": {
+   "w": 41,
+   "h": 41,
+   "source": "https://tibia.fandom.com/wiki/File:Outfit_Knight_Male_Addon_3.gif",
+   "src": "/icons/ui/outfit-knight.webp",
+   "still": "/icons/ui/outfit-knight-still.webp"
+  },
+  "outfit.monk": {
+   "w": 38,
+   "h": 38,
+   "source": "https://tibia.fandom.com/wiki/File:Outfit_Monk_Male_Addon_3.gif",
+   "src": "/icons/ui/outfit-monk.webp",
+   "still": "/icons/ui/outfit-monk-still.webp"
+  },
+  "outfit.none": {
+   "w": 32,
+   "h": 32,
+   "source": "https://tibia.fandom.com/wiki/File:Outfit_Citizen_Male.gif",
+   "src": "/icons/ui/outfit-none.webp",
+   "still": "/icons/ui/outfit-none-still.webp"
+  },
+  "outfit.paladin": {
+   "w": 35,
+   "h": 35,
+   "source": "https://tibia.fandom.com/wiki/File:Outfit_Hunter_Male_Addon_3.gif",
+   "src": "/icons/ui/outfit-paladin.webp",
+   "still": "/icons/ui/outfit-paladin-still.webp"
+  },
+  "outfit.sorcerer": {
+   "w": 44,
+   "h": 44,
+   "source": "https://tibia.fandom.com/wiki/File:Outfit_Mage_Male_Addon_3.gif",
+   "src": "/icons/ui/outfit-sorcerer.webp",
+   "still": "/icons/ui/outfit-sorcerer-still.webp"
+  },
+  "ui.account": {
+   "w": 20,
+   "h": 20,
+   "source": "https://tibia.fandom.com/wiki/File:ButtonVIP.png",
+   "src": "/icons/ui/ui-account.webp"
+  },
+  "ui.help": {
+   "w": 20,
+   "h": 20,
+   "source": "https://tibia.fandom.com/wiki/File:ButtonHelp.png",
+   "src": "/icons/ui/ui-help.webp"
+  },
+  "ui.logout": {
+   "w": 20,
+   "h": 20,
+   "source": "https://tibia.fandom.com/wiki/File:ButtonHelp.png",
+   "src": "/icons/ui/ui-logout.webp"
+  },
+  "ui.moderation": {
+   "w": 20,
+   "h": 20,
+   "source": "https://tibia.fandom.com/wiki/File:ButtonQuest.png",
+   "src": "/icons/ui/ui-moderation.webp"
+  },
+  "ui.options": {
+   "w": 20,
+   "h": 20,
+   "source": "https://tibia.fandom.com/wiki/File:ButtonOptions.png",
+   "src": "/icons/ui/ui-options.webp"
+  }
+ }
+}
