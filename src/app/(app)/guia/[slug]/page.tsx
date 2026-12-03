@@ -2,18 +2,19 @@ import type { Metadata } from "next";
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
-import { Suspense } from "react";
-import { Card, Chip, PageHeader, Stars } from "@/components/ui";
+import { Suspense, type ReactNode } from "react";
+import { Chip, Stars } from "@/components/ui";
 import { VOCATION_LABEL } from "@/lib/auth";
 import { getSpotCommunity } from "@/lib/community";
 import { ELEMENT_COLOR, ELEMENT_LABEL, ELEMENTS, recommendedCharm, spotCreatures, spotProfile, type Creature, type Element } from "@/lib/creatures";
 import { confidence, VOCATIONS } from "@/lib/guide";
 import { formatCompact } from "@/lib/hunt-parser";
+import { recommendImbuements } from "@/lib/imbuements";
 import { getPublishedRoutes, getRoute } from "@/lib/route-data";
 import { ROUTE_KIND_LABEL } from "@/lib/routes";
 import { spotSlug } from "@/lib/spot-match";
-import { getHuntingPlaces } from "@/lib/tibiawiki";
-import { RouteViewer } from "../../rotas/route-viewer";
+import { getHuntingPlaces, type HuntingPlace } from "@/lib/tibiawiki";
+import { SpotMap, type MapRoute } from "./spot-map";
 
 type Params = Promise<{ slug: string }>;
 
@@ -29,68 +30,72 @@ export async function generateMetadata({ params }: { params: Params }): Promise<
   const place = findPlace((await params).slug);
   return {
     title: place ? `${place.name} — hunting place` : "Spot não encontrado",
-    description: place ? `${place.name}${place.city ? ` (${place.city})` : ""}: criaturas, fraquezas, charms, level recomendado e rotas.` : undefined,
+    description: place ? `${place.name}${place.city ? ` (${place.city})` : ""}: rota, criaturas, fraquezas, imbuements, loot e level recomendado.` : undefined,
   };
 }
 
-async function Community({ slug }: { slug: string }) {
-  const rows = await getSpotCommunity(slug, VOCATIONS);
-  if (rows.length === 0) {
-    return (
-      <p className="text-sm text-muted">
-        Ainda não há hunts suficientes neste spot (mínimo de 3 jogadores e 5 hunts por vocação). Importe as suas para ajudar a comunidade.
-      </p>
-    );
-  }
+function Section({ title, right, children }: { title: string; right?: ReactNode; children: ReactNode }) {
   return (
-    <div className="flex flex-col gap-4">
-      {rows.map((r) => (
-        <div key={r.vocation} className="rounded-lg border border-line bg-raised p-4">
-          <div className="mb-3 flex items-center gap-2">
-            <h3 className="flex-1 font-semibold">{VOCATION_LABEL[r.vocation]}</h3>
-            <Chip tone="info">Confiança {confidence(r.stats.players)}</Chip>
-          </div>
-          <div className="mb-3 flex flex-wrap gap-6">
-            <div><p className="text-[11px] text-faint">XP/h (mediana)</p><p className="font-mono text-lg">{formatCompact(r.stats.median_xp_h)}</p></div>
-            <div><p className="text-[11px] text-faint">Lucro/h (mediana)</p><p className="font-mono text-lg">{formatCompact(r.stats.median_profit_h)} gp</p></div>
-            <div><p className="text-[11px] text-faint">Amostra</p><p className="font-mono text-lg">{r.stats.players} jog. · {r.stats.hunts} hunts</p></div>
-          </div>
-          <p className="mb-1 text-xs font-semibold text-muted">Sets mais usados por quem vai bem aqui</p>
-          {r.sets.length === 0 ? (
-            <p className="text-xs text-faint">Ainda sem set com 3 ou mais jogadores acima da mediana.</p>
-          ) : (
-            <ul className="flex flex-wrap gap-2">
-              {r.sets.map((s) => <li key={s.name}><Chip>{s.name} · {s.players}</Chip></li>)}
-            </ul>
-          )}
-        </div>
-      ))}
+    <section className="flex flex-col gap-2">
+      <div className="flex items-center gap-2">
+        <h2 className="flex-1 text-xs font-bold tracking-[0.08em] text-yellow">{title}</h2>
+        {right}
+      </div>
+      <div className="rounded-xl border border-line bg-surface p-3">{children}</div>
+    </section>
+  );
+}
+
+function Stat({ label, value, hint }: { label: string; value: string; hint?: string }) {
+  return (
+    <div className="flex-1 px-4 py-3">
+      <p className="text-[10px] font-semibold tracking-[0.08em] text-faint">{label}</p>
+      <p className="font-mono text-xl font-medium">{value}</p>
+      {hint && <p className="text-[10px] text-faint">{hint}</p>}
     </div>
   );
 }
 
-async function SpotRoutes({ slug }: { slug: string }) {
-  const routes = await getPublishedRoutes({ spotSlug: slug, limit: 10 });
-  const best = routes.find((r) => r.kind === "hunt") ?? routes[0];
-  const detail = best ? await getRoute(best.id) : null;
+function recommendedLevelText(place: HuntingPlace) {
+  const all = [place.level.knights, place.level.paladins, place.level.mages].filter((v): v is number => v != null);
+  return all.length ? `${Math.min(...all)}+` : "—";
+}
+
+async function HeaderStats({ place, slug }: { place: HuntingPlace; slug: string }) {
+  const rows = await getSpotCommunity(slug, VOCATIONS);
+  const best = rows.slice().sort((a, b) => b.stats.median_xp_h - a.stats.median_xp_h)[0];
+  return (
+    <div className="flex divide-x divide-line rounded-xl border border-line bg-surface">
+      <Stat label="NÍVEL RECOMENDADO" value={recommendedLevelText(place)} />
+      <Stat label="XP/H" value={best ? formatCompact(best.stats.median_xp_h) : "—"} hint={best ? `mediana · ${VOCATION_LABEL[best.vocation]}` : "sem dados da comunidade"} />
+      <Stat label="LUCRO/H" value={best ? formatCompact(best.stats.median_profit_h) : "—"} hint={best ? `${best.stats.players} jogadores` : "importe suas hunts"} />
+    </div>
+  );
+}
+
+function toMapRoute(r: Awaited<ReturnType<typeof getRoute>>): MapRoute {
+  return r && r.points.length ? { id: r.id, title: r.title, points: r.points, pois: r.pois } : null;
+}
+
+async function MapAndRouteInfo({ slug, center }: { slug: string; center: { x: number; y: number; z: number } | null }) {
+  const routes = await getPublishedRoutes({ spotSlug: slug, limit: 20 });
+  const huntSummary = routes.find((r) => r.kind === "hunt");
+  const accessSummary = routes.find((r) => r.kind === "acesso");
+  const [hunt, access] = await Promise.all([huntSummary ? getRoute(huntSummary.id) : null, accessSummary ? getRoute(accessSummary.id) : null]);
+  return { map: <SpotMap slug={slug} hunt={toMapRoute(hunt)} access={toMapRoute(access)} center={center} />, hunt, routes };
+}
+
+async function MapColumn({ slug, center }: { slug: string; center: { x: number; y: number; z: number } | null }) {
+  const { map, routes } = await MapAndRouteInfo({ slug, center });
   return (
     <div className="flex flex-col gap-3">
-      {detail && detail.points.length > 0 && (
-        <div>
-          <p className="mb-2 text-xs font-semibold text-muted">
-            {ROUTE_KIND_LABEL[detail.kind]} mais votada: <Link href={`/rotas/${detail.id}`} className="text-yellow hover:underline">{detail.title}</Link>
-          </p>
-          <RouteViewer points={detail.points} pois={detail.pois} />
-        </div>
-      )}
-      {routes.length === 0 ? (
-        <p className="text-sm text-muted">Nenhuma rota publicada para este spot ainda.</p>
-      ) : (
-        <ul className="flex flex-col divide-y divide-line">
+      {map}
+      {routes.length > 0 && (
+        <ul className="flex flex-col divide-y divide-line rounded-xl border border-line bg-surface px-3">
           {routes.map((r) => (
-            <li key={r.id} className="flex items-center gap-3 py-2 text-sm">
+            <li key={r.id} className="flex items-center gap-2 py-2 text-sm">
               <span className="rounded border border-line-strong px-1.5 py-0.5 text-[10px] text-muted">{ROUTE_KIND_LABEL[r.kind]}</span>
-              <Link href={`/rotas/${r.id}`} className="flex-1 font-medium hover:text-yellow hover:underline">{r.title}</Link>
+              <Link href={`/rotas/${r.id}`} className="flex-1 truncate hover:text-yellow hover:underline">{r.title}</Link>
               <span className="font-mono text-xs text-muted">{r.score > 0 ? `+${r.score}` : r.score}</span>
             </li>
           ))}
@@ -98,6 +103,41 @@ async function SpotRoutes({ slug }: { slug: string }) {
       )}
       <Link href={`/rotas/nova?spot=${slug}`} className="text-xs font-semibold text-yellow hover:underline">+ Desenhar uma rota para este spot</Link>
     </div>
+  );
+}
+
+async function RouteRequirements({ slug }: { slug: string }) {
+  const routes = await getPublishedRoutes({ spotSlug: slug, limit: 5 });
+  const top = routes.find((r) => r.kind === "hunt") ?? routes[0];
+  const detail = top ? await getRoute(top.id) : null;
+  return (
+    <>
+      <Section title="REQUISITOS DA ROTA">
+        {detail?.requirements ? <p className="whitespace-pre-line text-sm">{detail.requirements}</p> : <p className="text-sm text-faint">Nenhum requisito informado pela comunidade.</p>}
+      </Section>
+      <Section title="SUPRIMENTOS RECOMENDADOS">
+        {detail?.supplies ? <p className="whitespace-pre-line text-sm">{detail.supplies}</p> : <p className="text-sm text-faint">Ainda sem sugestão da comunidade. Adicione na sua rota.</p>}
+      </Section>
+    </>
+  );
+}
+
+async function CommunityByVocation({ slug }: { slug: string }) {
+  const rows = await getSpotCommunity(slug, VOCATIONS);
+  if (rows.length === 0) return <p className="text-sm text-faint">Mínimo de 3 jogadores e 5 hunts por vocação. Importe as suas para ajudar.</p>;
+  return (
+    <ul className="flex flex-col gap-3">
+      {rows.map((r) => (
+        <li key={r.vocation} className="text-sm">
+          <div className="flex items-center gap-2">
+            <span className="flex-1 font-semibold">{VOCATION_LABEL[r.vocation]}</span>
+            <Chip tone="info">{confidence(r.stats.players)}</Chip>
+          </div>
+          <p className="font-mono text-xs text-muted">{formatCompact(r.stats.median_xp_h)} XP/h · {formatCompact(r.stats.median_profit_h)} gp/h · {r.stats.players} jog.</p>
+          {r.sets.length > 0 && <p className="text-xs text-faint">Sets: {r.sets.map((s) => s.name).join(", ")}</p>}
+        </li>
+      ))}
+    </ul>
   );
 }
 
@@ -112,34 +152,36 @@ function ElementChip({ element, mod }: { element: Element; mod: number | null })
   );
 }
 
-function CreatureCard({ c }: { c: Creature }) {
+function CreatureRow({ c }: { c: Creature }) {
   const charm = recommendedCharm(c);
   return (
-    <div className="rounded-lg border border-line bg-raised p-3">
-      <div className="flex items-center gap-3">
-        <div className="grid size-12 shrink-0 place-items-center rounded-md bg-ink">
-          {c.image && <Image src={c.image} alt={c.name} width={40} height={40} unoptimized className="pixelated size-10 object-contain" />}
+    <div className="rounded-xl border border-line bg-surface">
+      <div className="flex items-center gap-3 p-3">
+        <div className="grid size-14 shrink-0 place-items-center">
+          {c.image && <Image src={c.image} alt={c.name} width={56} height={56} unoptimized className="pixelated size-14 object-contain" />}
         </div>
         <div className="min-w-0 flex-1">
-          <a href={c.url} target="_blank" rel="noopener noreferrer" className="font-semibold hover:text-yellow hover:underline">{c.name}</a>
+          <a href={c.url} target="_blank" rel="noopener noreferrer" className="font-bold uppercase tracking-wide hover:text-yellow">{c.name}</a>
           {c.isBoss && <span className="ml-2 text-[10px] font-semibold text-negative">BOSS</span>}
-          <p className="text-xs text-muted">{c.bestiaryClass ?? "—"}</p>
+          <p className="font-mono text-xs"><span className="text-negative">♥</span> {c.hp?.toLocaleString("pt-BR") ?? "—"}</p>
+          <p className="font-mono text-xs"><span className="text-yellow">xp</span> {c.exp?.toLocaleString("pt-BR") ?? "—"}</p>
         </div>
-        <div className="text-right font-mono text-xs">
-          <p><span className="text-faint">HP </span>{c.hp?.toLocaleString("pt-BR") ?? "—"}</p>
-          <p><span className="text-faint">XP </span>{c.exp?.toLocaleString("pt-BR") ?? "—"}</p>
+        {charm && charm.mod > 100 && (
+          <div className="text-right">
+            <p className="text-[10px] text-faint">CHARM</p>
+            <p className="text-sm font-semibold" style={{ color: ELEMENT_COLOR[charm.element] }}>{charm.charm}</p>
+            <p className="text-[10px] text-muted">{ELEMENT_LABEL[charm.element]} {charm.mod}%</p>
+          </div>
+        )}
+      </div>
+      <details className="border-t border-line">
+        <summary className="cursor-pointer list-none py-2 text-center text-[11px] font-semibold tracking-wide text-muted hover:text-fg [&::-webkit-details-marker]:hidden">
+          › RESISTÊNCIAS
+        </summary>
+        <div className="flex flex-wrap gap-1.5 px-3 pb-3">
+          {ELEMENTS.map((e) => <ElementChip key={e} element={e} mod={c.mods[e]} />)}
         </div>
-      </div>
-      {charm && charm.mod > 100 && (
-        <p className="mt-2 text-xs">
-          <span className="text-faint">Charm recomendado: </span>
-          <span className="font-semibold" style={{ color: ELEMENT_COLOR[charm.element] }}>{charm.charm}</span>
-          <span className="text-muted"> ({ELEMENT_LABEL[charm.element]} {charm.mod}%)</span>
-        </p>
-      )}
-      <div className="mt-2 flex flex-wrap gap-1.5">
-        {ELEMENTS.map((e) => <ElementChip key={e} element={e} mod={c.mods[e]} />)}
-      </div>
+      </details>
     </div>
   );
 }
@@ -148,83 +190,100 @@ export default async function SpotPage({ params }: { params: Params }) {
   const { slug } = await params;
   const place = findPlace(slug);
   if (!place) notFound();
-  const c = place.coords[0];
+  const c = place.coords[0] ?? null;
   const creatures = spotCreatures(place);
   const profile = spotProfile(creatures);
+  const imbuements = recommendImbuements(profile);
 
   return (
     <>
       <Link href="/hunts" className="mb-3 inline-block text-xs text-muted hover:text-yellow">← Hunting places</Link>
-      <PageHeader title={place.name} subtitle={[place.city, place.vocation].filter(Boolean).join(" · ") || undefined} />
-      <div className="grid gap-4 lg:grid-cols-[1fr_380px]">
-        <div className="flex flex-col gap-4">
-          <Card title="Dados da comunidade" right="medianas por vocação">
-            <Suspense fallback={<div className="h-24 animate-pulse rounded-lg bg-raised" />}>
-              <Community slug={slug} />
-            </Suspense>
-          </Card>
-          <Card title="Rotas da comunidade">
-            <Suspense fallback={<div className="h-16 animate-pulse rounded-lg bg-raised" />}>
-              <SpotRoutes slug={slug} />
-            </Suspense>
-          </Card>
-          <Card title="Criaturas e charms" right={`${creatures.length} criaturas`}>
-            {creatures.length === 0 ? (
-              <p className="text-sm text-muted">Não informado.</p>
-            ) : (
-              <div className="grid gap-3 xl:grid-cols-2">
-                {creatures.map((cr) => <CreatureCard key={cr.name} c={cr} />)}
+      <div className="mb-5 flex flex-col gap-4 xl:flex-row xl:items-end">
+        <div className="min-w-0 flex-1">
+          <h1 className="text-2xl font-bold md:text-[28px]">{place.name}</h1>
+          <p className="mt-1 text-sm text-muted">{[place.city, place.location].filter(Boolean).join(" · ")}</p>
+        </div>
+        <Suspense fallback={<div className="h-16 w-full animate-pulse rounded-xl bg-surface xl:w-[520px]" />}>
+          <div className="xl:w-[560px]">
+            <HeaderStats place={place} slug={slug} />
+          </div>
+        </Suspense>
+      </div>
+
+      <div className="grid gap-5 xl:grid-cols-[1.25fr_1fr_0.9fr]">
+        <div className="flex flex-col gap-3">
+          <Suspense fallback={<div className="h-[560px] animate-pulse rounded-xl bg-surface" />}>
+            <MapColumn slug={slug} center={c} />
+          </Suspense>
+        </div>
+
+        <Section title="CRIATURAS" right={<span className="text-xs text-muted">{creatures.length}</span>}>
+          {creatures.length === 0 ? (
+            <p className="text-sm text-faint">Não informado.</p>
+          ) : (
+            <div className="flex flex-col gap-3">
+              {creatures.map((cr) => <CreatureRow key={cr.name} c={cr} />)}
+            </div>
+          )}
+        </Section>
+
+        <div className="flex flex-col gap-5">
+          <Suspense fallback={<div className="h-32 animate-pulse rounded-xl bg-surface" />}>
+            <RouteRequirements slug={slug} />
+          </Suspense>
+          <Section title="IMBUEMENTS RECOMENDADOS">
+            <ul className="flex flex-col gap-2">
+              {imbuements.map((i) => (
+                <li key={i.name} className="flex items-start gap-2 text-sm">
+                  <span className="rounded-md border border-line-strong bg-raised px-2 py-0.5 text-xs font-semibold text-yellow">{i.name}</span>
+                  <span className="min-w-0 flex-1">
+                    <span className="text-fg">{i.effect}</span>
+                    <span className="block text-[11px] text-faint">{i.slot} · {i.reason}</span>
+                  </span>
+                </li>
+              ))}
+            </ul>
+          </Section>
+          <Section title="FRAQUEZAS E DANO RECEBIDO">
+            <p className="text-sm">
+              Melhor elemento:{" "}
+              {profile.bestElement && profile.bestElement.mod > 100 ? (
+                <span className="font-semibold" style={{ color: ELEMENT_COLOR[profile.bestElement.element] }}>
+                  {ELEMENT_LABEL[profile.bestElement.element]} ({profile.bestElement.mod}%)
+                </span>
+              ) : (
+                <span className="text-muted">sem fraqueza clara</span>
+              )}
+            </p>
+            {profile.damageTaken.length > 0 && (
+              <div className="mt-2 flex flex-wrap gap-1.5">
+                {profile.damageTaken.slice(0, 6).map((d) => (
+                  <span key={d.element} className="rounded-md border border-line bg-ink px-2 py-1 font-mono text-[11px]">
+                    {ELEMENT_LABEL[d.element as Element] ?? d.element} {d.max.toLocaleString("pt-BR")}
+                  </span>
+                ))}
               </div>
             )}
-          </Card>
-        </div>
-        <div className="flex flex-col gap-4">
-          <Card title="Perfil do spot">
-            <dl className="flex flex-col gap-3 text-sm">
-              <div>
-                <dt className="text-xs text-faint">Melhor elemento de ataque (média)</dt>
-                <dd>
-                  {profile.bestElement && profile.bestElement.mod > 100 ? (
-                    <span style={{ color: ELEMENT_COLOR[profile.bestElement.element] }} className="font-semibold">
-                      {ELEMENT_LABEL[profile.bestElement.element]} ({profile.bestElement.mod}%)
-                    </span>
-                  ) : (
-                    <span className="text-muted">Sem fraqueza clara</span>
-                  )}
-                </dd>
-              </div>
-              {profile.damageTaken.length > 0 && (
-                <div>
-                  <dt className="text-xs text-faint">Dano recebido (máximo por elemento)</dt>
-                  <dd className="mt-1 flex flex-wrap gap-1.5">
-                    {profile.damageTaken.slice(0, 5).map((d) => (
-                      <span key={d.element} className="rounded-md border border-line bg-ink px-2 py-1 font-mono text-[11px]">
-                        {ELEMENT_LABEL[d.element as Element] ?? d.element} {d.max.toLocaleString("pt-BR")}
-                      </span>
-                    ))}
-                  </dd>
-                </div>
-              )}
-              {profile.maxHit != null && (
-                <div><dt className="text-xs text-faint">Maior dano somado de uma criatura</dt><dd className="font-mono">{profile.maxHit.toLocaleString("pt-BR")}</dd></div>
-              )}
-              {profile.expPerHp != null && (
-                <div><dt className="text-xs text-faint">XP por ponto de vida (média)</dt><dd className="font-mono">{profile.expPerHp}</dd></div>
-              )}
-              {profile.bestiaryClasses.length > 0 && (
-                <div><dt className="text-xs text-faint">Classes do bestiário</dt><dd>{profile.bestiaryClasses.join(", ")}</dd></div>
-              )}
-            </dl>
-          </Card>
-          <Card title="Recomendado pelo TibiaWiki">
+            {profile.bestiaryClasses.length > 0 && <p className="mt-2 text-xs text-faint">Bestiário: {profile.bestiaryClasses.join(", ")}</p>}
+          </Section>
+          <Section title="QUEDA VALIOSA" right={<a href={place.url} target="_blank" rel="noopener noreferrer" className="text-xs text-info hover:underline">TibiaWiki</a>}>
+            {place.bestLoot.length === 0 ? (
+              <p className="text-sm text-faint">Não informado.</p>
+            ) : (
+              <ul className="flex flex-wrap gap-2">
+                {place.bestLoot.map((l) => <li key={l} className="rounded-lg border border-line-strong bg-raised px-2.5 py-1.5 text-xs">{l}</li>)}
+              </ul>
+            )}
+          </Section>
+          <Section title="RECOMENDADO PELO TIBIAWIKI">
             <table className="w-full text-left text-sm">
-              <thead className="text-[11px] tracking-[0.06em] text-faint">
-                <tr><th className="pb-2 font-semibold"></th><th className="font-semibold">LEVEL</th><th className="font-semibold">SKILL</th><th className="font-semibold">DEF</th></tr>
+              <thead className="text-[10px] tracking-[0.06em] text-faint">
+                <tr><th className="pb-1 font-semibold">VOCAÇÃO</th><th className="font-semibold">LEVEL</th><th className="font-semibold">SKILL</th><th className="font-semibold">DEF</th></tr>
               </thead>
               <tbody>
                 {(["knights", "paladins", "mages"] as const).map((v) => (
                   <tr key={v} className="border-t border-line">
-                    <td className="py-2 capitalize text-muted">{v}</td>
+                    <td className="py-1.5 capitalize text-muted">{v}</td>
                     <td className="font-mono">{place.level[v] ?? "—"}</td>
                     <td className="font-mono">{place.skill[v] ?? "—"}</td>
                     <td className="font-mono">{place.defense[v] ?? "—"}</td>
@@ -232,30 +291,31 @@ export default async function SpotPage({ params }: { params: Params }) {
                 ))}
               </tbody>
             </table>
-            <dl className="mt-4 grid grid-cols-[60px_1fr] gap-1 text-sm">
+            <dl className="mt-3 grid grid-cols-[48px_1fr] gap-1 text-sm">
               <dt className="text-faint">XP</dt><dd><Stars value={place.exp.stars} /></dd>
               <dt className="text-faint">Loot</dt><dd><Stars value={place.loot.stars} /></dd>
             </dl>
-            {place.bestLoot.length > 0 && <p className="mt-3 text-sm text-muted">Melhor loot: {place.bestLoot.join(", ")}</p>}
-            {c && <p className="mt-3 font-mono text-xs text-faint">Coordenadas: {c.x}, {c.y}, andar {c.z}</p>}
-            {place.location && <p className="mt-2 text-xs text-muted">{place.location}</p>}
-          </Card>
+          </Section>
+          <Section title="COMUNIDADE POR VOCAÇÃO">
+            <Suspense fallback={<div className="h-12 animate-pulse rounded bg-raised" />}>
+              <CommunityByVocation slug={slug} />
+            </Suspense>
+          </Section>
           {place.creatures.length > 0 && (
-            <Card title="Áreas">
+            <Section title="ÁREAS">
               <dl className="flex flex-col gap-2 text-sm">
                 {place.creatures.map((s) => (
-                  <div key={s.section} className="rounded-lg bg-raised p-3">
+                  <div key={s.section}>
                     <dt className="text-xs font-semibold text-muted">{s.section}</dt>
-                    <dd className="mt-1">{s.creatures.join(", ")}</dd>
+                    <dd>{s.creatures.join(", ")}</dd>
                   </div>
                 ))}
               </dl>
-            </Card>
+            </Section>
           )}
           <p className="text-xs text-faint">
-            Fonte:{" "}
-            <a href={place.url} target="_blank" rel="noopener noreferrer" className="underline">{place.title} no TibiaWiki</a>{" "}
-            e páginas das criaturas (CC-BY-SA 3.0), adaptado. Imagens: arte do Tibia © CipSoft.
+            Fonte: <a href={place.url} target="_blank" rel="noopener noreferrer" className="underline">{place.title} no TibiaWiki</a> e páginas das criaturas
+            (CC-BY-SA 3.0), adaptado. Imagens: arte do Tibia © CipSoft. Imbuements e charms: sugestão automática do Loot Ledger.
           </p>
         </div>
       </div>

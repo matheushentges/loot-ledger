@@ -15,7 +15,8 @@ async function Editor({ searchParams }: { searchParams: SearchParams }) {
   const places = getHuntingPlaces();
   const place = slug ? places.find((p) => spotSlug(p.title) === slug) : undefined;
   const spotNames = [...new Set(places.map((p) => p.name))].sort();
-  return <RouteEditor initial={{ spotName: place?.name, center: place?.coords[0] ?? null }} spotNames={spotNames} />;
+  const kind = sp.tipo === "acesso" ? "acesso" : "hunt";
+  return <RouteEditor initial={{ kind, spotName: place?.name, center: place?.coords[0] ?? null }} spotNames={spotNames} />;
 }
 
 export default function NovaRotaPage({ searchParams }: { searchParams: SearchParams }) {
