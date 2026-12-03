@@ -1,6 +1,7 @@
 import Link from "next/link";
 import type { ReactNode } from "react";
 import { TibiaIcon } from "@/components/tibia-icon";
+import type { TibiaIconKey } from "@/lib/tibia-icons";
 
 export function PageHeader({ title, subtitle, actions }: { title: string; subtitle?: string; actions?: ReactNode }) {
   return (
@@ -64,5 +65,19 @@ export function Stars({ value }: { value: number | null }) {
         <TibiaIcon key={i} name={i < full ? "ind.star" : "ind.star-empty"} size={13} className={i < full ? "" : "opacity-50"} />
       ))}
     </span>
+  );
+}
+
+/** Número de destaque com rótulo (dashboard, sessão, perfil). `hint` aparece pequeno embaixo. */
+export function StatTile({ label, value, icon, hint, tone }: { label: string; value: ReactNode; icon?: TibiaIconKey; hint?: ReactNode; tone?: "positive" | "negative" }) {
+  return (
+    <div className="rounded-xl border border-line bg-surface p-4 md:p-5">
+      <p className="flex items-center gap-1.5 text-[13px] text-muted">
+        {icon && <TibiaIcon name={icon} size={16} />}
+        {label}
+      </p>
+      <p className={`mt-2 font-mono text-2xl font-medium md:text-[28px] ${tone === "positive" ? "text-positive" : tone === "negative" ? "text-negative" : ""}`}>{value}</p>
+      {hint && <p className="mt-1 text-xs text-faint">{hint}</p>}
+    </div>
   );
 }

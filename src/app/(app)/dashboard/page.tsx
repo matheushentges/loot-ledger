@@ -1,28 +1,17 @@
 import type { Metadata } from "next";
-import { TibiaIcon } from "@/components/tibia-icon";
-import { coinFor, type TibiaIconKey } from "@/lib/tibia-icons";
+import { coinFor } from "@/lib/tibia-icons";
 import Link from "next/link";
 import { Suspense } from "react";
-import { ButtonLink, Card, EmptyState, PageHeader } from "@/components/ui";
+import { ButtonLink, Card, EmptyState, PageHeader, StatTile } from "@/components/ui";
 import { getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
 import { formatCompact, formatDuration, perHour } from "@/lib/hunt-parser";
 import { getDashboard } from "@/lib/hunts";
+import { huntXp } from "@/lib/hunt-stats";
+import { formatHuntDate } from "@/lib/format";
 import { getMyFavorites } from "@/lib/favorites";
 import { ROUTE_KIND_LABEL } from "@/lib/routes";
 
 export const metadata: Metadata = { title: "Dashboard" };
-
-function Kpi({ label, value, icon }: { label: string; value: string; icon?: TibiaIconKey }) {
-  return (
-    <div className="rounded-xl border border-line bg-surface p-4 md:p-5">
-      <p className="flex items-center gap-1.5 text-[13px] text-muted">
-        {icon && <TibiaIcon name={icon} size={16} />}
-        {label}
-      </p>
-      <p className="mt-2 font-mono text-2xl font-medium md:text-[28px]">{value}</p>
-    </div>
-  );
-}
 
 function capitalize(s: string) {
   return s.replace(/\b\w/g, (c) => c.toUpperCase());
@@ -53,7 +42,7 @@ async function DashboardContent() {
   }
 
   const recent = hunts.slice(0, 14).reverse();
-  const bars = recent.map((h) => perHour(h.raw_xp ?? h.xp, h.duration_seconds) ?? 0);
+  const bars = recent.map((h) => perHour(huntXp(h), h.duration_seconds) ?? 0);
   const maxBar = Math.max(...bars, 1);
   const maxMonster = topMonsters[0]?.count ?? 1;
 
@@ -61,10 +50,10 @@ async function DashboardContent() {
     <>
       <p className="-mt-4 mb-6 text-sm text-muted">{subtitle}</p>
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">
-        <Kpi label="XP/h médio" icon="ind.xp" value={formatCompact(totals.xpPerHour)} />
-        <Kpi label="Lucro/h médio" icon={coinFor(totals.profitPerHour ?? 0)} value={`${formatCompact(totals.profitPerHour)} gp`} />
-        <Kpi label="Hunts registradas" value={String(totals.count)} />
-        <Kpi label="Tempo ativo" value={formatDuration(totals.seconds)} />
+        <StatTile label="XP/h médio" icon="ind.xp" value={formatCompact(totals.xpPerHour)} />
+        <StatTile label="Lucro/h médio" icon={coinFor(totals.profitPerHour ?? 0)} value={`${formatCompact(totals.profitPerHour)} gp`} />
+        <StatTile label="Hunts registradas" value={String(totals.count)} />
+        <StatTile label="Tempo ativo" value={formatDuration(totals.seconds)} />
       </div>
 
       <div className="mb-4 grid gap-4 lg:grid-cols-[1fr_360px]">
@@ -98,7 +87,7 @@ async function DashboardContent() {
         </Card>
       </div>
 
-      <Card title="Últimas hunts" right={`${hunts.length} no período`}>
+      <Card title="Últimas hunts" right={<Link href="/sessoes" className="text-yellow hover:underline">ver todas ({hunts.length} no período) →</Link>}>
         <div className="overflow-x-auto">
           <table className="w-full min-w-[640px] text-left text-[13px]">
             <thead className="text-[11px] tracking-[0.06em] text-faint">
@@ -114,13 +103,11 @@ async function DashboardContent() {
               {hunts.slice(0, 10).map((h) => (
                 <tr key={h.id} className="border-t border-line">
                   <td className="py-3">
-                    {h.started_at
-                      ? new Date(h.started_at).toLocaleString("pt-BR", { day: "2-digit", month: "2-digit", hour: "2-digit", minute: "2-digit", timeZone: "America/Sao_Paulo" })
-                      : "—"}
+                    <Link href={`/sessoes/${h.id}`} className="hover:text-yellow hover:underline">{formatHuntDate(h.started_at)}</Link>
                   </td>
                   <td className="font-medium">{h.spot ? <Link href={`/guia/${h.spot.slug}`} className="hover:text-yellow hover:underline">{h.spot.name}</Link> : <span className="text-faint">não detectado</span>}</td>
                   <td className="font-mono">{formatDuration(h.duration_seconds)}</td>
-                  <td className="font-mono">{formatCompact(perHour(h.raw_xp ?? h.xp, h.duration_seconds))}</td>
+                  <td className="font-mono">{formatCompact(perHour(huntXp(h), h.duration_seconds))}</td>
                   <td className={`font-mono ${(h.balance ?? 0) < 0 ? "text-negative" : ""}`}>{formatCompact(perHour(h.balance, h.duration_seconds))}</td>
                 </tr>
               ))}

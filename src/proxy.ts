@@ -3,7 +3,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // Rotas que exigem login. O Guia e as páginas legais continuam públicos.
 // As áreas de admin ficam de fora de propósito: quem não é o dono recebe 404 (sem revelar que existem).
-const PROTECTED = ["/dashboard", "/importar", "/evolucao", "/personagens", "/onboarding", "/conta"];
+const PROTECTED = ["/dashboard", "/importar", "/evolucao", "/personagens", "/onboarding", "/conta", "/sessoes"];
 // Áreas de admin: só o dono do site (public.is_owner(), pelo ID do Discord). Os outros recebem 404 aqui mesmo.
 const ADMIN = ["/admin", "/rotas/moderacao", "/streamers/admin", "/sobre/apoiadores"];
 

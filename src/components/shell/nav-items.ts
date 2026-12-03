@@ -7,6 +7,7 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/dashboard", label: "Dashboard", short: "Início", icon: "nav.dashboard", mobile: true },
   { href: "/importar", label: "Importar hunt", short: "Importar", icon: "nav.import", mobile: true },
   { href: "/evolucao", label: "Evolução", short: "Evolução", icon: "nav.evolution", mobile: true },
+  { href: "/sessoes", label: "Minhas hunts", short: "Sessões", icon: "ind.gold", mobile: false },
   { href: "/hunts", label: "Hunting places", short: "Hunts", icon: "nav.hunts", mobile: true },
   { href: "/rotas", label: "Rotas de hunt", short: "Rotas", icon: "nav.routes", mobile: false },
   { href: "/comunidade", label: "Comunidade", short: "Comunidade", icon: "nav.community", mobile: false },

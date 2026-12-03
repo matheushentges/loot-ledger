@@ -20,8 +20,11 @@ export function damageIcon(element: string): string | null {
   return assets.elements[element]?.path ?? null;
 }
 
+const itemsLower = new Map(Object.entries(assets.items).map(([k, v]) => [k.toLowerCase(), v.path]));
+
+/** Ícone de um item pelo nome (aceita qualquer caixa: o Hunt Analyser escreve tudo em minúsculas). */
 export function itemIcon(name: string): string | null {
-  return assets.items[name]?.path ?? null;
+  return assets.items[name]?.path ?? itemsLower.get(name.trim().toLowerCase()) ?? null;
 }
 
 const supplies = new Map(Object.entries(supplyRaw as Record<string, string>).map(([k, v]) => [k.toLowerCase(), v]));
