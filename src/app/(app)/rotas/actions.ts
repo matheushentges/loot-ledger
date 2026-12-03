@@ -7,6 +7,7 @@ import { parseRoutePayload } from "@/lib/routes";
 import { spotSlug } from "@/lib/spot-match";
 import { createClient } from "@/lib/supabase/server";
 import { getHuntingPlaces } from "@/lib/tibiawiki";
+import { requireOwner } from "@/lib/admin";
 
 export type RouteFormState = { error?: string };
 
@@ -123,8 +124,9 @@ export async function voteRoute(form: FormData): Promise<void> {
 export async function moderateRoute(form: FormData): Promise<void> {
   const routeId = String(form.get("route_id") ?? "");
   const status = form.get("status") === "published" ? "published" : "rejected";
+  await requireOwner("/rotas/moderacao");
   const supabase = await createClient();
-  // a RLS só permite essa mudança para quem tem profiles.is_admin = true
+  // a RLS também só permite essa mudança ao dono (public.is_owner())
   await supabase.from("routes").update({ status, updated_at: new Date().toISOString() }).eq("id", routeId);
   refresh();
 }

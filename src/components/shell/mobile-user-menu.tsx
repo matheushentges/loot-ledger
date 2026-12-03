@@ -2,7 +2,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { TibiaIcon } from "@/components/tibia-icon";
 import { getCurrentUser } from "@/lib/auth";
-import { isAdmin } from "@/lib/route-data";
+import { isOwner } from "@/lib/admin";
 
 const item = "flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-fg hover:bg-raised";
 
@@ -15,7 +15,7 @@ export async function MobileUserMenu() {
       </Link>
     );
   }
-  const admin = await isAdmin(user.id);
+  const admin = await isOwner();
   return (
     <details className="relative">
       <summary className="flex cursor-pointer list-none items-center rounded-full [&::-webkit-details-marker]:hidden" aria-label="Menu da conta">
@@ -36,6 +36,7 @@ export async function MobileUserMenu() {
         {admin && <Link href="/rotas/moderacao" className={item}><TibiaIcon name="ui.moderation" size={20} />Moderação</Link>}
         {admin && <Link href="/sobre/apoiadores" className={item}><TibiaIcon name="ind.crystal" size={20} />Apoiadores</Link>}
         {admin && <Link href="/streamers/admin" className={item}><TibiaIcon name="ind.crystal" size={20} />Streamers (admin)</Link>}
+        {admin && <Link href="/admin/registro" className={item}><TibiaIcon name="ui.moderation" size={20} />Registro de ações</Link>}
         <form action="/auth/signout" method="post">
           <button type="submit" className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-negative hover:bg-raised"><TibiaIcon name="ui.logout" size={20} />Sair</button>
         </form>

@@ -1,17 +1,17 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { getCurrentUser } from "@/lib/auth";
-import { isAdmin } from "@/lib/route-data";
 import { createClient } from "@/lib/supabase/server";
+import { requireOwner } from "@/lib/admin";
 
 export type SupporterFormState = { error?: string; ok?: boolean };
 
 const clean = (v: FormDataEntryValue | null) => String(v ?? "").trim();
 
+/** Só o dono, com login recente (senão 404 ou confirmação pelo Discord). */
 async function requireAdmin() {
-  const user = await getCurrentUser();
-  return (await isAdmin(user?.id)) ? createClient() : null;
+  await requireOwner("/sobre/apoiadores");
+  return createClient();
 }
 
 export async function addSupporter(_prev: SupporterFormState, form: FormData): Promise<SupporterFormState> {

@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Card, EmptyState, PageHeader } from "@/components/ui";
-import { getCurrentUser } from "@/lib/auth";
-import { isAdmin } from "@/lib/route-data";
+import { Card, PageHeader } from "@/components/ui";
 import { getStreamers } from "@/lib/streamer-data";
 import { channelUrl } from "@/lib/streamers";
 import { removeStreamer, toggleFeatured } from "../actions";
 import { StreamerForm } from "./streamer-form";
+import { AdminGate } from "@/components/admin-gate";
+import { requireOwner } from "@/lib/admin";
 
-export const metadata: Metadata = { title: "Gerenciar streamers", robots: { index: false } };
+// Sem título próprio: quem não é o dono recebe 404 e não deve saber que a página existe.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 async function Manager() {
-  const user = await getCurrentUser();
-  if (!(await isAdmin(user?.id))) {
-    return <EmptyState title="Acesso restrito">Esta área é só para administradores.</EmptyState>;
-  }
+  await requireOwner("/streamers/admin");
   const streamers = await getStreamers();
   const btn = "rounded-lg border border-line-strong px-3 py-1.5 text-xs font-semibold";
   return (
@@ -61,11 +59,11 @@ async function Manager() {
 
 export default function StreamersAdminPage() {
   return (
-    <>
-      <PageHeader title="Streamers parceiros" subtitle="Quem aparece na aba Streamers." actions={<Link href="/streamers" className="text-sm text-yellow hover:underline">Ver aba Streamers</Link>} />
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface" />}>
+      <AdminGate back="/streamers/admin">
+        <PageHeader title="Streamers parceiros" subtitle="Quem aparece na aba Streamers." actions={<Link href="/streamers" className="text-sm text-yellow hover:underline">Ver aba Streamers</Link>} />
         <Manager />
-      </Suspense>
-    </>
+      </AdminGate>
+    </Suspense>
   );
 }

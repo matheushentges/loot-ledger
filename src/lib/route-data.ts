@@ -63,13 +63,6 @@ export async function getPendingRoutes(): Promise<RouteSummary[]> {
   return (data ?? []) as unknown as RouteSummary[];
 }
 
-export async function isAdmin(userId: string | undefined): Promise<boolean> {
-  if (!userId) return false;
-  const supabase = await createClient();
-  const { data } = await supabase.from("profiles").select("is_admin").eq("id", userId).maybeSingle();
-  return Boolean(data?.is_admin);
-}
-
 export async function getRoute(id: string): Promise<RouteDetail | null> {
   if (!UUID.test(id)) return null;
   const supabase = await createClient();

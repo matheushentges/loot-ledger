@@ -65,7 +65,7 @@ function insertRoute(lines, r, kind, path, place) {
       : "Caminho do depot/cidade até o início da hunt.";
   lines.push(
     "insert into public.routes (id, author_id, spot_id, title, kind, vocations, level_min, tips, status, source_name, source_url) select " +
-      `'${id}', (select id from public.profiles where is_admin order by created_at limit 1), ` +
+      `'${id}', private.owner_user_id(), ` +
       `${place ? `(select id from public.spots where slug = ${q(slug(place.title))})` : "null"}, ${q(title)}, '${kind}', ` +
       `${vocs.length ? q(`{${vocs.join(",")}}`) : "'{}'"}, ${r.level && r.level <= 5000 ? r.level : "null"}, ` +
       `${q(tips || null)}, 'published', ${q(SOURCE)}, ${q(PAGE)};`,

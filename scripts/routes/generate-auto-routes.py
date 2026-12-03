@@ -149,7 +149,7 @@ def main():
         title = ("Rota automática: " + p["name"])[:80]
         lines.append(
             "insert into public.routes (id, author_id, spot_id, title, kind, level_min, tips, status, is_auto) select "
-            f"'{rid}', (select id from public.profiles where is_admin order by created_at limit 1), "
+            f"'{rid}', private.owner_user_id(), "
             f"(select id from public.spots where slug = {q(slug(p['title']))}), {q(title)}, 'hunt', "
             f"{lvl if lvl else 'null'}, {q(TIPS)}, 'published', true;"
         )

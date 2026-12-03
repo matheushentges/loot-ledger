@@ -109,7 +109,7 @@ async function main() {
     );
     lines.push(
       "insert into public.routes (id, author_id, spot_id, title, kind, vocations, level_min, requirements, supplies, tips, status, source_name, source_url) select " +
-        `'${id}', (select id from public.profiles where is_admin order by created_at limit 1), ` +
+        `'${id}', private.owner_user_id(), ` +
         `${place ? `(select id from public.spots where slug = ${q(slug(place.title))})` : "null"}, ${q(title)}, 'hunt', ` +
         `${vocs.length ? q(`{${vocs.join(",")}}`) : "'{}'"}, ${h.level && h.level <= 5000 ? h.level : "null"}, ` +
         `${q(clip(h.requirements.join("\n"), 1000) || null)}, ${q(supplies || null)}, ${q(tips || null)}, 'published', ${q(SOURCE)}, ${q(h.url)};`,

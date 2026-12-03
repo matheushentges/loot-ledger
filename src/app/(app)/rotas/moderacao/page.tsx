@@ -2,17 +2,16 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { Card, EmptyState, PageHeader } from "@/components/ui";
-import { getCurrentUser } from "@/lib/auth";
-import { getPendingRoutes, isAdmin } from "@/lib/route-data";
+import { getPendingRoutes } from "@/lib/route-data";
 import { moderateRoute } from "../actions";
+import { AdminGate } from "@/components/admin-gate";
+import { requireOwner } from "@/lib/admin";
 
-export const metadata: Metadata = { title: "Moderação de rotas" };
+// Sem título próprio: quem não é o dono recebe 404 e não deve saber que a página existe.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 async function Queue() {
-  const user = await getCurrentUser();
-  if (!(await isAdmin(user?.id))) {
-    return <EmptyState title="Acesso restrito">Esta área é só para administradores.</EmptyState>;
-  }
+  await requireOwner("/rotas/moderacao");
   const pending = await getPendingRoutes();
   if (pending.length === 0) return <EmptyState title="Nada para revisar">Nenhuma rota aguardando revisão.</EmptyState>;
   return (
@@ -46,11 +45,11 @@ async function Queue() {
 
 export default function ModeracaoPage() {
   return (
-    <>
-      <PageHeader title="Moderação de rotas" subtitle="Revise o trajeto no mapa antes de publicar." />
-      <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense fallback={<div className="h-48 animate-pulse rounded-xl bg-surface" />}>
+      <AdminGate back="/rotas/moderacao">
+        <PageHeader title="Moderação de rotas" subtitle="Revise o trajeto no mapa antes de publicar." />
         <Queue />
-      </Suspense>
-    </>
+      </AdminGate>
+    </Suspense>
   );
 }

@@ -4,11 +4,10 @@ import { Suspense } from "react";
 import { SupportOptions } from "@/components/support/support-options";
 import { CopyButton } from "@/components/support/copy-button";
 import { TibiaIcon } from "@/components/tibia-icon";
-import { getCurrentUser } from "@/lib/auth";
-import { isAdmin } from "@/lib/route-data";
 import { SUPPORT, SUPPORT_METHOD_LABEL } from "@/lib/support";
 import { getSupporters } from "@/lib/supporters";
 import type { TibiaIconKey } from "@/lib/tibia-icons";
+import { isOwner } from "@/lib/admin";
 
 export const metadata: Metadata = {
   title: "Sobre",
@@ -27,8 +26,7 @@ const h2 = "text-xl font-bold";
 const section = "flex flex-col gap-3 rounded-2xl border border-line bg-surface p-5 md:p-6";
 
 async function Supporters() {
-  const [supporters, user] = await Promise.all([getSupporters(), getCurrentUser()]);
-  const admin = await isAdmin(user?.id);
+  const [supporters, admin] = await Promise.all([getSupporters(), isOwner()]);
   return (
     <section className={section} aria-labelledby="mural">
       <div className="flex items-center gap-3">

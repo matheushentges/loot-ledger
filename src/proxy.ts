@@ -2,7 +2,10 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Rotas que exigem login. O Guia e as páginas legais continuam públicos.
-const PROTECTED = ["/dashboard", "/importar", "/evolucao", "/personagens", "/onboarding", "/conta", "/sobre/apoiadores", "/streamers/admin"];
+// As áreas de admin ficam de fora de propósito: quem não é o dono recebe 404 (sem revelar que existem).
+const PROTECTED = ["/dashboard", "/importar", "/evolucao", "/personagens", "/onboarding", "/conta"];
+// Áreas de admin: só o dono do site (public.is_owner(), pelo ID do Discord). Os outros recebem 404 aqui mesmo.
+const ADMIN = ["/admin", "/rotas/moderacao", "/streamers/admin", "/sobre/apoiadores"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });
@@ -29,8 +32,15 @@ export async function proxy(request: NextRequest) {
   const needsLogin =
     PROTECTED.some((p) => path === p || path.startsWith(`${p}/`)) ||
     path === "/rotas/nova" ||
-    path === "/rotas/moderacao" ||
     /^\/rotas\/[^/]+\/editar$/.test(path);
+  if (ADMIN.some((p) => path === p || path.startsWith(`${p}/`))) {
+    const owner = user ? (await supabase.rpc("is_owner")).data === true : false;
+    if (!owner) {
+      const notFound = NextResponse.rewrite(new URL("/_nao-encontrado", request.url), { status: 404 });
+      for (const c of response.cookies.getAll()) notFound.cookies.set(c);
+      return notFound;
+    }
+  }
   if (!user && needsLogin) {
     const url = request.nextUrl.clone();
     url.pathname = "/";

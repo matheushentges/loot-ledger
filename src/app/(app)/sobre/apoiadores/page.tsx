@@ -1,21 +1,19 @@
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
-import { Card, EmptyState, PageHeader } from "@/components/ui";
-import { getCurrentUser } from "@/lib/auth";
-import { isAdmin } from "@/lib/route-data";
+import { Card, PageHeader } from "@/components/ui";
 import { SUPPORT_METHOD_LABEL } from "@/lib/support";
 import { getSupporters } from "@/lib/supporters";
 import { removeSupporter } from "../actions";
 import { SupporterForm } from "./supporter-form";
+import { AdminGate } from "@/components/admin-gate";
+import { requireOwner } from "@/lib/admin";
 
-export const metadata: Metadata = { title: "Gerenciar apoiadores", robots: { index: false } };
+// Sem título próprio: quem não é o dono recebe 404 e não deve saber que a página existe.
+export const metadata: Metadata = { robots: { index: false, follow: false } };
 
 async function Manager() {
-  const user = await getCurrentUser();
-  if (!(await isAdmin(user?.id))) {
-    return <EmptyState title="Acesso restrito">Esta área é só para administradores.</EmptyState>;
-  }
+  await requireOwner("/sobre/apoiadores");
   const supporters = await getSupporters();
   return (
     <div className="flex flex-col gap-6">
@@ -57,11 +55,11 @@ async function Manager() {
 
 export default function SupportersAdminPage() {
   return (
-    <>
-      <PageHeader title="Mural de apoiadores" subtitle="Quem aparece na página Sobre." actions={<Link href="/sobre" className="text-sm text-yellow hover:underline">Ver página Sobre</Link>} />
-      <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface" />}>
+    <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface" />}>
+      <AdminGate back="/sobre/apoiadores">
+        <PageHeader title="Mural de apoiadores" subtitle="Quem aparece na página Sobre." actions={<Link href="/sobre" className="text-sm text-yellow hover:underline">Ver página Sobre</Link>} />
         <Manager />
-      </Suspense>
-    </>
+      </AdminGate>
+    </Suspense>
   );
 }

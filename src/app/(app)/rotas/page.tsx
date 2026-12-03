@@ -2,15 +2,16 @@ import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ButtonLink, Card, EmptyState, PageHeader } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
-import { getMyRoutes, getPendingRoutes, getPublishedRoutes, isAdmin } from "@/lib/route-data";
+import { getMyRoutes, getPendingRoutes, getPublishedRoutes } from "@/lib/route-data";
 import { RouteBrowser } from "./route-browser";
 import { RouteCard } from "./route-card";
+import { isOwner } from "@/lib/admin";
 
 export const metadata: Metadata = { title: "Rotas de hunt" };
 
 async function RoutesContent() {
   const [published, user] = await Promise.all([getPublishedRoutes({ limit: 2000 }), getCurrentUser()]);
-  const [mine, admin] = user ? await Promise.all([getMyRoutes(user.id), isAdmin(user.id)]) : [[], false];
+  const [mine, admin] = user ? await Promise.all([getMyRoutes(user.id), isOwner()]) : [[], false];
   const pendingCount = admin ? (await getPendingRoutes()).length : 0;
 
   return (

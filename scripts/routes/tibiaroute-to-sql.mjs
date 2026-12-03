@@ -36,7 +36,7 @@ function insertRoute(lines, r, kind, path, place) {
     `and x.status = 'published' and not x.is_auto and x.id <> '${id}')`;
   lines.push(
     "insert into public.routes (id, author_id, spot_id, title, kind, vocations, level_min, tips, status, source_name, source_url) select " +
-      `'${id}', (select id from public.profiles where is_admin order by created_at limit 1), ${spot}, ${q(title)}, '${kind}', ` +
+      `'${id}', private.owner_user_id(), ${spot}, ${q(title)}, '${kind}', ` +
       `${vocs.length ? q(`{${vocs.join(",")}}`) : "'{}'"}, ${r.level && r.level <= 5000 ? r.level : "null"}, ` +
       `${q(tips || null)}, 'published', ${q(SOURCE)}, ${q(r.url)} where ${gap};`,
   );

@@ -1,18 +1,18 @@
 "use server";
 
 import { refresh } from "next/cache";
-import { getCurrentUser } from "@/lib/auth";
-import { isAdmin } from "@/lib/route-data";
 import { normalizeChannel } from "@/lib/streamers";
 import { createClient } from "@/lib/supabase/server";
+import { requireOwner } from "@/lib/admin";
 
 export type StreamerFormState = { error?: string; ok?: boolean };
 
 const clean = (v: FormDataEntryValue | null) => String(v ?? "").trim();
 
+/** Só o dono, com login recente (senão 404 ou confirmação pelo Discord). */
 async function requireAdmin() {
-  const user = await getCurrentUser();
-  return (await isAdmin(user?.id)) ? createClient() : null;
+  await requireOwner("/streamers/admin");
+  return createClient();
 }
 
 export async function addStreamer(_prev: StreamerFormState, form: FormData): Promise<StreamerFormState> {

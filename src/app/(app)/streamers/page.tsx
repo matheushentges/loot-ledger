@@ -2,11 +2,10 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { EmptyState, PageHeader } from "@/components/ui";
-import { getCurrentUser } from "@/lib/auth";
-import { isAdmin } from "@/lib/route-data";
 import { getStreamerViews } from "@/lib/streamer-data";
 import { SUPPORT } from "@/lib/support";
 import { StreamerGrid } from "./streamer-grid";
+import { isOwner } from "@/lib/admin";
 
 export const metadata: Metadata = {
   title: "Streamers",
@@ -14,8 +13,7 @@ export const metadata: Metadata = {
 };
 
 async function Content() {
-  const [{ views, statusAvailable }, user] = await Promise.all([getStreamerViews(), getCurrentUser()]);
-  const admin = await isAdmin(user?.id);
+  const [{ views, statusAvailable }, admin] = await Promise.all([getStreamerViews(), isOwner()]);
   return (
     <>
       {admin && (

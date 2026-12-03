@@ -13,12 +13,13 @@ import { sumResist } from "@/lib/equipment";
 import { resolveSet } from "@/lib/equipment-data";
 import { formatCompact } from "@/lib/hunt-parser";
 import { VOCATION_LABELS } from "@/lib/labels";
-import { getMyVote, getRoute, isAdmin } from "@/lib/route-data";
+import { getMyVote, getRoute } from "@/lib/route-data";
 import { formatLevelRange, ROUTE_KIND_LABEL, STATUS_LABEL } from "@/lib/routes";
 import { getActiveSet, getPublicCharacter } from "@/lib/sets";
 import { outfitFor } from "@/lib/tibia-icons";
 import { deleteRoute, moderateRoute, voteRoute } from "../actions";
 import { RouteViewer } from "../route-viewer";
+import { isOwner } from "@/lib/admin";
 
 export const metadata: Metadata = { title: "Rota de hunt" };
 
@@ -72,7 +73,7 @@ async function RouteContent({ params }: { params: Params }) {
   const { id } = await params;
   const [route, user] = await Promise.all([getRoute(id), getCurrentUser()]);
   if (!route) notFound();
-  const [admin, myVote] = await Promise.all([isAdmin(user?.id), getMyVote(route.id, user?.id)]);
+  const [admin, myVote] = await Promise.all([isOwner(), getMyVote(route.id, user?.id)]);
   const isAuthor = user?.id === route.author_id;
   const levels = formatLevelRange(route.level_min, route.level_max) ?? "não informado";
 
