@@ -8,13 +8,13 @@ import { createHash } from "node:crypto";
 import { readFile, writeFile } from "node:fs/promises";
 
 const SOURCE = "TibiaDoZero";
-const VOCATION = { EK: "knight", RP: "paladin", MS: "sorcerer", ED: "druid", EM: "monk" };
-const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
-const q = (v) => (v == null ? "null" : `'${String(v).replace(/'/g, "''")}'`);
-const clip = (s, n) => (s && s.length > n ? `${s.slice(0, n - 1)}…` : s);
+export const VOCATION = { EK: "knight", RP: "paladin", MS: "sorcerer", ED: "druid", EM: "monk" };
+export const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
+export const q = (v) => (v == null ? "null" : `'${String(v).replace(/'/g, "''")}'`);
+export const clip = (s, n) => (s && s.length > n ? `${s.slice(0, n - 1)}…` : s);
 
 /** UUID v5 determinístico (mesmo id a cada geração, para os links não mudarem). */
-function uuid5(name) {
+export function uuid5(name) {
   const ns = Buffer.from("8f0b7c52a1d94e3fb6a07e2d4c9a1b33", "hex");
   const h = createHash("sha1").update(Buffer.concat([ns, Buffer.from(name)])).digest();
   h[6] = (h[6] & 0x0f) | 0x50;

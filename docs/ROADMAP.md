@@ -84,7 +84,8 @@ Referência de UX: phziin.com.br (que credita TibiaWiki + TibiaMaps). Nada copia
    Rotas animadas (traços no sentido do trajeto + marcador percorrendo o caminho; setas fixas com "reduzir movimento"),
    mapa abre no andar principal da hunt enquadrando o circuito; trajeto e paradas numeradas separados.
 9. ✅ 133 rotas do TibiaDoZero importadas com autorização (crédito e link em cada rota; `data/tibiadozero/README.md`).
-10. 👤 Definir a regra do filtro "Double Forks" (mecânica de druid do RubinOT) para implementar.
+10. ✅ Rotas do phziin com autorização: 135 caminhos "Como chegar" e 13 rotas de hunt que faltavam (`data/phziin/README.md`).
+11. 👤 Definir a regra do filtro "Double Forks" (mecânica de druid do RubinOT) para implementar.
 
 ## Etapa 7 — Lançamento
 1. ✅ Menu da conta no celular (rotas, personagens, meus dados, moderação, sair).

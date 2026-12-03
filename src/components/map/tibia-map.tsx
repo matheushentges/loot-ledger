@@ -34,7 +34,8 @@ function runsOnFloor(points: RoutePoint[], floor: number): Pt[][] {
   let run: Pt[] = [];
   for (let i = 1; i < points.length; i++) {
     const a = points[i - 1], b = points[i];
-    if (a.z !== floor || b.z !== floor) {
+    // teleporte: o próximo ponto não é ligado por linha
+    if (a.z !== floor || b.z !== floor || a.kind === "teleport") {
       if (run.length > 1) runs.push(run);
       run = [];
       continue;
