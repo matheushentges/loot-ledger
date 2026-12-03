@@ -6,6 +6,7 @@ import { CREATURES_FETCHED_AT } from "@/lib/creatures";
 import { VOCATIONS } from "@/lib/guide";
 import { buildHuntCards } from "@/lib/hunt-cards";
 import { createClient } from "@/lib/supabase/server";
+import { getFavoriteIds } from "@/lib/favorites";
 import { HuntFinder, type CommunityByVocation } from "./hunt-finder";
 import { Recommended } from "./recommended";
 
@@ -18,10 +19,11 @@ export const metadata: Metadata = {
 
 async function Finder() {
   const supabase = await createClient();
-  const [statsByVoc, routes, spots] = await Promise.all([
+  const [statsByVoc, routes, spots, favs] = await Promise.all([
     Promise.all(VOCATIONS.map((v) => supabase.rpc("community_spot_stats", { p_vocation: v, p_level: 2500, p_band: 5000 }))),
     supabase.from("routes").select("spot_id").eq("status", "published").not("spot_id", "is", null),
     supabase.from("spots").select("id, slug"),
+    getFavoriteIds(),
   ]);
   const slugById = new Map((spots.data ?? []).map((s) => [s.id as number, s.slug as string]));
 
@@ -39,7 +41,7 @@ async function Finder() {
     if (slug) routeCounts[slug] = (routeCounts[slug] ?? 0) + 1;
   }
 
-  return <HuntFinder cards={buildHuntCards()} community={community} routeCounts={routeCounts} />;
+  return <HuntFinder cards={buildHuntCards()} community={community} routeCounts={routeCounts} favoriteSlugs={favs.spots} loggedIn={favs.loggedIn} />;
 }
 
 async function Tabs({ searchParams }: { searchParams: SearchParams }) {

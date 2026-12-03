@@ -6,11 +6,12 @@ import { getMyRoutes, getPendingRoutes, getPublishedRoutes } from "@/lib/route-d
 import { RouteBrowser } from "./route-browser";
 import { RouteCard } from "./route-card";
 import { isOwner } from "@/lib/admin";
+import { getFavoriteIds } from "@/lib/favorites";
 
 export const metadata: Metadata = { title: "Rotas de hunt" };
 
 async function RoutesContent() {
-  const [published, user] = await Promise.all([getPublishedRoutes({ limit: 2000 }), getCurrentUser()]);
+  const [published, user, favs] = await Promise.all([getPublishedRoutes({ limit: 2000 }), getCurrentUser(), getFavoriteIds()]);
   const [mine, admin] = user ? await Promise.all([getMyRoutes(user.id), isOwner()]) : [[], false];
   const pendingCount = admin ? (await getPendingRoutes()).length : 0;
 
@@ -36,7 +37,7 @@ async function RoutesContent() {
           Desenhe o trajeto de uma hunt no mapa, marque respawns e pontos de interesse e envie para revisão.
         </EmptyState>
       ) : (
-        <RouteBrowser routes={published} />
+        <RouteBrowser routes={published} favoriteIds={favs.routes} loggedIn={favs.loggedIn} />
       )}
     </div>
   );

@@ -12,23 +12,32 @@ import { minLevel } from "@/lib/hunt-level";
 import { VOCATIONS, type CharVocation } from "@/lib/vocations";
 import { formatCompact } from "@/lib/hunt-parser";
 import { VOCATION_LABELS } from "@/lib/labels";
+import { FavoriteButton } from "@/components/favorite-button";
 
 export type CommunityByVocation = Record<string, Partial<Record<CharVocation, { xp: number; profit: number; players: number }>>>;
 
-type Props = { cards: HuntCard[]; community: CommunityByVocation; routeCounts: Record<string, number> };
+type Props = {
+  cards: HuntCard[];
+  community: CommunityByVocation;
+  routeCounts: Record<string, number>;
+  favoriteSlugs: string[];
+  loggedIn: boolean;
+};
 type Sort = "nome" | "level-asc" | "level-desc" | "exp" | "loot" | "comunidade";
 
 const PAGE = 24;
 const control = "rounded-lg border border-line-strong bg-ink px-3 py-2.5 text-sm text-fg focus:border-yellow focus:outline-none";
 
 
-export function HuntFinder({ cards, community, routeCounts }: Props) {
+export function HuntFinder({ cards, community, routeCounts, favoriteSlugs, loggedIn }: Props) {
   const [q, setQ] = useState("");
   const [level, setLevel] = useState("");
   const [city, setCity] = useState("");
   const [vocation, setVocation] = useState<CharVocation | "">("");
   const [element, setElement] = useState<Element | "">("");
   const [onlyRoutes, setOnlyRoutes] = useState(false);
+  const [onlyFavorites, setOnlyFavorites] = useState(false);
+  const favorites = useMemo(() => new Set(favoriteSlugs), [favoriteSlugs]);
   const [sort, setSort] = useState<Sort>("nome");
   const [page, setPage] = useState(1);
 
@@ -53,6 +62,7 @@ export function HuntFinder({ cards, community, routeCounts }: Props) {
       }
       if (element && c.bestElement !== element) return false;
       if (onlyRoutes && !routeCounts[c.slug]) return false;
+      if (onlyFavorites && !favorites.has(c.slug)) return false;
       return true;
     });
     const by: Record<Sort, (a: HuntCard, b: HuntCard) => number> = {
@@ -64,7 +74,7 @@ export function HuntFinder({ cards, community, routeCounts }: Props) {
       comunidade: (a, b) => comm(b) - comm(a),
     };
     return [...list].sort(by[sort]);
-  }, [cards, community, routeCounts, q, level, city, vocation, element, onlyRoutes, sort]);
+  }, [cards, community, routeCounts, q, level, city, vocation, element, onlyRoutes, onlyFavorites, favorites, sort]);
 
   const pages = Math.max(1, Math.ceil(filtered.length / PAGE));
   const current = Math.min(page, pages);
@@ -110,6 +120,12 @@ export function HuntFinder({ cards, community, routeCounts }: Props) {
             <input type="checkbox" checked={onlyRoutes} onChange={(e) => reset(setOnlyRoutes)(e.target.checked)} />
             Só com rota
           </label>
+          {loggedIn && (
+            <label className="flex items-center gap-2 rounded-lg border border-line-strong px-3 py-1.5 text-xs">
+              <input type="checkbox" checked={onlyFavorites} onChange={(e) => reset(setOnlyFavorites)(e.target.checked)} />
+              Só favoritos
+            </label>
+          )}
         </div>
         <p className="text-xs text-muted">{filtered.length} hunting places</p>
       </div>
@@ -121,8 +137,9 @@ export function HuntFinder({ cards, community, routeCounts }: Props) {
           const stat = vocation ? byVoc[vocation] : Object.values(byVoc).sort((a, b) => (b?.xp ?? 0) - (a?.xp ?? 0))[0];
           const vocs = VOCATIONS.filter((v) => c.levels[v] != null);
           return (
-            <Link key={c.slug} href={`/guia/${c.slug}`} className="flex flex-col gap-3 rounded-xl border border-line bg-surface p-4 transition hover:border-line-strong hover:bg-raised">
-              <div className="flex flex-wrap gap-1">
+            <div key={c.slug} className="relative">
+            <Link href={`/guia/${c.slug}`} className="flex h-full flex-col gap-3 rounded-xl border border-line bg-surface p-4 transition hover:border-line-strong hover:bg-raised">
+              <div className="flex flex-wrap gap-1 pr-9">
                 {vocs.map((v) => <span key={v} className="rounded border border-line-strong px-1.5 py-0.5 text-[10px] font-semibold text-muted">{VOCATION_LABELS[v]}</span>)}
               </div>
               <div>
@@ -161,6 +178,8 @@ export function HuntFinder({ cards, community, routeCounts }: Props) {
                 </p>
               )}
             </Link>
+            <FavoriteButton kind="spot" id={c.slug} on={favorites.has(c.slug)} loggedIn={loggedIn} className="absolute right-3 top-3" />
+            </div>
           );
         })}
       </div>

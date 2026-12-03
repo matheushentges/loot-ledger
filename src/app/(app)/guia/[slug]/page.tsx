@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { getFavoriteIds } from "@/lib/favorites";
+import { FavoriteButton } from "@/components/favorite-button";
 import Image from "next/image";
 import { TibiaIcon } from "@/components/tibia-icon";
 import { getMyCharacters } from "@/lib/auth";
@@ -307,6 +309,11 @@ function CreatureRow({ c }: { c: Creature }) {
   );
 }
 
+async function SpotFavorite({ slug }: { slug: string }) {
+  const favs = await getFavoriteIds();
+  return <FavoriteButton kind="spot" id={slug} on={favs.spots.includes(slug)} loggedIn={favs.loggedIn} />;
+}
+
 export default async function SpotPage({ params }: { params: Params }) {
   const { slug } = await params;
   const place = findPlace(slug);
@@ -324,7 +331,12 @@ export default async function SpotPage({ params }: { params: Params }) {
       <Link href="/hunts" className="mb-3 inline-block text-xs text-muted hover:text-yellow">← Hunting places</Link>
       <div className="mb-5 flex flex-col gap-4 xl:flex-row xl:items-end">
         <div className="min-w-0 flex-1">
-          <h1 className="text-2xl font-bold md:text-[28px]">{place.name}</h1>
+          <div className="flex items-center gap-3">
+            <h1 className="text-2xl font-bold md:text-[28px]">{place.name}</h1>
+            <Suspense fallback={<span className="size-8 rounded-lg bg-surface" />}>
+              <SpotFavorite slug={slug} />
+            </Suspense>
+          </div>
           <p className="mt-1 text-sm text-muted">{[place.city, place.location].filter(Boolean).join(" · ")}</p>
         </div>
         <Suspense fallback={<div className="h-16 w-full animate-pulse rounded-xl bg-surface xl:w-[520px]" />}>

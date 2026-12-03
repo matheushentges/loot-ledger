@@ -14,6 +14,8 @@ import { resolveSet } from "@/lib/equipment-data";
 import { formatCompact } from "@/lib/hunt-parser";
 import { VOCATION_LABELS } from "@/lib/labels";
 import { getMyVote, getRoute } from "@/lib/route-data";
+import { getFavoriteIds } from "@/lib/favorites";
+import { FavoriteButton } from "@/components/favorite-button";
 import { formatLevelRange, ROUTE_KIND_LABEL, STATUS_LABEL } from "@/lib/routes";
 import { getActiveSet, getPublicCharacter } from "@/lib/sets";
 import { outfitFor } from "@/lib/tibia-icons";
@@ -73,7 +75,7 @@ async function RouteContent({ params }: { params: Params }) {
   const { id } = await params;
   const [route, user] = await Promise.all([getRoute(id), getCurrentUser()]);
   if (!route) notFound();
-  const [admin, myVote] = await Promise.all([isOwner(), getMyVote(route.id, user?.id)]);
+  const [admin, myVote, favs] = await Promise.all([isOwner(), getMyVote(route.id, user?.id), getFavoriteIds()]);
   const isAuthor = user?.id === route.author_id;
   const levels = formatLevelRange(route.level_min, route.level_max) ?? "não informado";
 
@@ -82,7 +84,16 @@ async function RouteContent({ params }: { params: Params }) {
       <PageHeader
         title={route.title}
         subtitle={[ROUTE_KIND_LABEL[route.kind], route.spot?.name, route.vocations.map((v) => VOCATION_LABELS[v] ?? v).join(", ")].filter(Boolean).join(" · ") || undefined}
-        actions={route.status !== "published" ? <Chip tone="info">{STATUS_LABEL[route.status]}</Chip> : route.is_auto ? <Chip tone="muted">Rota automática</Chip> : undefined}
+        actions={
+          route.status !== "published" ? (
+            <Chip tone="info">{STATUS_LABEL[route.status]}</Chip>
+          ) : (
+            <div className="flex items-center gap-2">
+              {route.is_auto && <Chip tone="muted">Rota automática</Chip>}
+              <FavoriteButton kind="route" id={route.id} on={favs.routes.includes(route.id)} loggedIn={favs.loggedIn} label="Favoritar" />
+            </div>
+          )
+        }
       />
       <div className="grid gap-4 xl:grid-cols-[1fr_360px]">
         <Card>

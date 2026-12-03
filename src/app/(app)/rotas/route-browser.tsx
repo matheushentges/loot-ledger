@@ -13,7 +13,8 @@ const chip = (on: boolean) =>
 
 const norm = (s: string) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase();
 
-export function RouteBrowser({ routes }: { routes: RouteSummary[] }) {
+export function RouteBrowser({ routes, favoriteIds = [], loggedIn = false }: { routes: RouteSummary[]; favoriteIds?: string[]; loggedIn?: boolean }) {
+  const favorites = new Set(favoriteIds);
   const [q, setQ] = useState("");
   const [kind, setKind] = useState<RouteKind | "">("");
   const [vocation, setVocation] = useState("");
@@ -84,7 +85,7 @@ export function RouteBrowser({ routes }: { routes: RouteSummary[] }) {
         </div>
       ) : (
         <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-          {shown.map((r) => <RouteCard key={r.id} r={r} />)}
+          {shown.map((r) => <RouteCard key={r.id} r={r} fav={{ on: favorites.has(r.id), loggedIn }} />)}
         </div>
       )}
 

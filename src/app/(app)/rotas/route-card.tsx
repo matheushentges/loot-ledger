@@ -1,13 +1,15 @@
 import Link from "next/link";
 import { Chip } from "@/components/ui";
+import { FavoriteButton } from "@/components/favorite-button";
 import { VOCATION_LABELS } from "@/lib/labels";
 import type { RouteSummary } from "@/lib/route-data";
 import { formatLevelRange, ROUTE_KIND_LABEL, STATUS_LABEL } from "@/lib/routes";
 
-export function RouteCard({ r, showStatus }: { r: RouteSummary; showStatus?: boolean }) {
+/** `fav` mostra a estrela de favorito (fora do link, no canto de baixo). */
+export function RouteCard({ r, showStatus, fav }: { r: RouteSummary; showStatus?: boolean; fav?: { on: boolean; loggedIn: boolean } }) {
   const levels = formatLevelRange(r.level_min, r.level_max);
-  return (
-    <Link href={`/rotas/${r.id}`} className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-4 transition hover:border-line-strong hover:bg-raised">
+  const card = (
+    <Link href={`/rotas/${r.id}`} className="flex h-full flex-col gap-2 rounded-xl border border-line bg-surface p-4 transition hover:border-line-strong hover:bg-raised">
       <div className="flex items-center gap-2 text-[11px] font-semibold tracking-[0.04em]">
         <span className={r.kind === "hunt" ? "text-yellow" : "text-info"}>{ROUTE_KIND_LABEL[r.kind].toUpperCase()}</span>
         <span className="flex-1" />
@@ -34,6 +36,14 @@ export function RouteCard({ r, showStatus }: { r: RouteSummary; showStatus?: boo
           ))}
         </div>
       )}
+      {fav && <span className="h-7" aria-hidden />}
     </Link>
+  );
+  if (!fav || r.status !== "published") return card;
+  return (
+    <div className="relative">
+      {card}
+      <FavoriteButton kind="route" id={r.id} on={fav.on} loggedIn={fav.loggedIn} className="absolute bottom-3 right-3" />
+    </div>
   );
 }
