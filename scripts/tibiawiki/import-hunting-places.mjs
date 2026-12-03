@@ -145,6 +145,7 @@ export function toRecord(title, page) {
     loot: { label: cleanWiki(f.loot), stars: num(f.lootstar) },
     bestLoot: ['bestloot', 'bestloot2', 'bestloot3', 'bestloot4', 'bestloot5'].map((k) => cleanWiki(f[k])).filter(Boolean),
     creatures: parseCreatures(text, ib.end),
+    maps: ['map', 'map2', 'map3', 'map4'].map((k) => cleanWiki(f[k])).filter(Boolean),
   };
 }
 

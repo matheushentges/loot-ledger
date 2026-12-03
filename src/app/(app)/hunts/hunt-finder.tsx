@@ -3,7 +3,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { useMemo, useState } from "react";
-import { ELEMENT_COLOR, ELEMENT_LABEL, ELEMENTS, type Element } from "@/lib/elements";
+import { ELEMENT_COLOR, ELEMENT_ICON, ELEMENT_LABEL, ELEMENTS, type Element } from "@/lib/elements";
 import type { HuntCard } from "@/lib/hunt-cards";
 import { minLevel } from "@/lib/hunt-level";
 import { VOCATIONS, type CharVocation } from "@/lib/vocations";
@@ -156,7 +156,8 @@ export function HuntFinder({ cards, community, routeCounts }: Props) {
                 )}
               </div>
               {c.bestElement && (
-                <p className="text-[11px] text-muted">
+                <p className="flex items-center gap-1 text-[11px] text-muted">
+                  <Image src={ELEMENT_ICON[c.bestElement]} alt="" width={14} height={14} unoptimized className="pixelated size-3.5" />
                   Fraco a <span style={{ color: ELEMENT_COLOR[c.bestElement] }} className="font-semibold">{ELEMENT_LABEL[c.bestElement]}</span>
                 </p>
               )}

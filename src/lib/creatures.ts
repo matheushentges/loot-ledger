@@ -4,7 +4,7 @@ import { damageEntries, maxHit as creatureMaxHit } from "./charms";
 import { CHARM_BY_ELEMENT, ELEMENTS, type Element } from "./elements";
 import type { HuntingPlace } from "./tibiawiki";
 
-export { CHARM_BY_ELEMENT, ELEMENT_COLOR, ELEMENT_LABEL, ELEMENTS } from "./elements";
+export { CHARM_BY_ELEMENT, ELEMENT_COLOR, ELEMENT_ICON, ELEMENT_LABEL, ELEMENTS } from "./elements";
 export type { Element } from "./elements";
 
 export type Creature = {

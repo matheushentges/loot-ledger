@@ -18,6 +18,8 @@ export type HuntingPlace = {
   loot: { label: string | null; stars: number | null };
   bestLoot: string[];
   creatures: { section: string; creatures: string[] }[];
+  /** Arquivos de mapa do Infobox Hunt (map, map2..map4). */
+  maps?: string[];
 };
 
 type Dataset = { source: string; license: string; fetchedAt: string; count: number; items: HuntingPlace[] };

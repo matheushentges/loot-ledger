@@ -1,7 +1,7 @@
 {
   "source": "TibiaWiki (https://tibia.fandom.com) — categoria Hunting Places",
   "license": "CC-BY-SA 3.0 (https://www.fandom.com/licensing). Conteúdo adaptado; créditos aos editores do TibiaWiki.",
-  "fetchedAt": "2026-12-01T18:54:22.313Z",
+  "fetchedAt": "2026-12-03T00:32:23.635Z",
   "count": 444,
   "skipped": [
     "Forsaken Mine",
@@ -76,6 +76,9 @@
             "Elf Arcanist"
           ]
         }
+      ],
+      "maps": [
+        "Ab'Dendriel_Elf_Cave.png"
       ]
     },
     {
@@ -137,6 +140,9 @@
             "Slime"
           ]
         }
+      ],
+      "maps": [
+        "Slime_Cave.png"
       ]
     },
     {
@@ -187,6 +193,10 @@
             "Demon"
           ]
         }
+      ],
+      "maps": [
+        "Abandoned Sewers.png",
+        "Abandoned Sewers Route.png"
       ]
     },
     {
@@ -235,7 +245,8 @@
             "Rat"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Alatar Lake",
@@ -298,6 +309,9 @@
             "The Frog Prince"
           ]
         }
+      ],
+      "maps": [
+        "Map_Alatar_Lake.png"
       ]
     },
     {
@@ -402,6 +416,9 @@
             "Demon"
           ]
         }
+      ],
+      "maps": [
+        "Former Alchemist Quarter.jpg"
       ]
     },
     {
@@ -497,7 +514,8 @@
             "Valkyrie"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Ambassador's Mind",
@@ -545,7 +563,8 @@
             "Earworm"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Ancient Ancestorial Grounds",
@@ -594,6 +613,10 @@
             "Deathling Spellsinger"
           ]
         }
+      ],
+      "maps": [
+        "Ancient_Ancestorial_Grounds_1.png",
+        "Ancient_Ancestorial_Grounds_2.png"
       ]
     },
     {
@@ -719,6 +742,9 @@
             "Shredderthrower"
           ]
         }
+      ],
+      "maps": [
+        "tombruines.jpg"
       ]
     },
     {
@@ -867,7 +893,8 @@
             "Giant Spider"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Ankrahmun Library Tomb",
@@ -973,6 +1000,9 @@
             "Ashmunrah"
           ]
         }
+      ],
+      "maps": [
+        "Ankrahmun Library Tomb.jpg"
       ]
     },
     {
@@ -1017,7 +1047,8 @@
             "Afflicted Strider"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Aragonia",
@@ -1074,7 +1105,8 @@
             "Sea Captain"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Arena and Zoo Quarter",
@@ -1214,6 +1246,10 @@
             "Undead Gladiator"
           ]
         }
+      ],
+      "maps": [
+        "Arena and Zoo Quarter.png",
+        "Arena and Zoo Quarter.jpg"
       ]
     },
     {
@@ -1331,6 +1367,9 @@
             "Marid"
           ]
         }
+      ],
+      "maps": [
+        "Blue Djinn Fortress.png"
       ]
     },
     {
@@ -1382,7 +1421,8 @@
             "Stone Rhino"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Astral Shaper Dungeon",
@@ -1431,7 +1471,8 @@
             "Twisted Shaper"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Asura Citadel",
@@ -1484,7 +1525,8 @@
             "Iceplume Strider"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Asura Palace",
@@ -1625,7 +1667,8 @@
             "Hellhound"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Asura Vaults",
@@ -1688,7 +1731,8 @@
             "Hellhound"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Azzilon Castle",
@@ -1738,7 +1782,8 @@
             "Sineater Inferniarch"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Azzilon Catacombs",
@@ -1791,7 +1836,8 @@
             "Malvaroth"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Banuta",
@@ -1894,6 +1940,10 @@
             "Merlkin"
           ]
         }
+      ],
+      "maps": [
+        "Banuta 0.png",
+        "Banuta.jpg"
       ]
     },
     {
@@ -1964,7 +2014,8 @@
             "Winter Wolf"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Barkless Cult Trial Zone",
@@ -2017,6 +2068,9 @@
             "Barkless Fanatic"
           ]
         }
+      ],
+      "maps": [
+        "Barkless Cult Trial Zone Map.PNG"
       ]
     },
     {
@@ -2065,7 +2119,8 @@
             "Evil Prospector"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Beregar Mines",
@@ -2124,6 +2179,10 @@
             "Stone Golem"
           ]
         }
+      ],
+      "maps": [
+        "Beregar Mines.png",
+        "Beregar Mines 2.png"
       ]
     },
     {
@@ -2181,6 +2240,10 @@
             "Braindeath"
           ]
         }
+      ],
+      "maps": [
+        "Beregar Bonelord Cave Floor 1.png",
+        "Beregar Bonelord Cave Floor 2.png"
       ]
     },
     {
@@ -2243,6 +2306,9 @@
             "Barbarian Bloodwalker"
           ]
         }
+      ],
+      "maps": [
+        "Bittermor.png"
       ]
     },
     {
@@ -2287,7 +2353,8 @@
             "Raubritter Chastener"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Book World",
@@ -2364,7 +2431,8 @@
             "Sir Leonard"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Bounac",
@@ -2437,6 +2505,9 @@
             "Usurper Commander"
           ]
         }
+      ],
+      "maps": [
+        "Bounac Map.png"
       ]
     },
     {
@@ -2479,7 +2550,8 @@
             "Crypt Warrior"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Brain Grounds",
@@ -2538,6 +2610,11 @@
             "Freakish Lost Soul"
           ]
         }
+      ],
+      "maps": [
+        "Brain Grounds -1.png",
+        "Brain Grounds -2.png",
+        "Brain Grounds -3.png"
       ]
     },
     {
@@ -2596,7 +2673,8 @@
             "Brimstone Bug"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Bulltaur Lair",
@@ -2645,7 +2723,8 @@
             "Bulltaur Forgepriest"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Buried Cathedral",
@@ -2690,7 +2769,8 @@
             "Arachnophobica"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Calassa",
@@ -2750,7 +2830,8 @@
             "Thul"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Carlin Amazon Camp",
@@ -2807,6 +2888,10 @@
             "Valkyrie"
           ]
         }
+      ],
+      "maps": [
+        "Carlin Amazon Camp1.png",
+        "Carlin Amazon Camp2.png"
       ]
     },
     {
@@ -2865,6 +2950,9 @@
             "Corym Vanguard"
           ]
         }
+      ],
+      "maps": [
+        "Carlin Corym Cave -5.png"
       ]
     },
     {
@@ -2915,6 +3003,10 @@
             "Dragon Lord"
           ]
         }
+      ],
+      "maps": [
+        "Carlin Dragon Lair Upper.png",
+        "Carlin Dragon Lair Lower.png"
       ]
     },
     {
@@ -2969,6 +3061,9 @@
             "Troll"
           ]
         }
+      ],
+      "maps": [
+        "Carlin_Cemetery.jpg"
       ]
     },
     {
@@ -3018,6 +3113,10 @@
             "Slime"
           ]
         }
+      ],
+      "maps": [
+        "Carlin_Sewers.png",
+        "Carlin Sewers Map.png"
       ]
     },
     {
@@ -3068,7 +3167,8 @@
             "Menacing Carnivor"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Caverna Exanima",
@@ -3120,7 +3220,8 @@
             "Giant Spider"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Caves of the Lost",
@@ -3171,7 +3272,8 @@
             "Enslaved Dwarf"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Cemetery Quarter",
@@ -3285,6 +3387,10 @@
             "Grim Reaper"
           ]
         }
+      ],
+      "maps": [
+        "Cemetary Quarter.png",
+        "Cemetary Quarter.jpg"
       ]
     },
     {
@@ -3337,7 +3443,8 @@
             "Frost Giantess"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Chaochai",
@@ -3394,7 +3501,8 @@
             "Killer Caiman"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Chazorai",
@@ -3469,6 +3577,9 @@
             "Tirecz"
           ]
         }
+      ],
+      "maps": [
+        "Isle of Strife.png"
       ]
     },
     {
@@ -3521,7 +3632,8 @@
             "Sugar Daddy"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Chor",
@@ -3585,6 +3697,9 @@
             "Wyvern"
           ]
         }
+      ],
+      "maps": [
+        "Chor.gif"
       ]
     },
     {
@@ -3750,7 +3865,8 @@
             "Hellhound"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Claustrophobic Inferno",
@@ -3794,7 +3910,8 @@
             "Infernal Phantom"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Cobra Bastion",
@@ -3856,7 +3973,8 @@
             "Scarlett Etzel"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Cormaya Dwarf Cave",
@@ -3935,6 +4053,9 @@
             "Dwarf Geomancer"
           ]
         }
+      ],
+      "maps": [
+        "Cormaya Dwarf Cave 0.png"
       ]
     },
     {
@@ -3990,7 +4111,8 @@
             "The Corruptor"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Corruption Hole",
@@ -4057,7 +4179,8 @@
             "The Voice of Ruin"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Corym Black Market",
@@ -4157,7 +4280,8 @@
             "Amazon"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Corym Mines",
@@ -4221,7 +4345,8 @@
             "Stonerefiner"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Court of Summer",
@@ -4274,7 +4399,8 @@
             "Thanatursus"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Court of Winter",
@@ -4327,7 +4453,8 @@
             "Thanatursus"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Crimson Court",
@@ -4379,7 +4506,8 @@
             "Herald of Fire"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Crumbling Caverns",
@@ -4428,7 +4556,8 @@
             "Shell Drake"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Crystal Enigma",
@@ -4474,6 +4603,9 @@
             "Shrieking Cry-Stal"
           ]
         }
+      ],
+      "maps": [
+        "Gnomprona Map.png"
       ]
     },
     {
@@ -4539,7 +4671,8 @@
             "Dragon Lord"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Crystal Grounds",
@@ -4603,6 +4736,9 @@
             "Wyvern"
           ]
         }
+      ],
+      "maps": [
+        "Crystal_Grounds_Map.gif"
       ]
     },
     {
@@ -4712,6 +4848,9 @@
             "Elder Bonelord"
           ]
         }
+      ],
+      "maps": [
+        "Cult Cave -1.png"
       ]
     },
     {
@@ -4860,6 +4999,10 @@
             "Behemoth"
           ]
         }
+      ],
+      "maps": [
+        "Floor -8 cyclopolis.jpg",
+        "Floor -6 cyclopolis.jpg"
       ]
     },
     {
@@ -4929,6 +5072,9 @@
             "Cyclops Smith"
           ]
         }
+      ],
+      "maps": [
+        "Thais_Cyc_Map.png"
       ]
     },
     {
@@ -4975,6 +5121,9 @@
             "Terramite"
           ]
         }
+      ],
+      "maps": [
+        "DaramaTerramiteCave.png"
       ]
     },
     {
@@ -5044,6 +5193,9 @@
             "Demodras"
           ]
         }
+      ],
+      "maps": [
+        "Darashia Dragons.png"
       ]
     },
     {
@@ -5092,6 +5244,9 @@
             "Rotworm Queen"
           ]
         }
+      ],
+      "maps": [
+        "Rotworm_Caves_Darashia.jpg"
       ]
     },
     {
@@ -5156,6 +5311,9 @@
             "Werehyaena"
           ]
         }
+      ],
+      "maps": [
+        "Wyrm Hill Darashia.jpg"
       ]
     },
     {
@@ -5241,6 +5399,9 @@
             "Giant Spider"
           ]
         }
+      ],
+      "maps": [
+        "Dark Cathedral 0.png"
       ]
     },
     {
@@ -5295,7 +5456,8 @@
             "Sight of Surrender"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Dark Pyramid",
@@ -5353,6 +5515,9 @@
             "Mummy"
           ]
         }
+      ],
+      "maps": [
+        "Dark Pyramid.png"
       ]
     },
     {
@@ -5398,7 +5563,8 @@
             "Darklight Matter"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Dawnport Crystal Dungeon",
@@ -5450,7 +5616,8 @@
             "Minotaur Poacher"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Deep Desert",
@@ -5502,7 +5669,8 @@
             "Undead Elite Gladiator"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Deeper Banuta",
@@ -5577,7 +5745,8 @@
             "Ghastly Dragon"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Deeper Catacombs",
@@ -5646,6 +5815,9 @@
             "Koshei the Deathless"
           ]
         }
+      ],
+      "maps": [
+        "DeeperCatacombs.jpg"
       ]
     },
     {
@@ -5815,6 +5987,9 @@
             "Ushuriel"
           ]
         }
+      ],
+      "maps": [
+        "Demon_forge.jpg"
       ]
     },
     {
@@ -5865,7 +6040,8 @@
             "Banshee"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Demona",
@@ -5931,6 +6107,9 @@
             "Zarabustor"
           ]
         }
+      ],
+      "maps": [
+        "Demona_Map.gif"
       ]
     },
     {
@@ -5990,6 +6169,9 @@
             "Shaburak Prince"
           ]
         }
+      ],
+      "maps": [
+        "Shab1.jpg"
       ]
     },
     {
@@ -6045,7 +6227,8 @@
             "Orclops Ravager"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Desert Dungeon",
@@ -6115,6 +6298,10 @@
             "Banshee"
           ]
         }
+      ],
+      "maps": [
+        "desert_dungeon_entrance.jpg",
+        "desert_dungeon_banshee.jpg"
       ]
     },
     {
@@ -6160,7 +6347,8 @@
             "Truffle Cook"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Draconia",
@@ -6225,6 +6413,9 @@
             "Dragon Lord"
           ]
         }
+      ],
+      "maps": [
+        "Draconia Map.png"
       ]
     },
     {
@@ -6284,6 +6475,9 @@
             "Frost Dragon"
           ]
         }
+      ],
+      "maps": [
+        "Dragonblaze Peaks.png"
       ]
     },
     {
@@ -6335,6 +6529,11 @@
             "Thanatursus"
           ]
         }
+      ],
+      "maps": [
+        "Dream Labyrinth 1.png",
+        "Dream Labyrinth 2.png",
+        "Dream Labyrinth 3.png"
       ]
     },
     {
@@ -6489,6 +6688,9 @@
             "Vampire"
           ]
         }
+      ],
+      "maps": [
+        "Drefia Map.gif"
       ]
     },
     {
@@ -6551,7 +6753,8 @@
             "Grim Reaper"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Drefia Wyrm Lair",
@@ -6634,6 +6837,9 @@
             "Grim Reaper"
           ]
         }
+      ],
+      "maps": [
+        "DWL_Map.png"
       ]
     },
     {
@@ -6699,7 +6905,8 @@
             "Drillworm"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Druid Room",
@@ -6749,7 +6956,8 @@
             "Spectre"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Dryad Gardens",
@@ -6828,7 +7036,8 @@
             "Earth Elemental"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Dusalk's Troll Clan Cave",
@@ -6902,7 +7111,8 @@
             "Slime"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Dwacatra",
@@ -6989,6 +7199,9 @@
             "Cyclops"
           ]
         }
+      ],
+      "maps": [
+        "Dwacarta Map.png"
       ]
     },
     {
@@ -7051,6 +7264,9 @@
             "Enslaved Dwarf"
           ]
         }
+      ],
+      "maps": [
+        "Dwarf Mines 0.png"
       ]
     },
     {
@@ -7095,7 +7311,8 @@
             "Tremendous Tyrant"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Dworc Camp",
@@ -7145,7 +7362,8 @@
             "Dworc Voodoomaster"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Earth Sphere",
@@ -7195,6 +7413,9 @@
             "Earth Overlord"
           ]
         }
+      ],
+      "maps": [
+        "Earth_Sphere.gif"
       ]
     },
     {
@@ -7242,6 +7463,10 @@
             "Turbulent Elemental"
           ]
         }
+      ],
+      "maps": [
+        "Ebb and Flow Map 1.png",
+        "Ebb and Flow Map 2.png"
       ]
     },
     {
@@ -7298,7 +7523,8 @@
             "Bog Raider"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Edron Dragon Lair",
@@ -7356,7 +7582,8 @@
             "Dragon Lord"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Edron Earth Elemental Cave",
@@ -7417,7 +7644,8 @@
             "Earth Elemental"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Edron Goblin Cave",
@@ -7491,6 +7719,9 @@
             "Wasp"
           ]
         }
+      ],
+      "maps": [
+        "edron goblin.jpg"
       ]
     },
     {
@@ -7553,7 +7784,8 @@
             "Shadowpelt"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Edron Orc Cave",
@@ -7681,6 +7913,9 @@
             "Orc Cult Fanatic"
           ]
         }
+      ],
+      "maps": [
+        "Edron Orc Cave 0.png"
       ]
     },
     {
@@ -7745,7 +7980,8 @@
             "Rotworm Queen"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Edron Troll Cave",
@@ -7818,6 +8054,9 @@
             "Troll Champion"
           ]
         }
+      ],
+      "maps": [
+        "edron troll.jpg"
       ]
     },
     {
@@ -7872,6 +8111,9 @@
             "Goblin Scavenger"
           ]
         }
+      ],
+      "maps": [
+        "Edron_Peninsula_surface.png"
       ]
     },
     {
@@ -7931,7 +8173,8 @@
             "Sir Valorcrest"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Edron Vampire Crypt",
@@ -8020,7 +8263,8 @@
             "Vampire Bride"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Edron Wyvern Hill",
@@ -8075,7 +8319,8 @@
             "Heoni"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Elvenbane",
@@ -8201,6 +8446,9 @@
             "Dragon"
           ]
         }
+      ],
+      "maps": [
+        "Elvenbane_ground.png"
       ]
     },
     {
@@ -8273,6 +8521,9 @@
             "Serpent Spawn"
           ]
         }
+      ],
+      "maps": [
+        "Elves Foreign Quarter 0.png"
       ]
     },
     {
@@ -8327,7 +8578,8 @@
             "Energy Elemental"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Energy Sphere",
@@ -8377,6 +8629,9 @@
             "Energy Overlord"
           ]
         }
+      ],
+      "maps": [
+        "Energy_Sphere.jpg"
       ]
     },
     {
@@ -8425,6 +8680,10 @@
             "Exotic Bat"
           ]
         }
+      ],
+      "maps": [
+        "Exotic Spiders Cave.PNG",
+        "Exotic Cave Spider Cave 1.png"
       ]
     },
     {
@@ -8519,6 +8778,10 @@
             "War Golem"
           ]
         }
+      ],
+      "maps": [
+        "Factory Quarter.jpg",
+        "Factory Quarter.png"
       ]
     },
     {
@@ -8593,7 +8856,8 @@
             "Thawing Dragon Lord"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Farmine Mines",
@@ -8649,6 +8913,11 @@
             "Stone Golem"
           ]
         }
+      ],
+      "maps": [
+        "Farmine Mines Floor 1.png",
+        "Farmine Mines Floor 2.png",
+        "Farminecave.jpg"
       ]
     },
     {
@@ -8737,6 +9006,9 @@
             "Hunter"
           ]
         }
+      ],
+      "maps": [
+        "femur_hills.png"
       ]
     },
     {
@@ -8836,6 +9108,9 @@
             "Warlock"
           ]
         }
+      ],
+      "maps": [
+        "Fenrock.png"
       ]
     },
     {
@@ -8891,7 +9166,8 @@
             "Dragon Lord"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Ferngrims Gate",
@@ -8932,7 +9208,8 @@
         "Wand of Inferno",
         "Deer Trophy"
       ],
-      "creatures": []
+      "creatures": [],
+      "maps": []
     },
     {
       "title": "Ferumbras Citadel",
@@ -9022,6 +9299,9 @@
             "Ferumbras"
           ]
         }
+      ],
+      "maps": [
+        "Dugray_in_FC.jpg"
       ]
     },
     {
@@ -9110,7 +9390,8 @@
             "Weakened Frazzlemaw"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Fibula Dungeon",
@@ -9181,6 +9462,9 @@
             "Dragon Lord"
           ]
         }
+      ],
+      "maps": [
+        "Fibula Dungeon Hub.png"
       ]
     },
     {
@@ -9242,6 +9526,9 @@
             "Deepling Tyrant"
           ]
         }
+      ],
+      "maps": [
+        "Winter 2011 Teaser 2 Image 1.png"
       ]
     },
     {
@@ -9312,6 +9599,9 @@
             "Witch"
           ]
         }
+      ],
+      "maps": [
+        "Fields of Glory 0.png"
       ]
     },
     {
@@ -9366,7 +9656,8 @@
             "Lizard Chosen"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Fire Sphere",
@@ -9416,6 +9707,9 @@
             "Fire Overlord"
           ]
         }
+      ],
+      "maps": [
+        "Elemental_Sphere.jpg"
       ]
     },
     {
@@ -9501,7 +9795,8 @@
             "The First Dragon"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Folda",
@@ -9627,6 +9922,9 @@
             "Water Elemental"
           ]
         }
+      ],
+      "maps": [
+        "Folda.JPG"
       ]
     },
     {
@@ -9676,7 +9974,8 @@
             "True Feverbloom Asura"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Forbidden Lands",
@@ -9764,6 +10063,9 @@
             "Hydra"
           ]
         }
+      ],
+      "maps": [
+        "Forbidden_Lands.PNG"
       ]
     },
     {
@@ -9851,6 +10153,9 @@
             "Enlightened of the Cult"
           ]
         }
+      ],
+      "maps": [
+        "Forbidden_Temple_Entrance.png"
       ]
     },
     {
@@ -9920,6 +10225,11 @@
             "Cult Scholar"
           ]
         }
+      ],
+      "maps": [
+        "Forbidden Temple (Carlin) Map 1.png",
+        "Forbidden Temple (Carlin) Map 2.png",
+        "Forbidden Temple (Carlin) Map 3.png"
       ]
     },
     {
@@ -10083,6 +10393,10 @@
             "Pirate Corsair"
           ]
         }
+      ],
+      "maps": [
+        "Foreigner Quarter.png",
+        "Foreigner Quarter.jpg"
       ]
     },
     {
@@ -10148,6 +10462,9 @@
             "Forest Fury"
           ]
         }
+      ],
+      "maps": [
+        "FF_Camp_Maps.png"
       ]
     },
     {
@@ -10192,7 +10509,8 @@
             "Hulking Carnisylvan"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Forgotten Crypt",
@@ -10237,7 +10555,8 @@
             "Walking Dread"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Forgotten Tomb",
@@ -10326,7 +10645,8 @@
             "Mahatheb"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Formorgar Glacier",
@@ -10393,7 +10713,8 @@
             "Man in the Cave"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Formorgar Glacier/Crystal Spiders",
@@ -10450,6 +10771,10 @@
             "Crystal Spider"
           ]
         }
+      ],
+      "maps": [
+        "Formorgar Glacier Crystals 1.png",
+        "Formorgar Glacier Crystals 2.png"
       ]
     },
     {
@@ -10517,6 +10842,10 @@
             "Wyvern"
           ]
         }
+      ],
+      "maps": [
+        "Formorgar Glacier Mammoths 1.png",
+        "Formorgar Glacier Mammoths 2.png"
       ]
     },
     {
@@ -10607,6 +10936,9 @@
             "Ghazbaran"
           ]
         }
+      ],
+      "maps": [
+        "Formorgar Mines floor 1.png"
       ]
     },
     {
@@ -10651,7 +10983,8 @@
             "Crypt Mage"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Forsaken Mine/Cyclopes",
@@ -10701,6 +11034,9 @@
             "Cyclops Smith"
           ]
         }
+      ],
+      "maps": [
+        "ChangingCycsMaps.png"
       ]
     },
     {
@@ -10751,6 +11087,9 @@
             "Forest Fury"
           ]
         }
+      ],
+      "maps": [
+        "ChangingFuryMaps.png"
       ]
     },
     {
@@ -10808,7 +11147,8 @@
             "Lost Basher"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Forsaken Mine/Rorcs",
@@ -10856,6 +11196,9 @@
             "Rorc"
           ]
         }
+      ],
+      "maps": [
+        "ChangingRorcMaps.png"
       ]
     },
     {
@@ -10906,7 +11249,8 @@
             "Frost Dragon"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Frozen Trench",
@@ -10973,6 +11317,11 @@
             "Massive Water Elemental"
           ]
         }
+      ],
+      "maps": [
+        "Frozen Trench 1.png",
+        "Frozen Trench 2.png",
+        "Frozen Trench 3.png"
       ]
     },
     {
@@ -11017,7 +11366,8 @@
             "Courage Leech"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Fury Dungeon",
@@ -11073,7 +11423,8 @@
             "Furyosa"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Gardens of Night",
@@ -11133,6 +11484,9 @@
             "Shadow Pupil"
           ]
         }
+      ],
+      "maps": [
+        "Gardens of Night.png"
       ]
     },
     {
@@ -11181,7 +11535,8 @@
             "Nightmare of Gaz'haragoth"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Ghastly Dragon Lair",
@@ -11229,7 +11584,8 @@
             "Ghastly Dragon"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Ghostlands",
@@ -11356,6 +11712,9 @@
             "Giant Spider"
           ]
         }
+      ],
+      "maps": [
+        "Ghostlands Map.jpg"
       ]
     },
     {
@@ -11426,7 +11785,8 @@
             "Captain Jones"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Ghoul Hill",
@@ -11499,7 +11859,8 @@
             "Demon Skeleton"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Gloom Pillars",
@@ -11544,7 +11905,8 @@
             "Converter"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Glooth Bandit Hideouts",
@@ -11609,7 +11971,8 @@
             "Glooth Brigand"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Glooth Factory",
@@ -11662,7 +12025,8 @@
             "Rustheap Golem"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Oramond Factory Raids",
@@ -11740,6 +12104,9 @@
             "Glooth Bomb"
           ]
         }
+      ],
+      "maps": [
+        "Oramond Raids.png"
       ]
     },
     {
@@ -11800,6 +12167,11 @@
             "Gnarlhound"
           ]
         }
+      ],
+      "maps": [
+        "Gnarlhound Caves0.png",
+        "Gnarlhound Caves-1.png",
+        "Gnarlhound Caves-2.png"
       ]
     },
     {
@@ -11859,7 +12231,8 @@
             "Diremaw"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Golem Workshop",
@@ -11914,7 +12287,8 @@
             "Enraged Crystal Golem"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Goroma",
@@ -12039,6 +12413,9 @@
             "Dragon"
           ]
         }
+      ],
+      "maps": [
+        "Goroma 0.png"
       ]
     },
     {
@@ -12096,6 +12473,11 @@
             "Dragon Lord"
           ]
         }
+      ],
+      "maps": [
+        "Goroma Dragon Lair 1.png",
+        "Goroma Dragon Lair 2.png",
+        "Goroma Dragon Lair 3.png"
       ]
     },
     {
@@ -12146,7 +12528,8 @@
             "Venerable Foam Stalker"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Green Belt",
@@ -12194,7 +12577,8 @@
             "Feral Sphinx"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Green Claw Swamp",
@@ -12290,6 +12674,9 @@
             "Giant Spider (Wyda)"
           ]
         }
+      ],
+      "maps": [
+        "Map greenclawswamp.jpg"
       ]
     },
     {
@@ -12379,7 +12766,8 @@
             "Werewolf"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Grotto of the Lost",
@@ -12423,7 +12811,8 @@
             "Streaked Devourer"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Grounds of Damnation",
@@ -12474,6 +12863,10 @@
             "Hellflayer"
           ]
         }
+      ],
+      "maps": [
+        "Grounds of Damnation 1.png",
+        "Grounds of Damnation 2.png"
       ]
     },
     {
@@ -12525,6 +12918,11 @@
             "Grimeleech"
           ]
         }
+      ],
+      "maps": [
+        "Grounds of Deceit 1.png",
+        "Grounds of Deceit 2.png",
+        "Grounds of Deceit 3.png"
       ]
     },
     {
@@ -12577,6 +12975,12 @@
             "Hellflayer"
           ]
         }
+      ],
+      "maps": [
+        "Grounds of Despair 1.png",
+        "Grounds of Despair 2.png",
+        "Grounds of Despair 3.png",
+        "Grounds of Despair 4.png"
       ]
     },
     {
@@ -12629,6 +13033,11 @@
             "Juggernaut"
           ]
         }
+      ],
+      "maps": [
+        "Grounds of Destruction 1.png",
+        "Grounds of Destruction 2.png",
+        "Grounds of Destruction 3.png"
       ]
     },
     {
@@ -12682,6 +13091,10 @@
             "Hellflayer"
           ]
         }
+      ],
+      "maps": [
+        "Grounds of Fire 1.png",
+        "Grounds of Fire 2.png"
       ]
     },
     {
@@ -12733,6 +13146,11 @@
             "Hellflayer"
           ]
         }
+      ],
+      "maps": [
+        "Grounds of Plague 1.png",
+        "Grounds of Plague 2.png",
+        "Grounds of Plague 3.png"
       ]
     },
     {
@@ -12785,6 +13203,12 @@
             "Death Dragon"
           ]
         }
+      ],
+      "maps": [
+        "Grounds of Undeath 1.png",
+        "Grounds of Undeath 2.png",
+        "Grounds of Undeath 3.png",
+        "Grounds of Undeath 4.png"
       ]
     },
     {
@@ -12842,6 +13266,9 @@
             "Sight of Surrender"
           ]
         }
+      ],
+      "maps": [
+        "Roshamuul Legend.png"
       ]
     },
     {
@@ -12898,6 +13325,11 @@
             "Juggernaut"
           ]
         }
+      ],
+      "maps": [
+        "Halls of Ascension 1.png",
+        "Halls of Ascension 2.png",
+        "Halls of Ascension 3.png"
       ]
     },
     {
@@ -12947,7 +13379,8 @@
             "Arachnophobica"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Haunted Temple",
@@ -12990,7 +13423,8 @@
             "Thanatursus"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Haunted Tomb",
@@ -13037,7 +13471,8 @@
             "Burster Spectre"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Helheim",
@@ -13134,6 +13569,10 @@
             "Undead Dragon"
           ]
         }
+      ],
+      "maps": [
+        "Map_helheim.jpg",
+        "Helheim 0.png"
       ]
     },
     {
@@ -13185,6 +13624,10 @@
             "Hellflayer"
           ]
         }
+      ],
+      "maps": [
+        "Hell Hub 1.png",
+        "Ferumbras Ascension Quest 02.png"
       ]
     },
     {
@@ -13259,6 +13702,10 @@
             "Zevelon Duskbringer"
           ]
         }
+      ],
+      "maps": [
+        "Hellgatelibraryimage.jpg",
+        "Hellgate.jpg"
       ]
     },
     {
@@ -13327,7 +13774,8 @@
             "Morgaroth"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Hero Cave",
@@ -13519,6 +13967,10 @@
             "Ungreez"
           ]
         }
+      ],
+      "maps": [
+        "Hero Cave 3.png",
+        "Hero Cave 6.png"
       ]
     },
     {
@@ -13573,6 +14025,9 @@
             "Minotaur Mage"
           ]
         }
+      ],
+      "maps": [
+        "Edron pentagram room.jpg"
       ]
     },
     {
@@ -13625,7 +14080,8 @@
             "Lizard Swordmaster"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "The Hive",
@@ -13734,6 +14190,9 @@
             "Shadowstalker"
           ]
         }
+      ],
+      "maps": [
+        "Winter 2011 Teaser 3 Image 1.jpg"
       ]
     },
     {
@@ -13838,7 +14297,8 @@
             "The Hungerer"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Horestis Tomb",
@@ -14005,7 +14465,8 @@
             "Squidgy Slime"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Hot Spot",
@@ -14061,7 +14522,8 @@
             "Dragon Lord"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Hrodmir Quara Scout Caves",
@@ -14113,6 +14575,9 @@
             "Quara Hydromancer Scout"
           ]
         }
+      ],
+      "maps": [
+        "HQS_Caves.png"
       ]
     },
     {
@@ -14161,7 +14626,8 @@
             "Stone Golem"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Hunter Camp",
@@ -14216,7 +14682,8 @@
             "Arthom The Hunter"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Hyaena Lairs",
@@ -14260,7 +14727,8 @@
             "Werehyaena Shaman"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Hydra Hill",
@@ -14314,7 +14782,8 @@
             "Hydra"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Hydra Mountain",
@@ -14369,7 +14838,8 @@
             "Hydra"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Ice Sphere",
@@ -14419,6 +14889,9 @@
             "Ice Overlord"
           ]
         }
+      ],
+      "maps": [
+        "Ice_Sphere_Map.png"
       ]
     },
     {
@@ -14483,6 +14956,9 @@
             "Frost Dragon"
           ]
         }
+      ],
+      "maps": [
+        "Ice_Witch_Temple.jpg"
       ]
     },
     {
@@ -14536,7 +15012,8 @@
             "Iks Ahpututu"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Iksupan Last Stand",
@@ -14586,7 +15063,8 @@
             "Mitmah Scout"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Iksupan Occupied Sanctuary",
@@ -14636,7 +15114,8 @@
             "Iks Yapunac"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Iksupan Undercity",
@@ -14690,7 +15169,8 @@
             "Mystic Jaguar"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Iksupan Waterways",
@@ -14746,7 +15226,8 @@
             "Cursed Ape"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Razachai/Inner Sanctum",
@@ -14815,6 +15296,10 @@
             "Wrath of the Emperor"
           ]
         }
+      ],
+      "maps": [
+        "InnerSanctumMap.png",
+        "InnerSanctumPaladin.png"
       ]
     },
     {
@@ -14869,6 +15354,9 @@
             "Chakoya Windcaller"
           ]
         }
+      ],
+      "maps": [
+        "Map_grimlund.jpg"
       ]
     },
     {
@@ -14926,7 +15414,8 @@
             "Overseer Osverger"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Isle of the Kings",
@@ -14973,7 +15462,10 @@
         "Lightning Robe",
         "Terra Mantle"
       ],
-      "creatures": []
+      "creatures": [],
+      "maps": [
+        "Iotk.gif"
+      ]
     },
     {
       "title": "Isle of the Mists",
@@ -15022,6 +15514,9 @@
             "War Wolf"
           ]
         }
+      ],
+      "maps": [
+        "Islemists.png"
       ]
     },
     {
@@ -15066,7 +15561,8 @@
             "Burning Gladiator"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Jaccus Maxxen's Dungeon",
@@ -15159,6 +15655,12 @@
             "War Golem"
           ]
         }
+      ],
+      "maps": [
+        "Jaccus Maxxen's Dungeon 1.png",
+        "Jaccus Maxxen's Dungeon 2.png",
+        "Jaccus Maxxen's Dungeon 3.png",
+        "Jaccus Maxxen's Dungeon 4.png"
       ]
     },
     {
@@ -15205,7 +15707,8 @@
             "Decaying Totem"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Jakundaf Desert",
@@ -15261,6 +15764,9 @@
             "Scorpion"
           ]
         }
+      ],
+      "maps": [
+        "jakundaf_desert.png"
       ]
     },
     {
@@ -15317,6 +15823,9 @@
             "Mammoth"
           ]
         }
+      ],
+      "maps": [
+        "Jotunar 0.png"
       ]
     },
     {
@@ -15371,7 +15880,8 @@
             "Dragon"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Kazordoon Minotaurs",
@@ -15443,7 +15953,8 @@
             "Minotaur Mage"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Kendram Benson's Grave",
@@ -15502,7 +16013,8 @@
             "Ghoul"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Kha'zeel Dragon Lairs/Kha'labal",
@@ -15566,7 +16078,8 @@
             "Dragon Lord"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Kha'zeel Dragon Lairs/Tiquanda",
@@ -15671,7 +16184,8 @@
             "Dragon Lord"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Kha'zeel Scarab Lair",
@@ -15721,7 +16235,8 @@
             "Ancient Scarab"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Killer Caiman Cave",
@@ -15768,6 +16283,9 @@
             "Killer Caiman"
           ]
         }
+      ],
+      "maps": [
+        "CaimanCave.png"
       ]
     },
     {
@@ -15814,7 +16332,8 @@
             "Burning Gladiator"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Kilmaresh Central Steppe",
@@ -15880,7 +16399,8 @@
             "Sphinx"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Kilmaresh Mountains",
@@ -15936,7 +16456,8 @@
             "Gryphon"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Kilmaresh Southern Steppe",
@@ -15989,7 +16510,8 @@
             "Feral Sphinx"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Krailos Ruins",
@@ -16039,7 +16561,8 @@
             "Nightmare"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Krailos Spider Lair",
@@ -16089,7 +16612,8 @@
             "Giant Spider"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Krailos Steppe",
@@ -16169,6 +16693,9 @@
             "Shark"
           ]
         }
+      ],
+      "maps": [
+        "Krailos.png"
       ]
     },
     {
@@ -16234,6 +16761,9 @@
             "Ice Witch"
           ]
         }
+      ],
+      "maps": [
+        "Map_barbariansettlements_Krimhorn.jpg"
       ]
     },
     {
@@ -16327,6 +16857,9 @@
             "Blood Crab"
           ]
         }
+      ],
+      "maps": [
+        "Map_lagunaislands.jpg"
       ]
     },
     {
@@ -16394,7 +16927,8 @@
             "Haunted Treeling"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Larva Caves",
@@ -16444,7 +16978,8 @@
             "Ancient Scarab"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Last Sanctum",
@@ -16496,7 +17031,8 @@
             "Werebear"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Lich Hell",
@@ -16552,6 +17088,9 @@
             "Lich"
           ]
         }
+      ],
+      "maps": [
+        "Lich_Hell_map.jpg"
       ]
     },
     {
@@ -16605,7 +17144,8 @@
             "Yirkas Blue Scales"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Lion's Rock",
@@ -16671,7 +17211,8 @@
             "Roaring Lion"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Lost Mines",
@@ -16727,6 +17268,9 @@
             "Undead Prospector"
           ]
         }
+      ],
+      "maps": [
+        "Lost Mines.png"
       ]
     },
     {
@@ -16782,6 +17326,10 @@
             "Hideous Fungus"
           ]
         }
+      ],
+      "maps": [
+        "Lower Drainage Area 1.png",
+        "Lower Drainage Area 2.png"
       ]
     },
     {
@@ -16832,7 +17380,8 @@
             "Silencer"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Lower Spike",
@@ -16884,7 +17433,8 @@
             "Behemoth"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Lycanthrope Grounds",
@@ -16951,7 +17501,8 @@
             "Darkfang"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Mad Mage Room",
@@ -17025,7 +17576,8 @@
             "Cyclops"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Mad Mage Valley",
@@ -17081,7 +17633,8 @@
             "Bear"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Magician Quarter",
@@ -17122,7 +17675,11 @@
         "stars": 4
       },
       "bestLoot": [],
-      "creatures": []
+      "creatures": [],
+      "maps": [
+        "Magician Quarter.jpg",
+        "Magician Quarter.png"
+      ]
     },
     {
       "title": "Magician Quarter/Academy of Magic",
@@ -17179,7 +17736,8 @@
             "Priestess"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Magician Quarter/Efreet Territory",
@@ -17235,7 +17793,8 @@
             "Merikh the Slaughterer"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Magician Quarter/Marid Territory",
@@ -17291,7 +17850,8 @@
             "Fahim The Wise"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Magician Quarter/Research Centre",
@@ -17349,7 +17909,8 @@
             "Serpent Spawn"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Magician Quarter/Residential Area",
@@ -17449,7 +18010,8 @@
             "Warlock"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Magician Quarter/Restricted Area",
@@ -17520,7 +18082,8 @@
             "Demon"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Magician Tower",
@@ -17602,7 +18165,8 @@
             "Dark Magician"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Mal'ouquah",
@@ -17714,6 +18278,9 @@
             "Efreet"
           ]
         }
+      ],
+      "maps": [
+        "Green Djinn Fortress.png"
       ]
     },
     {
@@ -17787,6 +18354,9 @@
             "Hydra"
           ]
         }
+      ],
+      "maps": [
+        "Malada Map.png"
       ]
     },
     {
@@ -17839,6 +18409,9 @@
             "Mammoth"
           ]
         }
+      ],
+      "maps": [
+        "MammothShearingFactory.png"
       ]
     },
     {
@@ -17883,7 +18456,8 @@
             "Mawhawk"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Maze of Lost Souls",
@@ -17969,6 +18543,9 @@
             "Dragon Lord"
           ]
         }
+      ],
+      "maps": [
+        "Mazeoflostsoulsimage3.jpg"
       ]
     },
     {
@@ -18018,6 +18595,9 @@
             "Medusa"
           ]
         }
+      ],
+      "maps": [
+        "Medusa Cave Map.png"
       ]
     },
     {
@@ -18115,7 +18695,8 @@
             "Medusa"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Meriana",
@@ -18183,6 +18764,9 @@
             "Wasp"
           ]
         }
+      ],
+      "maps": [
+        "Map meriana.jpg"
       ]
     },
     {
@@ -18235,7 +18819,8 @@
             "Thornback Tortoise"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Middle Spike",
@@ -18283,7 +18868,8 @@
             "Ancient Scarab"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Minotaur Camp",
@@ -18344,7 +18930,8 @@
             "Bat"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Minotaur Hell",
@@ -18396,6 +18983,11 @@
             "Minotaur Mage"
           ]
         }
+      ],
+      "maps": [
+        "Minotaur Hell.png",
+        "Mino Hell.jpg",
+        "Route_Mino_hell.jpg"
       ]
     },
     {
@@ -18452,7 +19044,8 @@
             "Minotaur Cult Prophet"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Mintwallin",
@@ -18508,6 +19101,9 @@
             "Giant Spider"
           ]
         }
+      ],
+      "maps": [
+        "Mintwallin gate.jpg"
       ]
     },
     {
@@ -18557,7 +19153,8 @@
             "Sorcerer's Apparition"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Misguided Camp",
@@ -18606,7 +19203,8 @@
             "Misguided Bully"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Mistrock",
@@ -18663,6 +19261,9 @@
             "Blood Crab"
           ]
         }
+      ],
+      "maps": [
+        "Mistrock.png"
       ]
     },
     {
@@ -18709,6 +19310,9 @@
             "Undertaker"
           ]
         }
+      ],
+      "maps": [
+        "Gnomprona Map.png"
       ]
     },
     {
@@ -18773,7 +19377,8 @@
             "Ancient Scarab"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Mount Sternum",
@@ -18846,6 +19451,9 @@
             "Elf Arcanist"
           ]
         }
+      ],
+      "maps": [
+        "Map_Mountsternum.jpg"
       ]
     },
     {
@@ -18975,6 +19583,9 @@
             "Enslaved Dwarf"
           ]
         }
+      ],
+      "maps": [
+        "Kazz_kaza.jpg"
       ]
     },
     {
@@ -19016,7 +19627,10 @@
         "Dragon Hammer",
         "Serpent Sword"
       ],
-      "creatures": []
+      "creatures": [],
+      "maps": [
+        "Mount_Sternum_Dragon_Cave_1.png"
+      ]
     },
     {
       "title": "Mountain Tomb",
@@ -19135,6 +19749,9 @@
             "Magicthrower"
           ]
         }
+      ],
+      "maps": [
+        "tombgs.jpg"
       ]
     },
     {
@@ -19205,7 +19822,8 @@
             "Flamecaller Zazrak"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Muglex Clan Camp",
@@ -19261,7 +19879,8 @@
             "Muglex Clan Chief"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Murky Caverns",
@@ -19311,6 +19930,10 @@
             "Werecrocodile"
           ]
         }
+      ],
+      "maps": [
+        "Murky Caverns Floor 1.png",
+        "Murky Caverns Floor 2.png"
       ]
     },
     {
@@ -19375,7 +19998,8 @@
             "Goldhanded Cultist Bride"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Mushroom Gardens",
@@ -19442,7 +20066,8 @@
             "Crystal Spider"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Nargor",
@@ -19508,6 +20133,9 @@
             "Pirate Corsair"
           ]
         }
+      ],
+      "maps": [
+        "Map_nargor.jpg"
       ]
     },
     {
@@ -19567,7 +20195,8 @@
             "Diblis The Fair"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Netherworld",
@@ -19619,7 +20248,8 @@
             "Vok the Freakish"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Nibelor",
@@ -19676,6 +20306,9 @@
             "Winter Wolf"
           ]
         }
+      ],
+      "maps": [
+        "Map_nibelor.jpg"
       ]
     },
     {
@@ -19731,6 +20364,9 @@
             "Crystal Spider"
           ]
         }
+      ],
+      "maps": [
+        "NibelorIceCave.png"
       ]
     },
     {
@@ -19798,7 +20434,8 @@
             "Terrorsleep"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Nimmersatt's Breeding Ground",
@@ -19854,7 +20491,8 @@
             "Wardragon"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Nomad Cave",
@@ -19905,6 +20543,9 @@
             "Carrion Worm"
           ]
         }
+      ],
+      "maps": [
+        "Nomads_Entrance1.png"
       ]
     },
     {
@@ -19967,7 +20608,8 @@
             "Vladrukh"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Norcferatu Fortress",
@@ -20020,7 +20662,8 @@
             "Varg"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Northern Zao Plantations",
@@ -20090,6 +20733,9 @@
             "Lizard High Guard"
           ]
         }
+      ],
+      "maps": [
+        "NorthernPlantations.png"
       ]
     },
     {
@@ -20149,7 +20795,8 @@
             "Lamassu"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Oasis Tomb",
@@ -20271,6 +20918,9 @@
             "Magicthrower"
           ]
         }
+      ],
+      "maps": [
+        "Oasistomb.jpg"
       ]
     },
     {
@@ -20327,6 +20977,9 @@
             "Frost Dragon"
           ]
         }
+      ],
+      "maps": [
+        "Map of Okolnir.jpg"
       ]
     },
     {
@@ -20409,7 +21062,8 @@
             "Vile Grandmaster"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Old Masonry",
@@ -20471,7 +21125,8 @@
             "Twisted Shaper"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Oramond Dungeon",
@@ -20542,7 +21197,8 @@
             "Juggernaut"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Oramond Fury Dungeon",
@@ -20621,7 +21277,8 @@
             "Undead Dragon"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Oramond Hydra/Bog Raider Cave",
@@ -20676,6 +21333,9 @@
             "Bog Raider"
           ]
         }
+      ],
+      "maps": [
+        "Oramond_hydrabograider_map.jpg"
       ]
     },
     {
@@ -20727,7 +21387,8 @@
             "Worm Priestess"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Oramond Minotaur Camp",
@@ -20804,7 +21465,8 @@
             "Moohtant"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Oramond/Western Plains",
@@ -20869,7 +21531,8 @@
             "Quara Hydromancer Scout"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Orc Peninsula",
@@ -20928,7 +21591,8 @@
             "Orc Berserker"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Oskayaat Undercity",
@@ -20978,6 +21642,10 @@
             "White Weretiger"
           ]
         }
+      ],
+      "maps": [
+        "Oskayaat Undercity Floor 1.png",
+        "Oskayaat Undercity Floor 2.png"
       ]
     },
     {
@@ -21082,7 +21750,8 @@
             "World Devourer"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Otherworld (Dwarf Bridge)",
@@ -21132,7 +21801,8 @@
             "Instable Sparkion"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Otherworld (Edron)",
@@ -21182,7 +21852,8 @@
             "Stabilizing Dread Intruder"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Outlaw Camp",
@@ -21326,6 +21997,9 @@
             "Giant Spider"
           ]
         }
+      ],
+      "maps": [
+        "Outlaw_Camp_Map.png"
       ]
     },
     {
@@ -21380,6 +22054,9 @@
             "Water Elemental"
           ]
         }
+      ],
+      "maps": [
+        "Water Elemental Dungeon Surface.png"
       ]
     },
     {
@@ -21498,6 +22175,9 @@
             "Omruc"
           ]
         }
+      ],
+      "maps": [
+        "Tombpeninsula.jpg"
       ]
     },
     {
@@ -21549,6 +22229,12 @@
             "Percht"
           ]
         }
+      ],
+      "maps": [
+        "Percht Island 1.png",
+        "Percht Island 2.png",
+        "Percht Island 3.png",
+        "Percht Island 4.png"
       ]
     },
     {
@@ -21599,7 +22285,8 @@
             "Pirat Bombardier"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Pits of Inferno",
@@ -21810,6 +22497,9 @@
             "The Handmaiden"
           ]
         }
+      ],
+      "maps": [
+        "aries5pj.jpg"
       ]
     },
     {
@@ -21866,6 +22556,9 @@
             "Dragon Lord"
           ]
         }
+      ],
+      "maps": [
+        "Pits_of_Inferno_Dragon_Lair.png"
       ]
     },
     {
@@ -21950,6 +22643,9 @@
             "Demodras"
           ]
         }
+      ],
+      "maps": [
+        "Plains_of_Havoc.png"
       ]
     },
     {
@@ -22012,7 +22708,8 @@
             "Demodras"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Poacher Caves/Game",
@@ -22090,7 +22787,8 @@
             "War Wolf"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Poacher Caves/Poachers",
@@ -22180,7 +22878,8 @@
             "Hunter"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Poacher Caves/Gloomy",
@@ -22256,7 +22955,8 @@
             "Gloom Wolf"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Podzilla",
@@ -22329,7 +23029,8 @@
             "The Rootkraken"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Port Hope Swamp Trolls",
@@ -22395,7 +23096,8 @@
             "Bonelord"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Putrefactory",
@@ -22440,7 +23142,8 @@
             "Meandering Mushroom"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Quara Grotto",
@@ -22520,7 +23223,8 @@
             "Quara Hydromancer"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Radiant Ascendancy",
@@ -22572,7 +23276,8 @@
             "Devoted Radiant Zealot"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Radiant Skyhold",
@@ -22624,7 +23329,8 @@
             "Devoted Radiant Acolyte"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Ragnir",
@@ -22683,6 +23389,9 @@
             "Barbarian Bloodwalker"
           ]
         }
+      ],
+      "maps": [
+        "Map_barbariansettlements_Ragnir.jpg"
       ]
     },
     {
@@ -22756,6 +23465,10 @@
             "Lich"
           ]
         }
+      ],
+      "maps": [
+        "Ramoa.jpg",
+        "Ramoa Map.png"
       ]
     },
     {
@@ -22808,7 +23521,8 @@
             "Rustheap Golem"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Rathleton New Sewers",
@@ -22872,7 +23586,8 @@
             "Glooth Fairy"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Razachai",
@@ -22968,6 +23683,9 @@
             "Zanakeph"
           ]
         }
+      ],
+      "maps": [
+        "Razachai Map.png"
       ]
     },
     {
@@ -23023,7 +23741,8 @@
             "Diamond Servant Replica"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Robson's Isle",
@@ -23080,6 +23799,9 @@
             "Nightmare Scion"
           ]
         }
+      ],
+      "maps": [
+        "Robson Isle Map.jpg"
       ]
     },
     {
@@ -23131,7 +23853,8 @@
             "Bear"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Rookgaard Orc Fortress",
@@ -23196,7 +23919,8 @@
             "Kraknaknork"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Rorc Plains",
@@ -23240,7 +23964,8 @@
             "Rorc"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Roshamuul Cistern",
@@ -23284,6 +24009,10 @@
             "Shiversleep"
           ]
         }
+      ],
+      "maps": [
+        "Roshamuul Cistern Main Floor Marked.png",
+        "Rosh cistern.gif"
       ]
     },
     {
@@ -23325,7 +24054,8 @@
         "stars": 1
       },
       "bestLoot": [],
-      "creatures": []
+      "creatures": [],
+      "maps": []
     },
     {
       "title": "Roshamuul Prison",
@@ -23428,6 +24158,11 @@
             "Prince Drazzak"
           ]
         }
+      ],
+      "maps": [
+        "Roshamuul Prison Map 1.png",
+        "Roshamuul Prison Map 2.png",
+        "Roshamuul Prison Map 3.png"
       ]
     },
     {
@@ -23472,7 +24207,8 @@
             "Rotten Golem"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Ruins of Nuur",
@@ -23521,7 +24257,8 @@
             "Girtablilu Warrior"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Salt Caves",
@@ -23564,7 +24301,8 @@
             "Bashmu"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Sea Serpent Area",
@@ -23633,6 +24371,9 @@
             "Sea Serpent"
           ]
         }
+      ],
+      "maps": [
+        "Sea_Serpent_Area.gif"
       ]
     },
     {
@@ -23751,7 +24492,8 @@
             "Renegade Quara Predator"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Secret Library",
@@ -23836,6 +24578,10 @@
             "The Scourge of Oblivion"
           ]
         }
+      ],
+      "maps": [
+        "Secret Library Sections 1.png",
+        "Secret Library Sections 2.png"
       ]
     },
     {
@@ -23885,6 +24631,9 @@
             "Troll Champion"
           ]
         }
+      ],
+      "maps": [
+        "Shadow Troll Caves -2.jpg"
       ]
     },
     {
@@ -24008,6 +24757,9 @@
             "Mahrdis"
           ]
         }
+      ],
+      "maps": [
+        "Tombsoutheast.jpg"
       ]
     },
     {
@@ -24079,7 +24831,8 @@
             "Elf Overseer"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Silencer Plateau",
@@ -24120,7 +24873,8 @@
         "stars": 4
       },
       "bestLoot": [],
-      "creatures": []
+      "creatures": [],
+      "maps": []
     },
     {
       "title": "Souleater Mountains",
@@ -24173,7 +24927,8 @@
             "Souleater"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Sparkling Pools",
@@ -24219,6 +24974,9 @@
             "Sabretooth (Creature)"
           ]
         }
+      ],
+      "maps": [
+        "Gnomprona Map.png"
       ]
     },
     {
@@ -24289,7 +25047,8 @@
             "Giant Spider"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Stag Bastion",
@@ -24350,7 +25109,8 @@
             "Overseer Osverger"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Stalker Cave",
@@ -24394,7 +25154,8 @@
             "Ghoul"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Stampor Cave",
@@ -24442,6 +25203,9 @@
             "Stampor"
           ]
         }
+      ],
+      "maps": [
+        "StamporCave.png"
       ]
     },
     {
@@ -24557,6 +25321,9 @@
             "Thalas"
           ]
         }
+      ],
+      "maps": [
+        "Tombstones.jpg"
       ]
     },
     {
@@ -24617,7 +25384,8 @@
             "Groam"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Sunken Quarter",
@@ -24690,6 +25458,10 @@
             "Sharptooth"
           ]
         }
+      ],
+      "maps": [
+        "Sunken Quarter.jpg",
+        "Sunken Quarter.png"
       ]
     },
     {
@@ -24740,7 +25512,8 @@
             "Deathling Spellsinger"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Swamp Troll Cave",
@@ -24800,6 +25573,10 @@
             "Ghoul"
           ]
         }
+      ],
+      "maps": [
+        "Swamp Troll Cave Map 1.png",
+        "Swamp Troll Cave Map 2.png"
       ]
     },
     {
@@ -24858,7 +25635,8 @@
             "Ekatrix"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Talahu",
@@ -24925,6 +25703,9 @@
             "Medusa"
           ]
         }
+      ],
+      "maps": [
+        "Talahu Map.png"
       ]
     },
     {
@@ -25041,6 +25822,9 @@
             "Morguthis"
           ]
         }
+      ],
+      "maps": [
+        "Tombtar.jpg"
       ]
     },
     {
@@ -25115,7 +25899,8 @@
             "Soul of Dragonking Zyrtarch"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Temple of Equilibrium",
@@ -25174,7 +25959,8 @@
             "Battlemaster Zunzu"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Temple of the Moon Goddess",
@@ -25224,7 +26010,8 @@
             "Makara"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Terramite Breeding Tunnels",
@@ -25270,7 +26057,8 @@
             "Terramite"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Thais Bandit Cave",
@@ -25317,7 +26105,8 @@
             "Bat"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Thais Bat Dungeon",
@@ -25367,6 +26156,9 @@
             "Bat"
           ]
         }
+      ],
+      "maps": [
+        "Bat Dungeon.gif"
       ]
     },
     {
@@ -25424,6 +26216,9 @@
             "Demodras"
           ]
         }
+      ],
+      "maps": [
+        "Thais dragon lair.jpg"
       ]
     },
     {
@@ -25473,7 +26268,8 @@
             "Bat"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Thais Troll Cave",
@@ -25568,6 +26364,10 @@
             "Carrion Worm"
           ]
         }
+      ],
+      "maps": [
+        "Thais Troll Cave 0.gif",
+        "Map_trollscave.jpg"
       ]
     },
     {
@@ -25618,7 +26418,8 @@
             "Wasp"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Thais Wolf Den",
@@ -25680,7 +26481,8 @@
             "Trollwut"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Thais Wolf Dungeon",
@@ -25741,7 +26543,8 @@
             "War Wolf"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "The Cave",
@@ -25802,7 +26605,8 @@
             "Pirate Ghost"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "The Extension Site",
@@ -25876,7 +26680,8 @@
             "Lava Golem"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "The Witches' Cliff",
@@ -25929,6 +26734,9 @@
             "Dark Magician"
           ]
         }
+      ],
+      "maps": [
+        "Witch Cliff.png"
       ]
     },
     {
@@ -25974,7 +26782,8 @@
             "Pirat Mate"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Time Travel Dungeon",
@@ -26075,7 +26884,8 @@
             "Memory of a Wolf"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Tiquanda",
@@ -26145,7 +26955,8 @@
             "Hydra"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Tiquanda/Bandit Caves",
@@ -26214,6 +27025,11 @@
             "Smuggler Baron Silvertoe"
           ]
         }
+      ],
+      "maps": [
+        "Tiquanda Bandit,Reptile,Crustacean Caves-1.gif",
+        "Tiquanda Bandit,Reptile,Crustacean Caves-2.gif",
+        "Tiquanda Bandit,Reptile,Crustacean Caves-3.gif"
       ]
     },
     {
@@ -26264,6 +27080,11 @@
             "Corym Vanguard"
           ]
         }
+      ],
+      "maps": [
+        "Tiquanda Corym Cave -1.png",
+        "Tiquanda Corym Cave -2.png",
+        "Tiquanda Corym Cave -3.png"
       ]
     },
     {
@@ -26321,7 +27142,8 @@
             "Dwarf Geomancer"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Tiquanda Laboratory",
@@ -26393,6 +27215,10 @@
             "Mad Scientist"
           ]
         }
+      ],
+      "maps": [
+        "TiquandaLaboratory.png",
+        "Carni_Lab_Screenshot.gif"
       ]
     },
     {
@@ -26464,6 +27290,11 @@
             "Blood Crab"
           ]
         }
+      ],
+      "maps": [
+        "Tiquanda Bandit,Reptile,Crustacean Caves-1.gif",
+        "Tiquanda Bandit,Reptile,Crustacean Caves-2.gif",
+        "Tiquanda Bandit,Reptile,Crustacean Caves-3.gif"
       ]
     },
     {
@@ -26524,6 +27355,9 @@
             "Tarantula"
           ]
         }
+      ],
+      "maps": [
+        "Tiquanda Tarantula Caves South 1.png"
       ]
     },
     {
@@ -26606,6 +27440,9 @@
             "Wisp"
           ]
         }
+      ],
+      "maps": [
+        "Trapwood.png"
       ]
     },
     {
@@ -26661,6 +27498,9 @@
             "Quara Mantassin Scout"
           ]
         }
+      ],
+      "maps": [
+        "Porthope waterelementals cave.png"
       ]
     },
     {
@@ -26770,6 +27610,10 @@
             "Mad Scientist"
           ]
         }
+      ],
+      "maps": [
+        "Trade Quarter.png",
+        "Former Trade Quarter.jpg"
       ]
     },
     {
@@ -26850,6 +27694,9 @@
             "Zombie"
           ]
         }
+      ],
+      "maps": [
+        "Treasure_island_map.png"
       ]
     },
     {
@@ -26938,6 +27785,9 @@
             "Dwarf Geomancer"
           ]
         }
+      ],
+      "maps": [
+        "Triangle_tower.jpg"
       ]
     },
     {
@@ -26995,7 +27845,8 @@
             "Massive Earth Elemental"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Tyrsung",
@@ -27078,6 +27929,9 @@
             "Dire Penguin"
           ]
         }
+      ],
+      "maps": [
+        "map_tyrsung.jpg"
       ]
     },
     {
@@ -27144,6 +27998,9 @@
             "Pirate Buccaneer"
           ]
         }
+      ],
+      "maps": [
+        "Furrier Camp.png"
       ]
     },
     {
@@ -27236,6 +28093,10 @@
             "Dragon"
           ]
         }
+      ],
+      "maps": [
+        "orc fort.png",
+        "NewOrcFort.png"
       ]
     },
     {
@@ -27300,7 +28161,8 @@
             "Walker"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Unhallowed Crypt",
@@ -27344,7 +28206,8 @@
             "Crypt Construct"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Upper Roshamuul",
@@ -27419,7 +28282,8 @@
             "Sight of Surrender"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Upper Spike",
@@ -27476,7 +28340,8 @@
             "Zombie"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Vampire Crypts",
@@ -27573,7 +28438,8 @@
             "The Pale Count"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Vandura Bonelord Cave",
@@ -27641,6 +28507,10 @@
             "Braindeath"
           ]
         }
+      ],
+      "maps": [
+        "Vandura_Bonelord_Cave_1.png",
+        "Vandura_Bonelord_Cave_2.png"
       ]
     },
     {
@@ -27731,7 +28601,8 @@
             "Behemoth"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Vandura Rotworm Cave",
@@ -27814,6 +28685,9 @@
             "Rotworm Queen"
           ]
         }
+      ],
+      "maps": [
+        "Vandura Rotworm Cave Surface.png"
       ]
     },
     {
@@ -27880,7 +28754,8 @@
             "Tyrn"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Vengoth",
@@ -27943,6 +28818,9 @@
             "Energy Elemental"
           ]
         }
+      ],
+      "maps": [
+        "Vengoth_Map.png"
       ]
     },
     {
@@ -27998,7 +28876,8 @@
             "Werewolf"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Vengoth/Castle",
@@ -28172,6 +29051,9 @@
             "Vampire Bride"
           ]
         }
+      ],
+      "maps": [
+        "Vampire Castle.jpg"
       ]
     },
     {
@@ -28227,7 +29109,8 @@
             "Demon Skeleton"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Venore Amazon Camp",
@@ -28294,6 +29177,10 @@
             "Xenia"
           ]
         }
+      ],
+      "maps": [
+        "Venore Amazon Camp1.png",
+        "Venore Amazon Camp2.png"
       ]
     },
     {
@@ -28344,7 +29231,8 @@
             "Corym Vanguard"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Venore Dragon Lair",
@@ -28402,6 +29290,9 @@
             "Dragon Lord"
           ]
         }
+      ],
+      "maps": [
+        "venore-drags.gif"
       ]
     },
     {
@@ -28482,6 +29373,9 @@
             "Orc Shaman"
           ]
         }
+      ],
+      "maps": [
+        "VOC0.jpg"
       ]
     },
     {
@@ -28533,6 +29427,11 @@
             "Marsh Stalker"
           ]
         }
+      ],
+      "maps": [
+        "Salamander Caves -1.png",
+        "Salamander Caves -2.png",
+        "Salamander Caves -3.png"
       ]
     },
     {
@@ -28593,7 +29492,8 @@
             "Black Knight"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Warzone 1",
@@ -28650,7 +29550,8 @@
             "Deathstrike"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Warzone 2",
@@ -28708,7 +29609,8 @@
             "Gnomevil"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Warzone 3",
@@ -28767,7 +29669,8 @@
             "Abyssador"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Warzone 4",
@@ -28827,7 +29730,8 @@
             "The Baron From Below"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Warzone 5",
@@ -28884,7 +29788,8 @@
             "The Count Of The Core"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Warzone 6",
@@ -28945,7 +29850,8 @@
             "The Duke Of The Depths"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Water Elemental Dungeon",
@@ -28999,6 +29905,9 @@
             "Massive Water Elemental"
           ]
         }
+      ],
+      "maps": [
+        "Water_elemental.png‎"
       ]
     },
     {
@@ -29065,6 +29974,9 @@
             "Banshee"
           ]
         }
+      ],
+      "maps": [
+        "White Flower Temple 0.png"
       ]
     },
     {
@@ -29129,6 +30041,9 @@
             "Yakchal"
           ]
         }
+      ],
+      "maps": [
+        "YakchalCrypt.png"
       ]
     },
     {
@@ -29198,7 +30113,8 @@
             "Yielothax"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Zao Orc Land",
@@ -29284,6 +30200,11 @@
             "Orc Marauder"
           ]
         }
+      ],
+      "maps": [
+        "Zao_23.jpg",
+        "Zao_6.jpg",
+        "Orc_Horde.jpg"
       ]
     },
     {
@@ -29344,7 +30265,8 @@
             "Ghastly Dragon"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Zao Palace Antechambers",
@@ -29400,7 +30322,8 @@
             "Lizard High Guard"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Zao Steppe",
@@ -29459,7 +30382,8 @@
             "Orc Marauder"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Zao Terramite Caves",
@@ -29524,6 +30448,9 @@
             "Terramite"
           ]
         }
+      ],
+      "maps": [
+        "Zao Terramite Caves -1.png"
       ]
     },
     {
@@ -29579,6 +30506,9 @@
             "Wailing Widow"
           ]
         }
+      ],
+      "maps": [
+        "Zao Wailing Widow Cave -1.png"
       ]
     },
     {
@@ -29623,7 +30553,8 @@
             "Freakish Lost Soul"
           ]
         }
-      ]
+      ],
+      "maps": []
     },
     {
       "title": "Zzaion",
@@ -29685,6 +30616,9 @@
             "Draken Spellweaver"
           ]
         }
+      ],
+      "maps": [
+        "Map_zzaion.jpg"
       ]
     }
   ]

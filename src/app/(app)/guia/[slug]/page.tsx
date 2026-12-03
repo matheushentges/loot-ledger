@@ -6,10 +6,11 @@ import { Suspense, type ReactNode } from "react";
 import { Chip, Stars } from "@/components/ui";
 import { VOCATION_LABEL } from "@/lib/auth";
 import { getSpotCommunity } from "@/lib/community";
-import { ELEMENT_COLOR, ELEMENT_LABEL, ELEMENTS, spotCreatures, spotProfile, type Creature, type Element } from "@/lib/creatures";
+import { ELEMENT_COLOR, ELEMENT_ICON, ELEMENT_LABEL, ELEMENTS, spotCreatures, spotProfile, type Creature, type Element } from "@/lib/creatures";
 import { confidence, VOCATIONS } from "@/lib/guide";
 import { formatCompact } from "@/lib/hunt-parser";
 import { majorCharm, minorCharm, recommendedRune, TIER_ICON, type CharmPick } from "@/lib/charms";
+import { damageIcon, huntMaps, imbuementIcon, itemIcon, type HuntMap } from "@/lib/hunt-assets";
 import { recommendImbuements } from "@/lib/imbuements";
 import { getPublishedRoutes, getRoute } from "@/lib/route-data";
 import { ROUTE_KIND_LABEL } from "@/lib/routes";
@@ -57,6 +58,49 @@ function Stat({ label, value, hint }: { label: string; value: string; hint?: str
   );
 }
 
+const DAMAGE_LABEL: Record<string, string> = { drown: "Afogamento", lifedrain: "Life drain", manadrain: "Mana drain" };
+
+function damageLabel(el: string) {
+  return ELEMENT_LABEL[el as Element] ?? DAMAGE_LABEL[el] ?? el;
+}
+
+function Icon({ src, alt = "", size = 16, className = "" }: { src: string | null; alt?: string; size?: number; className?: string }) {
+  if (!src) return null;
+  return <Image src={src} alt={alt} width={size} height={size} unoptimized className={`pixelated shrink-0 ${className}`} style={{ width: size, height: size }} />;
+}
+
+function WikiHuntMaps({ maps, url, title }: { maps: HuntMap[]; url: string; title: string }) {
+  if (maps.length === 0) return null;
+  return (
+    <Section
+      title={maps.some((m) => m.route) ? "ROTA DA HUNT (TIBIAWIKI)" : "MAPA DA HUNT (TIBIAWIKI)"}
+      right={<a href={url} target="_blank" rel="noopener noreferrer" className="text-xs text-info hover:underline">TibiaWiki</a>}
+    >
+      <div className="flex flex-col gap-3">
+        {maps.map((m, i) => (
+          <figure key={m.file} className="flex flex-col gap-1">
+            <a href={m.path} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-lg border border-line bg-ink">
+              <Image
+                src={m.path}
+                alt={`${m.route ? "Rota" : "Mapa"} de ${title}${maps.length > 1 ? ` (${i + 1})` : ""}`}
+                width={m.width}
+                height={m.height}
+                unoptimized
+                className="h-auto w-full"
+                loading={i === 0 ? "eager" : "lazy"}
+              />
+            </a>
+            <figcaption className="text-[10px] text-faint">
+              {m.route ? "Rota" : "Mapa"} feito por editores do{" "}
+              {m.source ? <a href={m.source} target="_blank" rel="noopener noreferrer" className="underline">TibiaWiki</a> : "TibiaWiki"} (CC-BY-SA 3.0) · clique para ampliar
+            </figcaption>
+          </figure>
+        ))}
+      </div>
+    </Section>
+  );
+}
+
 function recommendedLevelText(place: HuntingPlace) {
   const all = [place.level.knights, place.level.paladins, place.level.mages].filter((v): v is number => v != null);
   return all.length ? `${Math.min(...all)}+` : "—";
@@ -86,11 +130,14 @@ async function MapAndRouteInfo({ slug, center }: { slug: string; center: { x: nu
   return { map: <SpotMap slug={slug} hunt={toMapRoute(hunt)} access={toMapRoute(access)} center={center} />, hunt, routes };
 }
 
-async function MapColumn({ slug, center }: { slug: string; center: { x: number; y: number; z: number } | null }) {
-  const { map, routes } = await MapAndRouteInfo({ slug, center });
+async function MapColumn({ slug, center, place }: { slug: string; center: { x: number; y: number; z: number } | null; place: HuntingPlace }) {
+  const { map, routes, hunt } = await MapAndRouteInfo({ slug, center });
+  const wiki = <WikiHuntMaps maps={huntMaps(place)} url={place.url} title={place.name} />;
   return (
     <div className="flex flex-col gap-3">
+      {!hunt && wiki}
       {map}
+      {hunt && wiki}
       {routes.length > 0 && (
         <ul className="flex flex-col divide-y divide-line rounded-xl border border-line bg-surface px-3">
           {routes.map((r) => (
@@ -146,7 +193,7 @@ function ElementChip({ element, mod }: { element: Element; mod: number | null })
   const tone = mod == null ? "text-faint" : mod > 100 ? "text-positive" : mod < 100 ? "text-negative" : "text-muted";
   return (
     <span className="flex items-center gap-1.5 rounded-md border border-line bg-ink px-2 py-1 text-[11px]">
-      <span className="size-2 rounded-full" style={{ background: ELEMENT_COLOR[element] }} />
+      <Icon src={ELEMENT_ICON[element]} size={14} />
       <span className="text-muted">{ELEMENT_LABEL[element]}</span>
       <span className={`font-mono ${tone}`}>{mod == null ? "—" : `${mod}%`}</span>
     </span>
@@ -222,7 +269,7 @@ export default async function SpotPage({ params }: { params: Params }) {
       <div className="grid gap-5 xl:grid-cols-[1.25fr_1fr_0.9fr]">
         <div className="flex flex-col gap-3">
           <Suspense fallback={<div className="h-[560px] animate-pulse rounded-xl bg-surface" />}>
-            <MapColumn slug={slug} center={c} />
+            <MapColumn slug={slug} center={c} place={place} />
           </Suspense>
         </div>
 
@@ -260,10 +307,10 @@ export default async function SpotPage({ params }: { params: Params }) {
           <Section title="IMBUEMENTS RECOMENDADOS">
             <ul className="flex flex-col gap-2">
               {imbuements.map((i) => (
-                <li key={i.name} className="flex items-start gap-2 text-sm">
-                  <span className="rounded-md border border-line-strong bg-raised px-2 py-0.5 text-xs font-semibold text-yellow">{i.name}</span>
+                <li key={i.name} className="flex items-center gap-2.5 text-sm">
+                  <Icon src={imbuementIcon(i.name)} alt={i.name} size={32} className="rounded-md" />
                   <span className="min-w-0 flex-1">
-                    <span className="text-fg">{i.effect}</span>
+                    <span className="font-semibold text-yellow">{i.name}</span> <span className="text-fg">· {i.effect}</span>
                     <span className="block text-[11px] text-faint">{i.slot} · {i.reason}</span>
                   </span>
                 </li>
@@ -274,21 +321,39 @@ export default async function SpotPage({ params }: { params: Params }) {
             <p className="text-sm">
               Melhor elemento:{" "}
               {profile.bestElement && profile.bestElement.mod > 100 ? (
-                <span className="font-semibold" style={{ color: ELEMENT_COLOR[profile.bestElement.element] }}>
+                <span className="inline-flex items-center gap-1 font-semibold" style={{ color: ELEMENT_COLOR[profile.bestElement.element] }}>
+                  <Icon src={ELEMENT_ICON[profile.bestElement.element]} size={16} />
                   {ELEMENT_LABEL[profile.bestElement.element]} ({profile.bestElement.mod}%)
                 </span>
               ) : (
                 <span className="text-muted">sem fraqueza clara</span>
               )}
             </p>
+            <div className="mt-3 grid grid-cols-4 gap-1.5 sm:grid-cols-7 xl:grid-cols-4">
+              {ELEMENTS.map((e) => {
+                const mod = profile.avgMods[e];
+                const tone = mod == null ? "text-faint" : mod > 100 ? "text-positive" : mod < 100 ? "text-negative" : "text-muted";
+                return (
+                  <div key={e} className="flex flex-col items-center gap-0.5 rounded-md border border-line bg-ink py-1.5" title={`${ELEMENT_LABEL[e]}: criaturas recebem ${mod ?? "—"}% de dano (média)`}>
+                    <Icon src={ELEMENT_ICON[e]} alt={ELEMENT_LABEL[e]} size={20} />
+                    <span className={`font-mono text-[11px] ${tone}`}>{mod == null ? "—" : `${mod}%`}</span>
+                  </div>
+                );
+              })}
+            </div>
             {profile.damageTaken.length > 0 && (
-              <div className="mt-2 flex flex-wrap gap-1.5">
-                {profile.damageTaken.slice(0, 6).map((d) => (
-                  <span key={d.element} className="rounded-md border border-line bg-ink px-2 py-1 font-mono text-[11px]">
-                    {ELEMENT_LABEL[d.element as Element] ?? d.element} {d.max.toLocaleString("pt-BR")}
-                  </span>
-                ))}
-              </div>
+              <>
+                <p className="mt-3 text-[10px] font-semibold tracking-[0.08em] text-faint">DANO MÁXIMO RECEBIDO</p>
+                <div className="mt-1 flex flex-wrap gap-1.5">
+                  {profile.damageTaken.slice(0, 6).map((d) => (
+                    <span key={d.element} className="flex items-center gap-1.5 rounded-md border border-line bg-ink px-2 py-1 text-[11px]" title={damageLabel(d.element)}>
+                      <Icon src={damageIcon(d.element)} size={14} />
+                      <span className="text-muted">{damageLabel(d.element)}</span>
+                      <span className="font-mono">{d.max.toLocaleString("pt-BR")}</span>
+                    </span>
+                  ))}
+                </div>
+              </>
             )}
             {profile.bestiaryClasses.length > 0 && <p className="mt-2 text-xs text-faint">Bestiário: {profile.bestiaryClasses.join(", ")}</p>}
           </Section>
@@ -296,8 +361,15 @@ export default async function SpotPage({ params }: { params: Params }) {
             {place.bestLoot.length === 0 ? (
               <p className="text-sm text-faint">Não informado.</p>
             ) : (
-              <ul className="flex flex-wrap gap-2">
-                {place.bestLoot.map((l) => <li key={l} className="rounded-lg border border-line-strong bg-raised px-2.5 py-1.5 text-xs">{l}</li>)}
+              <ul className="grid grid-cols-2 gap-2">
+                {place.bestLoot.map((l) => (
+                  <li key={l} className="flex items-center gap-2 rounded-lg border border-line-strong bg-raised px-2 py-1.5 text-xs">
+                    <span className="grid size-8 shrink-0 place-items-center rounded bg-ink">
+                      <Icon src={itemIcon(l)} alt="" size={32} />
+                    </span>
+                    <span className="min-w-0 leading-tight">{l}</span>
+                  </li>
+                ))}
               </ul>
             )}
           </Section>
@@ -341,7 +413,7 @@ export default async function SpotPage({ params }: { params: Params }) {
           )}
           <p className="text-xs text-faint">
             Fonte: <a href={place.url} target="_blank" rel="noopener noreferrer" className="underline">{place.title} no TibiaWiki</a> e páginas das criaturas
-            (CC-BY-SA 3.0), adaptado. Imagens: arte do Tibia © CipSoft. Charms, runas e imbuements: sugestão automática do Loot Ledger a partir das fraquezas e do dano.
+            (CC-BY-SA 3.0), adaptado. Imagens e ícones: arte do Tibia © CipSoft; mapas anotados pelos editores do TibiaWiki. Charms, runas e imbuements: sugestão automática do Loot Ledger a partir das fraquezas e do dano.
           </p>
         </div>
       </div>

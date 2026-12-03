@@ -76,7 +76,10 @@ Referência de UX: phziin.com.br (que credita TibiaWiki + TibiaMaps). Nada copia
    "Como chegar".
 5. ✅ Página do spot no formato rota + criaturas + recomendações: nível, XP/h e lucro/h no topo; "Como chegar aqui";
    charms Major (rosa) e Minor (roxo) por criatura; runa de ataque; imbuements; fraquezas; queda valiosa.
-6. 👤 Definir a regra do filtro "Double Forks" (mecânica de druid do RubinOT) para implementar.
+6. ✅ Ícones oficiais de imbuements, elementos (fraquezas, resistências e dano recebido) e itens da queda valiosa.
+7. ✅ Rota/mapa da hunt do TibiaWiki em 201 dos 444 spots (283 imagens); nos demais, o mapa interativo mostra o local
+   e a comunidade pode desenhar a rota.
+8. 👤 Definir a regra do filtro "Double Forks" (mecânica de druid do RubinOT) para implementar.
 
 ## Etapa 7 — Lançamento
 1. ✅ Menu da conta no celular (rotas, personagens, meus dados, moderação, sair).

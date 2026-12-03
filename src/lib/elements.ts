@@ -12,3 +12,7 @@ export const ELEMENT_COLOR: Record<Element, string> = {
 export const CHARM_BY_ELEMENT: Record<Element, string> = {
   physical: "Wound", earth: "Poison", fire: "Enflame", energy: "Zap", ice: "Freeze", holy: "Divine Wrath", death: "Curse",
 };
+/** Ícone oficial de cada elemento (public/icons/elements, baixado do TibiaWiki). */
+export const ELEMENT_ICON: Record<Element, string> = Object.fromEntries(
+  ELEMENTS.map((e) => [e, `/icons/elements/${e}.webp`]),
+) as Record<Element, string>;
