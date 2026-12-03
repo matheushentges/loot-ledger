@@ -36,3 +36,16 @@ export function autoSupplies(levels: SpotLevels, rune: string | null): string[] 
   if (rune) out.push(`${rune} Rune`);
   return out;
 }
+
+/** Mesma sugestão, separada por vocação (abas EK/RP/MS/ED). */
+export function autoSupplyGroups(levels: SpotLevels, rune: string | null): { voc: string; items: string[] }[] {
+  const r = rune ? [`${rune} Rune`] : [];
+  const out: { voc: string; items: string[] }[] = [];
+  if (levels.knights != null) out.push({ voc: "EK", items: [healthPotion(levels.knights), levels.knights >= 50 ? "Strong Mana Potion" : "Mana Potion"] });
+  if (levels.paladins != null) out.push({ voc: "RP", items: [spiritPotion(levels.paladins), ...r] });
+  if (levels.mages != null) {
+    out.push({ voc: "MS", items: [manaPotion(levels.mages), ...r] });
+    out.push({ voc: "ED", items: [manaPotion(levels.mages), ...r] });
+  }
+  return out;
+}

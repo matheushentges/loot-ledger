@@ -86,6 +86,12 @@
    "width": 64,
    "height": 64,
    "source": "https://tibia.fandom.com/wiki/File:Demon_Presence.png"
+  },
+  "Epiphany": {
+   "path": "/icons/imbuements/epiphany.webp",
+   "width": 64,
+   "height": 64,
+   "source": "https://tibia.fandom.com/wiki/File:Epiphany.png"
   }
  },
  "elements": {

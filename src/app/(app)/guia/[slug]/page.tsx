@@ -16,8 +16,11 @@ import { ELEMENT_COLOR, ELEMENT_ICON, ELEMENT_LABEL, ELEMENTS, spotCreatures, sp
 import { confidence, VOCATIONS } from "@/lib/guide";
 import { formatCompact } from "@/lib/hunt-parser";
 import { fallbackAreaRune, majorCharm, minorCharm, recommendedRune, TIER_ICON, type CharmPick } from "@/lib/charms";
-import { autoSupplies, type SpotLevels } from "@/lib/supplies";
-import { damageIcon, imbuementIcon, itemIcon, supplyIcon } from "@/lib/hunt-assets";
+import { autoSupplyGroups, type SpotLevels } from "@/lib/supplies";
+import { kitIcon, splitRouteSupplies, spotKit } from "@/lib/spot-kits";
+import { IconTile, TileGrid } from "./kit-tiles";
+import { SuppliesTabs, type SupplyGroup } from "./supplies-tabs";
+import { damageIcon, imbuementIcon } from "@/lib/hunt-assets";
 import { recommendImbuements } from "@/lib/imbuements";
 import { getPublishedRoutes, getRoute } from "@/lib/route-data";
 import { ROUTE_KIND_LABEL } from "@/lib/routes";
@@ -130,40 +133,53 @@ async function MapColumn({ slug, center }: { slug: string; center: { x: number; 
   );
 }
 
-function SupplyList({ lines }: { lines: string[] }) {
-  return (
-    <ul className="flex flex-col gap-1.5 text-sm">
-      {lines.map((l, i) => (
-        <li key={i} className="flex items-center gap-2">
-          <span className="grid size-8 shrink-0 place-items-center rounded bg-ink">
-            <Icon src={supplyIcon(l)} alt="" size={32} />
-          </span>
-          <span className="min-w-0">{l}</span>
-        </li>
-      ))}
-    </ul>
-  );
-}
+type ImbueTile = { name: string; count?: number; title: string };
 
-async function RouteRequirements({ slug, levels, rune }: { slug: string; levels: SpotLevels; rune: string }) {
+/** Requisitos, imbuements, suprimentos (por vocação) e trinket. Usa o kit do spot; sem kit, a rota da comunidade; sem rota, a sugestão automática. */
+async function RouteKit({ slug, levels, rune, imbues }: { slug: string; levels: SpotLevels; rune: string; imbues: ImbueTile[] }) {
+  const kit = spotKit(slug);
   const routes = await getPublishedRoutes({ spotSlug: slug, limit: 5 });
   const top = routes.find((r) => r.kind === "hunt") ?? routes[0];
   const detail = top ? await getRoute(top.id) : null;
+  const fromRoute = detail?.supplies ? splitRouteSupplies(detail.supplies) : null;
+
+  const requirements = detail?.requirements ? [detail.requirements] : kit?.requirements ?? [];
+  const groups: SupplyGroup[] = (
+    kit?.supplies.length ? kit.supplies
+      : fromRoute?.supplies.length ? [{ voc: "Todas", items: fromRoute.supplies }]
+        : autoSupplyGroups(levels, rune)
+  ).map((g) => ({ voc: g.voc, items: g.items.map((name) => ({ name, icon: kitIcon(name) })) }));
+  const auto = !kit?.supplies.length && !fromRoute?.supplies.length;
+  const trinkets = kit?.trinkets.length ? kit.trinkets : fromRoute?.trinkets ?? [];
+  const imbueTiles: ImbueTile[] = kit?.imbues.length ? kit.imbues.map((i) => ({ name: i.name, count: i.count, title: `${i.name} · ${i.count}x` })) : imbues;
+
   return (
     <>
       <Section title="REQUISITOS DA ROTA">
-        {detail?.requirements ? <p className="whitespace-pre-line text-sm">{detail.requirements}</p> : <p className="text-sm text-faint">Nenhum requisito informado pela comunidade.</p>}
-      </Section>
-      <Section title="SUPRIMENTOS RECOMENDADOS">
-        {detail?.supplies ? (
-          <SupplyList lines={detail.supplies.split(/\n|,/).map((l) => l.trim()).filter(Boolean)} />
+        {requirements.length ? (
+          <ul className="flex flex-col gap-1 text-sm">
+            {requirements.map((r) => <li key={r} className="whitespace-pre-line">{r}</li>)}
+          </ul>
         ) : (
-          <>
-            <SupplyList lines={autoSupplies(levels, rune)} />
-            <p className="mt-3 border-t border-line pt-2 text-[11px] text-faint">Sugestão automática pelo level recomendado e pela fraqueza do spot. Adicione a sua na rota.</p>
-          </>
+          <p className="text-sm text-faint">Nenhum requisito informado.</p>
         )}
       </Section>
+      <Section title="IMBUEMENTS RECOMENDADOS">
+        <TileGrid>
+          {imbueTiles.map((i) => <IconTile key={i.name} src={imbuementIcon(i.name)} name={i.name} title={i.title} badge={i.count ? `${i.count}x` : undefined} />)}
+        </TileGrid>
+      </Section>
+      <Section title="SUPRIMENTOS RECOMENDADOS">
+        <SuppliesTabs groups={groups} />
+        {auto && <p className="mt-3 border-t border-line pt-2 text-[11px] text-faint">Sugestão automática pelo level recomendado e pela fraqueza do spot. Adicione a sua na rota.</p>}
+      </Section>
+      {trinkets.length > 0 && (
+        <Section title="TRINKET">
+          <TileGrid>
+            {trinkets.map((t) => <IconTile key={t} src={kitIcon(t)} name={t} />)}
+          </TileGrid>
+        </Section>
+      )}
     </>
   );
 }
@@ -301,6 +317,7 @@ export default async function SpotPage({ params }: { params: Params }) {
   const imbuements = recommendImbuements(profile);
   const rune = recommendedRune(profile.bestElement);
   const areaRune = rune ? null : fallbackAreaRune(profile.avgMods);
+  const kit = spotKit(slug);
 
   return (
     <>
@@ -336,8 +353,34 @@ export default async function SpotPage({ params }: { params: Params }) {
 
         <div className="flex flex-col gap-5">
           <Suspense fallback={<div className="h-32 animate-pulse rounded-xl bg-surface" />}>
-            <RouteRequirements slug={slug} levels={place.level} rune={rune?.name ?? areaRune?.name ?? "Great Fireball"} />
+            <RouteKit
+              slug={slug}
+              levels={place.level}
+              rune={rune?.name ?? areaRune?.name ?? "Great Fireball"}
+              imbues={imbuements.map((i) => ({ name: i.name, title: `${i.name} · ${i.effect} (${i.slot}): ${i.reason}` }))}
+            />
           </Suspense>
+          <Section title="QUEDA VALIOSA" right={kit?.valuable.length ? undefined : <a href={place.url} target="_blank" rel="noopener noreferrer" className="text-xs text-info hover:underline">TibiaWiki</a>}>
+            {kit?.valuable.length ? (
+              <TileGrid>
+                {kit.valuable.map((v) => (
+                  <IconTile
+                    key={v.name}
+                    tone="loot"
+                    src={kitIcon(v.name)}
+                    name={v.name}
+                    title={[v.name, v.price ? `${v.price.toLocaleString("pt-BR")} gp` : null, v.rate, v.chance != null ? `${v.chance}%` : null].filter(Boolean).join(" · ")}
+                  />
+                ))}
+              </TileGrid>
+            ) : place.bestLoot.length === 0 ? (
+              <p className="text-sm text-faint">Não informado.</p>
+            ) : (
+              <TileGrid>
+                {place.bestLoot.map((l) => <IconTile key={l} tone="loot" src={kitIcon(l)} name={l} />)}
+              </TileGrid>
+            )}
+          </Section>
           <Section title="RUNAS RECOMENDADAS">
             {rune ? (
               <div className="flex items-center gap-3">
@@ -362,19 +405,6 @@ export default async function SpotPage({ params }: { params: Params }) {
               <span className="flex items-center gap-1"><Image src={TIER_ICON.major} alt="" width={12} height={12} unoptimized className="size-3" /> Major charm</span>
               <span className="flex items-center gap-1"><Image src={TIER_ICON.minor} alt="" width={12} height={12} unoptimized className="size-3" /> Minor charm</span>
             </div>
-          </Section>
-          <Section title="IMBUEMENTS RECOMENDADOS">
-            <ul className="flex flex-col gap-2">
-              {imbuements.map((i) => (
-                <li key={i.name} className="flex items-center gap-2.5 text-sm">
-                  <Icon src={imbuementIcon(i.name)} alt={i.name} size={32} className="rounded-md" />
-                  <span className="min-w-0 flex-1">
-                    <span className="font-semibold text-yellow">{i.name}</span> <span className="text-fg">· {i.effect}</span>
-                    <span className="block text-[11px] text-faint">{i.slot} · {i.reason}</span>
-                  </span>
-                </li>
-              ))}
-            </ul>
           </Section>
           <Section title="FRAQUEZAS E DANO RECEBIDO">
             <p className="text-sm">
@@ -415,22 +445,6 @@ export default async function SpotPage({ params }: { params: Params }) {
               </>
             )}
             {profile.bestiaryClasses.length > 0 && <p className="mt-2 text-xs text-faint">Bestiário: {profile.bestiaryClasses.join(", ")}</p>}
-          </Section>
-          <Section title="QUEDA VALIOSA" right={<a href={place.url} target="_blank" rel="noopener noreferrer" className="text-xs text-info hover:underline">TibiaWiki</a>}>
-            {place.bestLoot.length === 0 ? (
-              <p className="text-sm text-faint">Não informado.</p>
-            ) : (
-              <ul className="grid grid-cols-2 gap-2">
-                {place.bestLoot.map((l) => (
-                  <li key={l} className="flex items-center gap-2 rounded-lg border border-line-strong bg-raised px-2 py-1.5 text-xs">
-                    <span className="grid size-8 shrink-0 place-items-center rounded bg-ink">
-                      <Icon src={itemIcon(l)} alt="" size={32} />
-                    </span>
-                    <span className="min-w-0 leading-tight">{l}</span>
-                  </li>
-                ))}
-              </ul>
-            )}
           </Section>
           <Section title="RECOMENDADO PELO TIBIAWIKI">
             <table className="w-full text-left text-sm">

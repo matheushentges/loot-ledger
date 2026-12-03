@@ -13,7 +13,7 @@ const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$
 
 const IMBUEMENTS = [
   "Scorch", "Frost", "Electrify", "Venom", "Reap", "Strike", "Vampirism", "Void",
-  "Dragon Hide", "Quara Scale", "Cloud Fabric", "Snake Skin", "Lich Shroud", "Demon Presence",
+  "Dragon Hide", "Quara Scale", "Epiphany", "Cloud Fabric", "Snake Skin", "Lich Shroud", "Demon Presence",
 ];
 const ELEMENTS = {
   physical: "Bestiary Physical Icon Big.gif",

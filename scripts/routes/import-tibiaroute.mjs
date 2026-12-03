@@ -88,6 +88,32 @@ function objectAt(text, start) {
 
 const VOC_WORD = { Knight: "EK", Paladin: "RP", Sorcerer: "MS", Druid: "ED", Monk: "EM" };
 
+/** Trecho do payload de uma seção da coluna lateral ("Recommended Imbues", "Trinket"...), até a próxima seção. */
+function section(p, label) {
+  const at = p.indexOf(`"children":"${label}"`);
+  if (at < 0) return "";
+  const ends = ['["$","section"', '{"items":[', '{"supplies":['].map((k) => p.indexOf(k, at + 1)).filter((i) => i > 0);
+  return p.slice(at, ends.length ? Math.min(...ends) : at + 4000);
+}
+
+/** Kit da hunt: requisitos, imbuements (com quantidade), suprimentos por vocação, trinket e queda valiosa. */
+export function parseKit(p) {
+  const req = section(p, "Route Requirements");
+  const requirements = [
+    ...[...req.matchAll(/"name":"([^"]+)"/g)].map((m) => m[1]),
+    ...[...req.matchAll(/\["\$","li","([^"]+)"/g)].map((m) => m[1].replace(/-/g, " ")),
+  ];
+  const imbues = [...section(p, "Recommended Imbues").matchAll(/"name":"([^"]+)","count":"(\d+)x"/g)].map((m) => ({ name: m[1], count: Number(m[2]) }));
+  const trinkets = [...new Set([...section(p, "Trinket").matchAll(/"name":"([^"]+)"/g)].map((m) => m[1]))];
+  const supAt = p.indexOf('{"supplies":[');
+  const supplies = supAt >= 0 ? (objectAt(p, supAt)?.supplies ?? []).map((s) => ({ name: s.name, voc: s.vocationShort ?? null })) : [];
+  const itemsAt = p.indexOf('{"items":[{"slug"');
+  const valuable = itemsAt >= 0
+    ? (objectAt(p, itemsAt)?.items ?? []).map((i) => ({ name: i.name, rate: i.rate ?? null, price: i.price ?? null, chance: i.chance ?? null }))
+    : [];
+  return { requirements, imbues, supplies, trinkets, valuable };
+}
+
 export function parsePage(html, slug) {
   const p = rscPayload(html);
   const at = p.indexOf('"wayPath":');
@@ -110,6 +136,7 @@ export function parsePage(html, slug) {
     creatures,
     route: slimPath(props?.mapPath),
     way: slimPath(props?.wayPath),
+    kit: parseKit(p),
   };
 }
 

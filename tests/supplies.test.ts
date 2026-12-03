@@ -41,3 +41,26 @@ describe("supplyIcon", () => {
     expect(supplyIcon("100x Great Mana Potion")).toBe("/icons/supplies/great-mana-potion.webp");
   });
 });
+
+import { autoSupplyGroups } from "../src/lib/supplies";
+import { splitRouteSupplies } from "../src/lib/spot-kits";
+
+describe("autoSupplyGroups", () => {
+  it("separa por vocação", () => {
+    expect(autoSupplyGroups({ knights: 250, paladins: 150, mages: 100 }, "Avalanche")).toEqual([
+      { voc: "EK", items: ["Supreme Health Potion", "Strong Mana Potion"] },
+      { voc: "RP", items: ["Ultimate Spirit Potion", "Avalanche Rune"] },
+      { voc: "MS", items: ["Great Mana Potion", "Avalanche Rune"] },
+      { voc: "ED", items: ["Great Mana Potion", "Avalanche Rune"] },
+    ]);
+  });
+});
+
+describe("splitRouteSupplies", () => {
+  it("tira os trinkets da lista", () => {
+    expect(splitRouteSupplies("Great Mana Potion\nTrinket: Moon Mirror, Avalanche Rune")).toEqual({
+      supplies: ["Great Mana Potion", "Avalanche Rune"],
+      trinkets: ["Moon Mirror"],
+    });
+  });
+});
