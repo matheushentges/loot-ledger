@@ -2,6 +2,7 @@ import Link from "next/link";
 import { LogoMark } from "@/components/brand/pixel-art";
 import { Wordmark } from "@/components/shell/app-shell";
 import { Chip } from "@/components/ui";
+import { BlockedNotice } from "@/components/auth/blocked-notice";
 import { DiscordLoginButton } from "@/components/auth/discord-login-button";
 import { SupportButton } from "@/components/support/support-button";
 import { SupportOptions } from "@/components/support/support-options";
@@ -66,6 +67,9 @@ export default function LandingPage() {
       </header>
       <Suspense fallback={null}>
         <BoostedToday className="lg:hidden" />
+      </Suspense>
+      <Suspense fallback={null}>
+        <BlockedNotice />
       </Suspense>
 
       <section className="grid flex-1 grid-cols-[minmax(0,1fr)] items-center gap-10 py-8 md:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-16">

@@ -44,6 +44,16 @@ export async function proxy(request: NextRequest) {
       return notFound;
     }
   }
+  // Usuário bloqueado pelo dono: encerra a sessão e volta para a home com aviso.
+  if (user && needsLogin && (await supabase.rpc("is_blocked")).data === true) {
+    await supabase.auth.signOut();
+    const url = request.nextUrl.clone();
+    url.pathname = "/";
+    url.search = "?bloqueado=1";
+    const redirect = NextResponse.redirect(url);
+    for (const c of response.cookies.getAll()) redirect.cookies.set(c);
+    return redirect;
+  }
   if (!user && needsLogin) {
     const url = request.nextUrl.clone();
     url.pathname = "/";

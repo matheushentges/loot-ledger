@@ -6,8 +6,8 @@ import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-const TABLE: Record<string, string> = { routes: "Rota", streamers: "Streamer", supporters: "Apoiador", boosted_daily: "Boostado" };
-const ACTION: Record<string, string> = { insert: "criou", update: "alterou", delete: "removeu" };
+const TABLE: Record<string, string> = { routes: "Rota", streamers: "Streamer", supporters: "Apoiador", boosted_daily: "Boostado", profiles: "Usuário" };
+const ACTION: Record<string, string> = { insert: "criou", update: "alterou", delete: "removeu", block: "bloqueou", unblock: "desbloqueou" };
 const STATUS: Record<string, string> = { draft: "rascunho", pending: "em revisão", published: "publicada", rejected: "rejeitada" };
 
 type Entry = { id: number; at: string; action: string; table_name: string; row_id: string | null; details: Record<string, unknown> };
@@ -52,7 +52,7 @@ export default function AdminLogPage() {
   return (
     <Suspense fallback={<div className="h-64 animate-pulse rounded-xl bg-surface" />}>
       <AdminGate back="/admin/registro">
-        <PageHeader title="Registro de ações" subtitle="Moderação de rotas, streamers e apoiadores. Só você vê." />
+        <PageHeader title="Registro de ações" subtitle="Moderação de rotas, streamers, apoiadores e bloqueios de usuários. Só você vê." />
         <Log />
       </AdminGate>
     </Suspense>
