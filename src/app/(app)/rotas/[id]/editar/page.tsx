@@ -24,6 +24,7 @@ async function Editor({ params }: { params: Params }) {
       spotNames={spotNames}
       initial={{
         id: route.id,
+        kind: route.kind,
         title: route.title,
         spotName: route.spot?.name,
         vocations: route.vocations,

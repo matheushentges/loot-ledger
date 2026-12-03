@@ -65,6 +65,17 @@ imagens do mapa © CipSoft). 👤 Confirmar se o mapa do RubinOT é igual ao do 
 5. ✅ Fila de moderação para o admin; rotas listadas na página de cada spot.
 6. Próximo: comentários nas rotas.
 
+## Etapa 8 — Hunting Places 2.0 (🤖)
+Referência de UX: phziin.com.br (que credita TibiaWiki + TibiaMaps). Nada copiado: mesmas fontes abertas, cálculos próprios.
+1. ✅ Importador de criaturas do TibiaWiki (1094): HP, XP, efetividade por elemento, dano máximo, bestiário e imagens
+   (hospedadas no site em `public/creatures`, pois o Fandom bloqueia hotlink).
+2. ✅ Charm recomendado (maior fraqueza → Wound/Enflame/Poison/Freeze/Zap/Curse/Divine Wrath) e perfil elemental do spot.
+3. ✅ Tela `/hunts`: busca por hunt ou criatura, level, cidade, vocação, elemento, "só com rota", ordenação e paginação;
+   cards com criaturas e XP/h/lucro/h da comunidade (ou estrelas do TibiaWiki).
+4. ✅ Página do spot: criaturas e charms, perfil do spot, mapa da rota mais votada; rotas com tipo "Rota da hunt" ou
+   "Como chegar".
+5. 👤 Definir a regra do filtro "Double Forks" (mecânica de druid do RubinOT) para implementar.
+
 ## Etapa 7 — Lançamento
 1. ✅ Menu da conta no celular (rotas, personagens, meus dados, moderação, sair).
 2. ✅ LGPD: termos e política de privacidade completos (controlador Matheus Hentges, contato via issues do GitHub);

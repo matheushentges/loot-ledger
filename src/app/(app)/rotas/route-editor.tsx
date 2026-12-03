@@ -11,6 +11,7 @@ import { saveRoute, type RouteFormState } from "./actions";
 
 export type EditorInitial = {
   id?: string;
+  kind?: "hunt" | "acesso";
   title?: string;
   spotName?: string;
   vocations?: string[];
@@ -102,6 +103,15 @@ export function RouteEditor({ initial, spotNames }: { initial: EditorInitial; sp
       </section>
 
       <section className="flex flex-col gap-4 rounded-xl border border-line bg-surface p-5">
+        <fieldset className="flex gap-2">
+          <legend className="mb-1.5 text-[13px] font-medium text-muted">Tipo de rota</legend>
+          {(["hunt", "acesso"] as const).map((k) => (
+            <label key={k} className="flex flex-1 items-center gap-2 rounded-lg border border-line-strong px-3 py-2 text-sm">
+              <input type="radio" name="kind" value={k} defaultChecked={(initial.kind ?? "hunt") === k} />
+              {k === "hunt" ? "Rota da hunt" : "Como chegar"}
+            </label>
+          ))}
+        </fieldset>
         <label className={label}>
           Título
           <input name="title" required minLength={3} maxLength={80} defaultValue={initial.title} placeholder="Ex.: Asura Palace — volta completa" className={control} />

@@ -50,6 +50,7 @@ export async function saveRoute(_prev: RouteFormState, form: FormData): Promise<
   }
 
   const fields = {
+    kind: form.get("kind") === "acesso" ? "acesso" : "hunt",
     title,
     spot_id: spotId,
     vocations,

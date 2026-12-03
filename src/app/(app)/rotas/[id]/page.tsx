@@ -9,7 +9,7 @@ import { VOCATIONS } from "@/lib/guide";
 import { formatCompact } from "@/lib/hunt-parser";
 import { VOCATION_LABELS } from "@/lib/labels";
 import { getMyVote, getRoute, isAdmin } from "@/lib/route-data";
-import { STATUS_LABEL } from "@/lib/routes";
+import { ROUTE_KIND_LABEL, STATUS_LABEL } from "@/lib/routes";
 import { deleteRoute, moderateRoute, voteRoute } from "../actions";
 import { RouteViewer } from "../route-viewer";
 
@@ -45,7 +45,7 @@ async function RouteContent({ params }: { params: Params }) {
     <>
       <PageHeader
         title={route.title}
-        subtitle={[route.spot?.name, route.vocations.map((v) => VOCATION_LABELS[v] ?? v).join(", ")].filter(Boolean).join(" · ") || undefined}
+        subtitle={[ROUTE_KIND_LABEL[route.kind], route.spot?.name, route.vocations.map((v) => VOCATION_LABELS[v] ?? v).join(", ")].filter(Boolean).join(" · ") || undefined}
         actions={route.status !== "published" ? <Chip tone="info">{STATUS_LABEL[route.status]}</Chip> : undefined}
       />
       <div className="grid gap-4 xl:grid-cols-[1fr_360px]">

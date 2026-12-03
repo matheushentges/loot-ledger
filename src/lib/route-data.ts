@@ -1,5 +1,5 @@
 import "server-only";
-import type { PointKind, PoiType, RoutePoi, RoutePoint, RouteStatus } from "@/lib/routes";
+import type { PointKind, PoiType, RouteKind, RoutePoi, RoutePoint, RouteStatus } from "@/lib/routes";
 import { createClient } from "@/lib/supabase/server";
 
 export type RouteSummary = {
@@ -7,6 +7,7 @@ export type RouteSummary = {
   title: string;
   score: number;
   status: RouteStatus;
+  kind: RouteKind;
   vocations: string[];
   level_min: number | null;
   level_max: number | null;
@@ -22,7 +23,7 @@ export type RouteDetail = RouteSummary & {
   pois: RoutePoi[];
 };
 
-const SUMMARY = "id, title, score, status, vocations, level_min, level_max, spot:spots(name, slug)";
+const SUMMARY = "id, title, score, status, kind, vocations, level_min, level_max, spot:spots(name, slug)";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function getPublishedRoutes(opts: { spotSlug?: string; limit?: number } = {}): Promise<RouteSummary[]> {

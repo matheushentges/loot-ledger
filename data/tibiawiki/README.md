@@ -1,20 +1,27 @@
 # Dados do TibiaWiki
 
-`hunting-places.json` é gerado por `scripts/tibiawiki/import-hunting-places.mjs` a partir da
-categoria [Hunting Places](https://tibia.fandom.com/wiki/Category:Hunting_Places) do
-[TibiaWiki](https://tibia.fandom.com), usando a API oficial do MediaWiki.
+Gerados a partir do [TibiaWiki](https://tibia.fandom.com) pela API oficial do MediaWiki:
+
+- `hunting-places.json`: categoria [Hunting Places](https://tibia.fandom.com/wiki/Category:Hunting_Places)
+  (`scripts/tibiawiki/import-hunting-places.mjs`).
+- `creatures.json`: criaturas citadas nos hunting places, com HP, XP, efetividade por elemento, dano máximo e classe
+  do bestiário (`scripts/tibiawiki/import-creatures.mjs`).
+- `public/creatures/*.webp`: imagens das criaturas, baixadas dos endereços oficiais informados pela API
+  (`scripts/tibiawiki/download-creature-images.mjs`). Elas ficam hospedadas no próprio site porque o Fandom não
+  permite exibir as imagens diretamente em outros sites.
 
 ## Licença e créditos
 - O conteúdo do TibiaWiki é licenciado sob **CC-BY-SA 3.0** ([licenciamento do Fandom](https://www.fandom.com/licensing)).
-- Este conjunto de dados é uma adaptação e é distribuído sob a **mesma licença (CC-BY-SA 3.0)**.
-- Créditos: editores do TibiaWiki. Cada registro traz `url` e `revisionId` da página de origem;
-  o app deve exibir o link para a página original junto aos dados.
-- Tibia e seus elementos são marcas e propriedade da CipSoft GmbH.
+- Estes conjuntos de dados são adaptações e são distribuídos sob a **mesma licença (CC-BY-SA 3.0)**.
+- Créditos: editores do TibiaWiki. Os registros trazem `url` da página de origem; o app exibe o link junto aos dados.
+- As imagens das criaturas são **arte do Tibia © CipSoft GmbH**. Tibia e seus elementos são marcas e propriedade da CipSoft.
 
 A licença CC-BY-SA vale apenas para os dados desta pasta, não para o código do app.
 
 ## Atualizar
 ```bash
 node scripts/tibiawiki/import-hunting-places.mjs
+node scripts/tibiawiki/import-creatures.mjs
+node scripts/tibiawiki/download-creature-images.mjs
 ```
-O script espera 1,5 s entre requisições e busca até 50 páginas por chamada.
+Os scripts esperam entre requisições (1,5 s na API, 0,25 s nas imagens) e buscam até 50 páginas por chamada.

@@ -2,7 +2,7 @@ import Link from "next/link";
 import { Chip } from "@/components/ui";
 import { VOCATION_LABELS } from "@/lib/labels";
 import type { RouteSummary } from "@/lib/route-data";
-import { STATUS_LABEL } from "@/lib/routes";
+import { ROUTE_KIND_LABEL, STATUS_LABEL } from "@/lib/routes";
 
 export function RouteCard({ r, showStatus }: { r: RouteSummary; showStatus?: boolean }) {
   const levels = r.level_min || r.level_max ? `level ${r.level_min ?? "?"}–${r.level_max ?? "+"}` : null;
@@ -20,7 +20,7 @@ export function RouteCard({ r, showStatus }: { r: RouteSummary; showStatus?: boo
           </span>
         )}
       </div>
-      <p className="text-xs text-muted">{[r.spot?.name, levels].filter(Boolean).join(" · ") || "Spot não informado"}</p>
+      <p className="text-xs text-muted">{[ROUTE_KIND_LABEL[r.kind], r.spot?.name, levels].filter(Boolean).join(" · ")}</p>
       {r.vocations.length > 0 && <p className="text-xs text-faint">{r.vocations.map((v) => VOCATION_LABELS[v] ?? v).join(", ")}</p>}
     </Link>
   );

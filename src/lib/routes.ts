@@ -112,5 +112,9 @@ export function floorsUsed(points: { z: number }[], pois: { z: number }[] = []):
   return out;
 }
 
+export const ROUTE_KINDS = ["hunt", "acesso"] as const;
+export type RouteKind = (typeof ROUTE_KINDS)[number];
+export const ROUTE_KIND_LABEL: Record<RouteKind, string> = { hunt: "Rota da hunt", acesso: "Como chegar" };
+
 export const STATUS_LABEL = { draft: "Rascunho", pending: "Em revisão", published: "Publicada", rejected: "Recusada" } as const;
 export type RouteStatus = keyof typeof STATUS_LABEL;

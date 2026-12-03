@@ -2,10 +2,9 @@
 import { spotSlug } from "./spot-match";
 import type { HuntingPlace } from "./tibiawiki";
 
-export type CharVocation = "knight" | "paladin" | "sorcerer" | "druid" | "monk";
-export type Goal = "xp" | "lucro" | "equilibrio";
-export const VOCATIONS: CharVocation[] = ["knight", "paladin", "sorcerer", "druid", "monk"];
-export const GOALS: Goal[] = ["xp", "lucro", "equilibrio"];
+import { GOALS, VOCATIONS, type CharVocation, type Goal } from "./vocations";
+export { GOALS, VOCATIONS } from "./vocations";
+export type { CharVocation, Goal } from "./vocations";
 
 export type SpotStat = { hunts: number; players: number; median_xp_h: number; median_profit_h: number };
 export type Confidence = "Baixa" | "Média" | "Alta";

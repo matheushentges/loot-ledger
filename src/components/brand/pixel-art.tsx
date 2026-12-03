@@ -48,7 +48,7 @@ export function LogoMark({ size = 28 }: { size?: number }) {
 }
 
 const SPRITE_PALETTE = {
-  o: "#2A1B3D", b: "#8B5A2B", g: "#FACC15", w: "#E8E1C8", l: "#8A8466", s: "#C9D3E8", u: "#2563EB", h: "#93C5FD", r: "#DC2626",
+  o: "#2A1B3D", b: "#8B5A2B", g: "#FACC15", w: "#E8E1C8", l: "#8A8466", s: "#C9D3E8", u: "#2563EB", h: "#93C5FD", r: "#DC2626", k: "#0B1020",
 };
 
 export const SPRITES = {
@@ -56,6 +56,7 @@ export const SPRITES = {
   scroll: ["............", "..oooooooo..", ".owwwwwwwwo.", ".owllllllwo.", ".owwwwwwwwo.", ".owllllllwo.", ".owwwwwwwwo.", ".owllllllwo.", ".owwwwwwwwo.", "..oooooooo..", "............", "............"],
   sword: ["..........oo", ".........oso", "........osso", ".......osso.", "..o...osso..", "..oo.osso...", "...ooosso...", "....oggo....", "...oggo.....", "..obbo......", ".obo........", "............"],
   book: ["............", ".oooooooooo.", ".ouuuuuuuuo.", ".ouwwwwwwuo.", ".ouwllllwuo.", ".ouwwwwwwuo.", ".ouwllllwuo.", ".ouwwwwwwuo.", ".ouuuuuuuuo.", ".oooooooooo.", "............", "............"],
+  skull: ["............", "...oooooo...", "..owwwwwwo..", ".owwwwwwwwo.", ".owkkwwkkwo.", ".owkkwwkkwo.", ".owwwwwwwwo.", "..owwkkwwo..", "...owwwwo...", "...owowowo..", "....ooooo...", "............"],
   map: ["............", ".oooooooooo.", ".owwwwwwwwo.", ".owgwwwwwwo.", ".owwgwwwwwo.", ".owwwgwwwwo.", ".owwwwggwwo.", ".owwwwwwgwo.", ".owwwwwrwro.", ".owwwwwwrwo.", ".owwwwwrwro.", ".oooooooooo."],
   helmet: ["............", "...oooooo...", "..osssssso..", ".osssssssso.", ".osssssssso.", ".osooooooso.", ".osohhhhoso.", ".osooooooso.", ".osssssssso.", ".osso..osso.", "..oo....oo..", "............"],
 } as const;
