@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
 import { EmptyState, PageHeader } from "@/components/ui";
-import { getCurrentUser } from "@/lib/auth";
+import { getCurrentUser, getMyCharacters } from "@/lib/auth";
 import { getRoute } from "@/lib/route-data";
 import { getHuntingPlaces } from "@/lib/tibiawiki";
 import { RouteEditor } from "../../route-editor";
@@ -13,7 +13,7 @@ type Params = Promise<{ id: string }>;
 
 async function Editor({ params }: { params: Params }) {
   const { id } = await params;
-  const [route, user] = await Promise.all([getRoute(id), getCurrentUser()]);
+  const [route, user, mine] = await Promise.all([getRoute(id), getCurrentUser(), getMyCharacters()]);
   if (!route) notFound();
   if (user?.id !== route.author_id || route.status === "published") {
     return <EmptyState title="Esta rota não pode ser editada">Só o autor edita, e apenas antes da publicação.</EmptyState>;
@@ -22,7 +22,9 @@ async function Editor({ params }: { params: Params }) {
   return (
     <RouteEditor
       spotNames={spotNames}
+      characters={mine.map((c) => ({ id: c.id, name: c.name }))}
       initial={{
+        characterId: route.character_id,
         id: route.id,
         kind: route.kind,
         title: route.title,

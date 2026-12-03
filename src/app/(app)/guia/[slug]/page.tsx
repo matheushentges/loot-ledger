@@ -1,6 +1,10 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { TibiaIcon } from "@/components/tibia-icon";
+import { getMyCharacters } from "@/lib/auth";
+import { isSlot, protectionNotes, SLOT_LABEL, sumResist, type Slot } from "@/lib/equipment";
+import { equipItem, resolveSet } from "@/lib/equipment-data";
+import { getActiveSet } from "@/lib/sets";
 import { coinFor, type TibiaIconKey } from "@/lib/tibia-icons";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -142,6 +146,47 @@ async function RouteRequirements({ slug }: { slug: string }) {
   );
 }
 
+/** Proteção do set em uso (personagem principal) contra os elementos que mais machucam no spot. */
+async function MySetHere({ damageTaken }: { damageTaken: { element: string; max: number }[] }) {
+  const [main] = await getMyCharacters();
+  if (!main) return <p className="text-sm text-faint"><Link href="/" className="text-yellow hover:underline">Entre</Link> e monte seu set para ver a proteção contra o dano deste spot.</p>;
+  const set = await getActiveSet(main.id);
+  const items = resolveSet(set?.items);
+  if (Object.keys(items).length === 0) {
+    return (
+      <p className="text-sm text-faint">
+        <Link href={`/personagens/${main.id}`} className="text-yellow hover:underline">Monte o set</Link> de {main.name} para comparar a proteção com o dano deste spot.
+      </p>
+    );
+  }
+  const notes = protectionNotes(damageTaken, sumResist(items));
+  return (
+    <div className="flex flex-col gap-2 text-sm">
+      <p className="text-xs text-muted">
+        {main.name} · <Link href={`/personagens/${main.id}`} className="hover:text-yellow">{set?.name}</Link>
+      </p>
+      {notes.length === 0 ? (
+        <p className="text-xs text-faint">O dano deste spot é físico: proteção vem do armor e do escudo.</p>
+      ) : (
+        <ul className="flex flex-col gap-1.5">
+          {notes.map((n) => (
+            <li key={n.element} className="flex items-center gap-2">
+              <Icon src={damageIcon(n.element)} size={16} />
+              <span className="flex-1">{damageLabel(n.element)}</span>
+              <span className="font-mono text-[11px] text-faint">até {n.max.toLocaleString("pt-BR")}</span>
+              <span className={`w-12 text-right font-mono text-xs ${n.resist > 0 ? "text-positive" : "text-negative"}`}>
+                {n.resist > 0 ? "+" : ""}
+                {n.resist}%
+              </span>
+            </li>
+          ))}
+        </ul>
+      )}
+      {notes.some((n) => n.resist <= 0) && <p className="text-xs text-negative">Sem proteção contra parte do dano deste spot.</p>}
+    </div>
+  );
+}
+
 async function CommunityByVocation({ slug }: { slug: string }) {
   const rows = await getSpotCommunity(slug, VOCATIONS);
   if (rows.length === 0) return <p className="text-sm text-faint">Mínimo de 3 jogadores e 5 hunts por vocação. Importe as suas para ajudar.</p>;
@@ -154,7 +199,18 @@ async function CommunityByVocation({ slug }: { slug: string }) {
             <Chip tone="info">{confidence(r.stats.players)}</Chip>
           </div>
           <p className="font-mono text-xs text-muted">{formatCompact(r.stats.median_xp_h)} XP/h · {formatCompact(r.stats.median_profit_h)} gp/h · {r.stats.players} jog.</p>
-          {r.sets.length > 0 && <p className="text-xs text-faint">Sets: {r.sets.map((s) => s.name).join(", ")}</p>}
+          {r.items.length > 0 && (
+            <div className="mt-1.5 flex flex-wrap gap-1" aria-label="Itens mais usados">
+              {r.items.map((i) => {
+                const it = isSlot(i.slot) ? equipItem(i.slot, i.item) : null;
+                return it ? (
+                  <span key={i.slot} title={`${SLOT_LABEL[i.slot as Slot]}: ${i.item} (${i.players} jogadores)`} className="grid size-8 place-items-center rounded-md border border-line bg-ink">
+                    <Icon src={it.i} alt={i.item} size={22} />
+                  </span>
+                ) : null;
+              })}
+            </div>
+          )}
         </li>
       ))}
     </ul>
@@ -365,6 +421,11 @@ export default async function SpotPage({ params }: { params: Params }) {
               <dt className="text-faint">XP</dt><dd><Stars value={place.exp.stars} /></dd>
               <dt className="text-faint">Loot</dt><dd><Stars value={place.loot.stars} /></dd>
             </dl>
+          </Section>
+          <Section title="SEU SET NESTE SPOT">
+            <Suspense fallback={<div className="h-16 animate-pulse rounded bg-raised" />}>
+              <MySetHere damageTaken={profile.damageTaken} />
+            </Suspense>
           </Section>
           <Section title="COMUNIDADE POR VOCAÇÃO">
             <Suspense fallback={<div className="h-12 animate-pulse rounded bg-raised" />}>

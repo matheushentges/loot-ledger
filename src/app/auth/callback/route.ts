@@ -10,11 +10,14 @@ export async function GET(request: NextRequest) {
   if (!code) return NextResponse.redirect(`${origin}/?erro=login`);
 
   const supabase = await createClient();
-  const { error } = await supabase.auth.exchangeCodeForSession(code);
-  if (error) return NextResponse.redirect(`${origin}/?erro=login`);
+  const { data, error } = await supabase.auth.exchangeCodeForSession(code);
+  if (error || !data.user) return NextResponse.redirect(`${origin}/?erro=login`);
 
   // Primeiro acesso sem personagem: manda para o cadastro.
-  const { count } = await supabase.from("characters").select("id", { count: "exact", head: true });
+  const { count } = await supabase
+    .from("characters")
+    .select("id", { count: "exact", head: true })
+    .eq("user_id", data.user.id);
   const target = count === 0 ? "/onboarding" : next;
   return NextResponse.redirect(`${origin}${target}`);
 }

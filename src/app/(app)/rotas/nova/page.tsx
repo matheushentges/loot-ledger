@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { PageHeader } from "@/components/ui";
+import { getMyCharacters } from "@/lib/auth";
 import { spotSlug } from "@/lib/spot-match";
 import { getHuntingPlaces } from "@/lib/tibiawiki";
 import { RouteEditor } from "../route-editor";
@@ -16,7 +17,14 @@ async function Editor({ searchParams }: { searchParams: SearchParams }) {
   const place = slug ? places.find((p) => spotSlug(p.title) === slug) : undefined;
   const spotNames = [...new Set(places.map((p) => p.name))].sort();
   const kind = sp.tipo === "acesso" ? "acesso" : "hunt";
-  return <RouteEditor initial={{ kind, spotName: place?.name, center: place?.coords[0] ?? null }} spotNames={spotNames} />;
+  const characters = (await getMyCharacters()).map((c) => ({ id: c.id, name: c.name }));
+  return (
+    <RouteEditor
+      initial={{ kind, spotName: place?.name, center: place?.coords[0] ?? null, characterId: characters[0]?.id ?? null }}
+      spotNames={spotNames}
+      characters={characters}
+    />
+  );
 }
 
 export default function NovaRotaPage({ searchParams }: { searchParams: SearchParams }) {

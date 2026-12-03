@@ -45,12 +45,6 @@ export function OnboardingForm() {
           Level
           <input name="level" type="number" required min={1} max={5000} placeholder="Ex.: 412" className={input} />
         </label>
-      </div>
-      <div className="flex flex-col gap-3 sm:flex-row">
-        <label className={label}>
-          Set equipado (opcional)
-          <input name="equipment_set" maxLength={80} placeholder="Ex.: Soul War (completo)" className={input} />
-        </label>
         <label className={label}>
           Objetivo principal
           <select name="goal" required defaultValue="xp" className={input}>

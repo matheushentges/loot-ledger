@@ -32,7 +32,7 @@ export default function OnboardingPage() {
       <section className="flex w-full max-w-xl flex-col gap-5 rounded-2xl border border-line-strong bg-surface p-8">
         <h1 className="text-2xl font-bold">Cadastre seu personagem</h1>
         <p className="text-sm leading-relaxed text-muted">
-          Buscamos level e vocação pelo nome no RubinOT. Você informa o set que está usando para refinar as recomendações.
+          Informe a vocação, o level e o objetivo. No próximo passo você monta o set, item por item, com os ícones do jogo.
         </p>
         <OnboardingForm />
       </section>

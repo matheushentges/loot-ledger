@@ -47,8 +47,18 @@ export async function saveHunt(_prev: ImportState, form: FormData): Promise<Impo
     spotId = spot?.id ?? null;
   }
 
-  const { data: character } = await supabase.from("characters").select("vocation, level").eq("id", characterId).maybeSingle();
+  const { data: character } = await supabase.from("characters").select("vocation, level").eq("id", characterId).eq("user_id", user.id).maybeSingle();
   if (!character) return { error: "Personagem não encontrado." };
+
+  // Foto do set em uso no momento da importação (alimenta "itens mais usados" da comunidade).
+  const { data: activeSet } = await supabase
+    .from("character_sets")
+    .select("items")
+    .eq("character_id", characterId)
+    .eq("user_id", user.id)
+    .eq("is_active", true)
+    .maybeSingle();
+  const setItems = activeSet?.items && Object.keys(activeSet.items).length ? activeSet.items : null;
 
   const logHash = createHash("sha256").update(normalizeForHash(log)).digest("hex");
   const { data: hunt, error } = await supabase
@@ -59,6 +69,7 @@ export async function saveHunt(_prev: ImportState, form: FormData): Promise<Impo
       spot_id: spotId,
       char_vocation: character.vocation,
       char_level: character.level,
+      set_items: setItems,
       started_at: h.startLocal ? localToIso(h.startLocal, tzOffset) : new Date().toISOString(),
       duration_seconds: h.durationSeconds,
       raw_xp: h.rawXp,

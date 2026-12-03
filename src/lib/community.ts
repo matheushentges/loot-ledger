@@ -20,7 +20,7 @@ export async function getCommunityStats(vocation: CharVocation, level: number, b
   return out;
 }
 
-/** Estatísticas de um spot para cada vocação (todas as faixas de level) e os sets mais usados. */
+/** Estatísticas de um spot para cada vocação (todas as faixas de level) e o item mais usado em cada slot. */
 export async function getSpotCommunity(slug: string, vocations: CharVocation[]) {
   const supabase = await createClient();
   const { data: spot } = await supabase.from("spots").select("id").eq("slug", slug).maybeSingle();
@@ -30,11 +30,11 @@ export async function getSpotCommunity(slug: string, vocations: CharVocation[]) 
       const { data } = await supabase.rpc("community_spot_stats", { p_vocation: vocation, p_level: 2500, p_band: 5000 });
       const row = ((data ?? []) as StatRow[]).find((r) => r.spot_id === spot.id);
       if (!row) return null;
-      const { data: sets } = await supabase.rpc("community_spot_sets", { p_spot_id: spot.id, p_vocation: vocation });
+      const { data: items } = await supabase.rpc("community_spot_items", { p_spot_id: spot.id, p_vocation: vocation });
       return {
         vocation,
         stats: { hunts: Number(row.hunts), players: Number(row.players), median_xp_h: Number(row.median_xp_h), median_profit_h: Number(row.median_profit_h) },
-        sets: ((sets ?? []) as { set_name: string; players: number }[]).map((s) => ({ name: s.set_name, players: Number(s.players) })),
+        items: ((items ?? []) as { slot: string; item: string; players: number }[]).map((i) => ({ slot: i.slot, item: i.item, players: Number(i.players) })),
       };
     }),
   );

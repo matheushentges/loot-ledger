@@ -25,13 +25,20 @@ export type Character = {
   level: number | null;
   equipment_set: string | null;
   goal: string | null;
+  is_public: boolean;
 };
 
 export async function getMyCharacters(): Promise<Character[]> {
   const supabase = await createClient();
+  const {
+    data: { user },
+  } = await supabase.auth.getUser();
+  if (!user) return [];
+  // Filtra pelo dono: personagens públicos de outros também passam pela RLS.
   const { data } = await supabase
     .from("characters")
-    .select("id, name, vocation, level, equipment_set, goal")
+    .select("id, name, vocation, level, equipment_set, goal, is_public")
+    .eq("user_id", user.id)
     .order("created_at", { ascending: true });
   return data ?? [];
 }

@@ -9,6 +9,10 @@ import { getCommunityStats } from "@/lib/community";
 import { GOALS, parseFilters, rankSpots, VOCATIONS, type GuideFilters, type Recommendation } from "@/lib/guide";
 import { formatCompact } from "@/lib/hunt-parser";
 import { getHuntingPlaces } from "@/lib/tibiawiki";
+import { spotCreatures, spotProfile } from "@/lib/creatures";
+import { protectionNotes, RESIST_LABEL, sumResist, type ResistElement } from "@/lib/equipment";
+import { resolveSet } from "@/lib/equipment-data";
+import { getActiveSet } from "@/lib/sets";
 
 const GOAL_LABEL = { xp: "Mais XP/h", lucro: "Mais lucro", equilibrio: "Equilíbrio" } as const;
 const control = "rounded-lg border border-line-strong bg-ink px-3 py-2.5 text-sm text-fg focus:border-yellow focus:outline-none";
@@ -41,8 +45,18 @@ function Filters({ f }: { f: GuideFilters }) {
   );
 }
 
-function SpotCard({ r, top }: { r: Recommendation; top: boolean }) {
+type Resist = Partial<Record<ResistElement, number>> | null;
+
+/** Elementos do spot sem proteção no set em uso (null = sem set montado). */
+function unprotected(r: Recommendation, resist: Resist): string[] | null {
+  if (!resist) return null;
+  const notes = protectionNotes(spotProfile(spotCreatures(r.place)).damageTaken, resist);
+  return notes.filter((n) => n.resist <= 0).map((n) => RESIST_LABEL[n.element as ResistElement] ?? n.element);
+}
+
+function SpotCard({ r, top, resist }: { r: Recommendation; top: boolean; resist: Resist }) {
   const { place, stats } = r;
+  const missing = unprotected(r, resist);
   return (
     <Link
       href={`/guia/${r.slug}`}
@@ -55,6 +69,11 @@ function SpotCard({ r, top }: { r: Recommendation; top: boolean }) {
       <p className="text-xs text-muted">
         {place.city ?? "Local não informado"} · {r.recLevel != null ? `level ${r.recLevel}+` : "level não informado"}
       </p>
+      {missing && (
+        <p className={`text-xs ${missing.length ? "text-negative" : "text-positive"}`}>
+          {missing.length ? `Seu set não protege contra: ${missing.join(", ")}` : "Seu set protege contra o dano elemental daqui"}
+        </p>
+      )}
       {stats ? (
         <>
           <div className="flex gap-6">
@@ -98,7 +117,10 @@ export async function Recommended({ searchParams }: { searchParams: SearchParams
     goal: (c?.goal as GuideFilters["goal"]) ?? "xp",
   };
   const f = parseFilters(params, defaults);
-  const statsBySlug = await getCommunityStats(f.vocation, f.level);
+  const [statsBySlug, activeSet] = await Promise.all([getCommunityStats(f.vocation, f.level), c ? getActiveSet(c.id) : null]);
+  const setItems = resolveSet(activeSet?.items);
+  // Só compara com o set quando os filtros são os do personagem principal.
+  const resist = c && f.vocation === c.vocation && Object.keys(setItems).length ? sumResist(setItems) : null;
   const recs = rankSpots({ ...f, places: getHuntingPlaces(), statsBySlug });
   const withData = recs.filter((r) => r.stats).length;
 
@@ -113,7 +135,7 @@ export async function Recommended({ searchParams }: { searchParams: SearchParams
           <p className="text-sm text-muted">Nenhum spot encontrado para esse level. Tente outro filtro.</p>
         ) : (
           <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {recs.map((r, i) => <SpotCard key={r.slug} r={r} top={i === 0} />)}
+            {recs.map((r, i) => <SpotCard key={r.slug} r={r} top={i === 0} resist={resist} />)}
           </div>
         )}
       </Card>

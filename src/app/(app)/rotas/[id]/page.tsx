@@ -2,14 +2,21 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { Suspense } from "react";
+import { Inventory } from "@/components/equipment/inventory";
+import { ResistSummary } from "@/components/equipment/resist-summary";
+import { TibiaIcon } from "@/components/tibia-icon";
 import { ButtonLink, Card, Chip, PageHeader } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { getSpotCommunity } from "@/lib/community";
 import { VOCATIONS } from "@/lib/guide";
+import { sumResist } from "@/lib/equipment";
+import { resolveSet } from "@/lib/equipment-data";
 import { formatCompact } from "@/lib/hunt-parser";
 import { VOCATION_LABELS } from "@/lib/labels";
 import { getMyVote, getRoute, isAdmin } from "@/lib/route-data";
 import { ROUTE_KIND_LABEL, STATUS_LABEL } from "@/lib/routes";
+import { getActiveSet, getPublicCharacter } from "@/lib/sets";
+import { outfitFor } from "@/lib/tibia-icons";
 import { deleteRoute, moderateRoute, voteRoute } from "../actions";
 import { RouteViewer } from "../route-viewer";
 
@@ -30,6 +37,34 @@ async function SpotNumbers({ slug }: { slug: string }) {
         </li>
       ))}
     </ul>
+  );
+}
+
+/** Personagem que fez a rota, se o dono deixou o perfil público. */
+async function AuthorCharacter({ characterId }: { characterId: string }) {
+  const character = await getPublicCharacter(characterId);
+  if (!character) return null;
+  const set = await getActiveSet(character.id);
+  const items = resolveSet(set?.items);
+  return (
+    <Card title="Personagem do autor" right={<Link href={`/personagem/${character.id}`} className="text-info hover:underline">ver perfil</Link>}>
+      <div className="ti-host mb-3 flex items-center gap-3">
+        <TibiaIcon name={outfitFor(character.vocation)} size={40} />
+        <div className="min-w-0">
+          <p className="truncate font-semibold">{character.name}</p>
+          <p className="text-xs text-muted">
+            {character.vocation ? VOCATION_LABELS[character.vocation] : "Vocação ?"} · Level {character.level ?? "?"}
+            {set ? ` · ${set.name}` : ""}
+          </p>
+        </div>
+      </div>
+      <div className="flex flex-wrap items-start gap-4">
+        <Inventory items={items} size={40} />
+        <div className="min-w-0 flex-1">
+          <ResistSummary resist={sumResist(items)} compact />
+        </div>
+      </div>
+    </Card>
   );
 }
 
@@ -99,6 +134,11 @@ async function RouteContent({ params }: { params: Params }) {
               )}
             </dl>
           </Card>
+          {route.character_id && (
+            <Suspense fallback={<div className="h-40 animate-pulse rounded-xl bg-surface" />}>
+              <AuthorCharacter characterId={route.character_id} />
+            </Suspense>
+          )}
           {route.spot && (
             <Card title={`Comunidade em ${route.spot.name}`} right={<Link href={`/guia/${route.spot.slug}`} className="text-info hover:underline">ver spot</Link>}>
               <Suspense fallback={<div className="h-12 animate-pulse rounded bg-raised" />}>

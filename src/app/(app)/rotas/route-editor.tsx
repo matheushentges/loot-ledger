@@ -33,6 +33,7 @@ export type EditorInitial = {
   points?: RoutePoint[];
   pois?: RoutePoi[];
   center?: { x: number; y: number; z: number } | null;
+  characterId?: string | null;
 };
 
 const control =
@@ -42,9 +43,11 @@ const label = "flex flex-col gap-1.5 text-[13px] font-medium text-muted";
 export function RouteEditor({
   initial,
   spotNames,
+  characters = [],
 }: {
   initial: EditorInitial;
   spotNames: string[];
+  characters?: { id: string; name: string }[];
 }) {
   const [state, action, pending] = useActionState<RouteFormState, FormData>(
     saveRoute,
@@ -213,6 +216,20 @@ export function RouteEditor({
             className={control}
           />
         </label>
+        {characters.length > 0 && (
+          <label className={label}>
+            Personagem que fez a rota (opcional)
+            <select name="character_id" defaultValue={initial.characterId ?? ""} className={control}>
+              <option value="">Não mostrar</option>
+              {characters.map((c) => (
+                <option key={c.id} value={c.id}>
+                  {c.name}
+                </option>
+              ))}
+            </select>
+            <span className="text-xs font-normal text-faint">Se o perfil do personagem for público, a rota mostra o set dele.</span>
+          </label>
+        )}
         <label className={label}>
           Spot (opcional)
           <input

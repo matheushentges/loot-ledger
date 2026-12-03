@@ -49,7 +49,15 @@ export async function saveRoute(_prev: RouteFormState, form: FormData): Promise<
     spotId = spot?.id ?? null;
   }
 
+  // Personagem do autor (opcional): o trigger do banco também confere o dono.
+  const characterId = String(form.get("character_id") ?? "") || null;
+  if (characterId) {
+    const { data: own } = await supabase.from("characters").select("id").eq("id", characterId).eq("user_id", user.id).maybeSingle();
+    if (!own) return { error: "Personagem inválido." };
+  }
+
   const fields = {
+    character_id: characterId,
     kind: form.get("kind") === "acesso" ? "acesso" : "hunt",
     title,
     spot_id: spotId,

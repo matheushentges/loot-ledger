@@ -21,6 +21,7 @@ export type RouteSummary = {
 
 export type RouteDetail = RouteSummary & {
   author_id: string;
+  character_id: string | null;
   requirements: string | null;
   supplies: string | null;
   tips: string | null;
@@ -67,7 +68,7 @@ export async function getRoute(id: string): Promise<RouteDetail | null> {
   const supabase = await createClient();
   const { data: route } = await supabase
     .from("routes")
-    .select(`${SUMMARY}, author_id, requirements, supplies, tips`)
+    .select(`${SUMMARY}, author_id, character_id, requirements, supplies, tips`)
     .eq("id", id)
     .maybeSingle();
   if (!route) return null;

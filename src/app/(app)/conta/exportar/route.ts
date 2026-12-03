@@ -2,7 +2,7 @@ import { NextResponse } from "next/server";
 import { createClient } from "@/lib/supabase/server";
 
 // Exporta, em JSON, todos os dados do usuário logado (direito de acesso/portabilidade da LGPD).
-// A RLS garante que cada consulta só devolve dados do próprio usuário.
+// Filtra pelo dono mesmo onde a RLS já filtra (personagens públicos também são visíveis a outros).
 export async function GET() {
   const supabase = await createClient();
   const {
@@ -10,9 +10,10 @@ export async function GET() {
   } = await supabase.auth.getUser();
   if (!user) return NextResponse.json({ error: "não autenticado" }, { status: 401 });
 
-  const [profile, characters, snapshots, hunts, monsters, items, routes, votes] = await Promise.all([
+  const [profile, characters, sets, snapshots, hunts, monsters, items, routes, votes] = await Promise.all([
     supabase.from("profiles").select("*").eq("id", user.id).maybeSingle(),
-    supabase.from("characters").select("*"),
+    supabase.from("characters").select("*").eq("user_id", user.id),
+    supabase.from("character_sets").select("*").eq("user_id", user.id),
     supabase.from("character_snapshots").select("*"),
     supabase.from("hunts").select("*").eq("user_id", user.id),
     supabase.from("hunt_monsters").select("*"),
@@ -33,6 +34,7 @@ export async function GET() {
     account: { id: user.id, provider: user.app_metadata?.provider ?? "discord", created_at: user.created_at },
     profile: profile.data,
     characters: characters.data ?? [],
+    character_sets: sets.data ?? [],
     character_snapshots: snapshots.data ?? [],
     hunts: hunts.data ?? [],
     hunt_monsters: monsters.data ?? [],

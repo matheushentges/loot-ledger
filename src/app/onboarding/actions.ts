@@ -13,7 +13,6 @@ export async function createCharacter(_prev: OnboardingState, form: FormData): P
   const name = String(form.get("name") ?? "").trim();
   const vocation = String(form.get("vocation") ?? "");
   const level = Number(form.get("level"));
-  const equipmentSet = String(form.get("equipment_set") ?? "").trim().slice(0, 80) || null;
   const goal = String(form.get("goal") ?? "");
 
   if (name.length < 2 || name.length > 40) return { error: "Informe o nome do personagem (2 a 40 caracteres)." };
@@ -29,7 +28,7 @@ export async function createCharacter(_prev: OnboardingState, form: FormData): P
 
   const { data: character, error } = await supabase
     .from("characters")
-    .insert({ user_id: user.id, name, vocation, level, equipment_set: equipmentSet, goal })
+    .insert({ user_id: user.id, name, vocation, level, goal })
     .select("id")
     .single();
 
@@ -38,6 +37,10 @@ export async function createCharacter(_prev: OnboardingState, form: FormData): P
     return { error: "Não foi possível salvar. Tente de novo." };
   }
 
-  await supabase.from("character_snapshots").insert({ character_id: character.id, level, experience: expForLevel(level) });
-  redirect("/dashboard");
+  await Promise.all([
+    supabase.from("character_snapshots").insert({ character_id: character.id, level, experience: expForLevel(level) }),
+    supabase.from("character_sets").insert({ character_id: character.id, user_id: user.id, name: "Principal", is_active: true }),
+  ]);
+  // Próximo passo: montar o set com os itens.
+  redirect(`/personagens/${character.id}?novo=1`);
 }
