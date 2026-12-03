@@ -94,3 +94,19 @@ body {
   font: 800 11px/1 ui-monospace, monospace;
   filter: drop-shadow(0 1px 1px rgb(0 0 0 / 0.7));
 }
+
+/* Fantasma da página 404 flutuando. */
+.ghost-float {
+  animation: ghost-float 2.4s ease-in-out infinite;
+}
+@keyframes ghost-float {
+  50% {
+    transform: translateY(-8px);
+    opacity: 0.8;
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .ghost-float {
+    animation: none;
+  }
+}
