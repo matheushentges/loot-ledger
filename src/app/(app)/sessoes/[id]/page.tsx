@@ -43,7 +43,18 @@ async function Content({ params }: { params: Params }) {
       <PageHeader
         title={hunt.spot?.name ?? "Spot não detectado"}
         subtitle={[formatHuntDate(hunt.started_at, true), who].filter(Boolean).join(" · ")}
-        actions={hunt.spot ? <ButtonLink href={`/guia/${hunt.spot.slug}`}>Ver o spot</ButtonLink> : undefined}
+        actions={
+          <div className="flex flex-wrap gap-2">
+            {hunt.spot && <ButtonLink href={`/guia/${hunt.spot.slug}`}>Ver o spot</ButtonLink>}
+            <a
+              href={`/sessoes/${hunt.id}/card`}
+              download
+              className="inline-flex items-center justify-center gap-2 rounded-lg bg-yellow px-3.5 py-2 text-[13px] font-semibold text-ink hover:brightness-110"
+            >
+              Baixar card
+            </a>
+          </div>
+        }
       />
 
       <div className="mb-4 grid grid-cols-2 gap-3 md:grid-cols-4 md:gap-4">

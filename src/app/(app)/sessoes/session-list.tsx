@@ -50,7 +50,7 @@ export function SessionList({ items }: { items: SessionItem[] }) {
               <th className="font-semibold">DURAÇÃO</th>
               <th className="font-semibold">XP/H</th>
               <th className="font-semibold">LUCRO/H</th>
-              <th className="w-16" aria-label="Ações" />
+              <th className="w-28" aria-label="Ações" />
             </tr>
           </thead>
           <tbody>
@@ -66,8 +66,9 @@ export function SessionList({ items }: { items: SessionItem[] }) {
                 <td className="font-mono">{h.duration}</td>
                 <td className="font-mono">{h.xpH}</td>
                 <td className={`font-mono ${h.negative ? "text-negative" : ""}`}>{h.profitH}</td>
-                <td className="text-right">
-                  <Link href={`/sessoes/${h.id}`} className="text-xs font-semibold text-yellow hover:underline">Abrir</Link>
+                <td className="whitespace-nowrap text-right text-xs font-semibold">
+                  <a href={`/sessoes/${h.id}/card`} download className="mr-3 text-muted hover:text-yellow" title="Baixar o card desta hunt em PNG">Card</a>
+                  <Link href={`/sessoes/${h.id}`} className="text-yellow hover:underline">Abrir</Link>
                 </td>
               </tr>
             ))}
