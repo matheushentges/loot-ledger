@@ -1,7 +1,7 @@
 {
  "source": "https://tibia.fandom.com",
  "license": "Imagens do TibiaWiki (CC-BY-SA). Arte do Tibia © CipSoft GmbH.",
- "fetchedAt": "2026-12-03T10:51:51+00:00",
+ "fetchedAt": "2026-12-03T12:31:34+00:00",
  "icons": {
   "ind.crystal": {
    "w": 20,
@@ -219,6 +219,12 @@
    "h": 29,
    "source": "https://tibia.fandom.com/wiki/File:Treasure_Map.gif",
    "src": "/icons/ui/nav-routes.webp"
+  },
+  "nav.streamers": {
+   "w": 24,
+   "h": 23,
+   "source": "https://tibia.fandom.com/wiki/File:Crystal_Ball.gif",
+   "src": "/icons/ui/nav-streamers.webp"
   },
   "outfit.druid": {
    "w": 36,
