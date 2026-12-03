@@ -15,7 +15,8 @@ import { getSpotCommunity } from "@/lib/community";
 import { ELEMENT_COLOR, ELEMENT_ICON, ELEMENT_LABEL, ELEMENTS, spotCreatures, spotProfile, type Creature, type Element } from "@/lib/creatures";
 import { confidence, VOCATIONS } from "@/lib/guide";
 import { formatCompact } from "@/lib/hunt-parser";
-import { majorCharm, minorCharm, recommendedRune, TIER_ICON, type CharmPick } from "@/lib/charms";
+import { fallbackAreaRune, majorCharm, minorCharm, recommendedRune, TIER_ICON, type CharmPick } from "@/lib/charms";
+import { autoSupplies, type SpotLevels } from "@/lib/supplies";
 import { damageIcon, imbuementIcon, itemIcon, supplyIcon } from "@/lib/hunt-assets";
 import { recommendImbuements } from "@/lib/imbuements";
 import { getPublishedRoutes, getRoute } from "@/lib/route-data";
@@ -129,7 +130,22 @@ async function MapColumn({ slug, center }: { slug: string; center: { x: number; 
   );
 }
 
-async function RouteRequirements({ slug }: { slug: string }) {
+function SupplyList({ lines }: { lines: string[] }) {
+  return (
+    <ul className="flex flex-col gap-1.5 text-sm">
+      {lines.map((l, i) => (
+        <li key={i} className="flex items-center gap-2">
+          <span className="grid size-8 shrink-0 place-items-center rounded bg-ink">
+            <Icon src={supplyIcon(l)} alt="" size={32} />
+          </span>
+          <span className="min-w-0">{l}</span>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
+async function RouteRequirements({ slug, levels, rune }: { slug: string; levels: SpotLevels; rune: string }) {
   const routes = await getPublishedRoutes({ spotSlug: slug, limit: 5 });
   const top = routes.find((r) => r.kind === "hunt") ?? routes[0];
   const detail = top ? await getRoute(top.id) : null;
@@ -140,17 +156,13 @@ async function RouteRequirements({ slug }: { slug: string }) {
       </Section>
       <Section title="SUPRIMENTOS RECOMENDADOS">
         {detail?.supplies ? (
-          <ul className="flex flex-col gap-1.5 text-sm">
-            {detail.supplies.split(/\n|,/).map((l) => l.trim()).filter(Boolean).map((l, i) => (
-              <li key={i} className="flex items-center gap-2">
-                <span className="grid size-8 shrink-0 place-items-center rounded bg-ink">
-                  <Icon src={supplyIcon(l)} alt="" size={32} />
-                </span>
-                <span className="min-w-0">{l}</span>
-              </li>
-            ))}
-          </ul>
-        ) : <p className="text-sm text-faint">Ainda sem sugestão da comunidade. Adicione na sua rota.</p>}
+          <SupplyList lines={detail.supplies.split(/\n|,/).map((l) => l.trim()).filter(Boolean)} />
+        ) : (
+          <>
+            <SupplyList lines={autoSupplies(levels, rune)} />
+            <p className="mt-3 border-t border-line pt-2 text-[11px] text-faint">Sugestão automática pelo level recomendado e pela fraqueza do spot. Adicione a sua na rota.</p>
+          </>
+        )}
       </Section>
     </>
   );
@@ -288,6 +300,7 @@ export default async function SpotPage({ params }: { params: Params }) {
   const profile = spotProfile(creatures);
   const imbuements = recommendImbuements(profile);
   const rune = recommendedRune(profile.bestElement);
+  const areaRune = rune ? null : fallbackAreaRune(profile.avgMods);
 
   return (
     <>
@@ -323,7 +336,7 @@ export default async function SpotPage({ params }: { params: Params }) {
 
         <div className="flex flex-col gap-5">
           <Suspense fallback={<div className="h-32 animate-pulse rounded-xl bg-surface" />}>
-            <RouteRequirements slug={slug} />
+            <RouteRequirements slug={slug} levels={place.level} rune={rune?.name ?? areaRune?.name ?? "Great Fireball"} />
           </Suspense>
           <Section title="RUNAS RECOMENDADAS">
             {rune ? (
@@ -334,9 +347,17 @@ export default async function SpotPage({ params }: { params: Params }) {
                   <p className="text-xs text-faint">{rune.area ? "área" : "alvo único"} · fraqueza média do spot</p>
                 </div>
               </div>
-            ) : (
-              <p className="text-sm text-faint">Sem runa de ataque para a fraqueza deste spot (físico, sagrado ou sem fraqueza clara).</p>
-            )}
+            ) : areaRune ? (
+              <div className="flex items-center gap-3">
+                <Image src={areaRune.icon} alt={areaRune.name} width={32} height={32} unoptimized className="size-8" />
+                <div className="text-sm">
+                  <p className="font-semibold">{areaRune.name} Rune</p>
+                  <p className="text-xs text-faint">
+                    área · sem fraqueza elemental clara{areaRune.mod != null ? `; a que as criaturas menos resistem (${areaRune.mod}% de dano)` : ""}
+                  </p>
+                </div>
+              </div>
+            ) : null}
             <div className="mt-3 flex items-center gap-3 border-t border-line pt-2 text-[11px] text-faint">
               <span className="flex items-center gap-1"><Image src={TIER_ICON.major} alt="" width={12} height={12} unoptimized className="size-3" /> Major charm</span>
               <span className="flex items-center gap-1"><Image src={TIER_ICON.minor} alt="" width={12} height={12} unoptimized className="size-3" /> Minor charm</span>

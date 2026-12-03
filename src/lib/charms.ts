@@ -71,3 +71,19 @@ export function recommendedRune(best: { element: Element; mod: number } | null):
   if (!best || best.mod <= 100) return null;
   return RUNES[best.element] ?? null;
 }
+
+export type AreaRunePick = RunePick & { mod: number | null };
+const AREA_ORDER: Element[] = ["fire", "ice", "energy", "earth"];
+
+/**
+ * Runa de área padrão quando a fraqueza é física/sagrada ou não está clara: a de área em que as criaturas
+ * resistem menos (dano médio mais alto). Sem dados de resistência, Great Fireball.
+ */
+export function fallbackAreaRune(avgMods: Partial<Record<Element, number | null>>): AreaRunePick {
+  let best: AreaRunePick | null = null;
+  for (const e of AREA_ORDER) {
+    const m = avgMods[e];
+    if (m != null && (!best || m > (best.mod ?? -1))) best = { ...(RUNES[e] as RunePick), mod: m };
+  }
+  return best ?? { ...(RUNES.fire as RunePick), mod: null };
+}
