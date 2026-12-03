@@ -1,6 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 import { requiresLogin } from "@/lib/protected-paths";
+import { safeNext } from "@/lib/safe-next";
 
 // Áreas de admin: só o dono do site (public.is_owner(), pelo ID do Discord). Os outros recebem 404 aqui mesmo.
 const ADMIN = ["/admin", "/rotas/moderacao", "/streamers/admin", "/sobre/apoiadores"];
@@ -30,7 +31,7 @@ export async function proxy(request: NextRequest) {
   // A landing (/) é estática e sempre mostra "Entrar com Discord": quem já está logado vai direto para o app.
   if (user && path === "/") {
     const next = request.nextUrl.searchParams.get("next");
-    const target = next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/dashboard";
+    const target = safeNext(next);
     const redirect = NextResponse.redirect(new URL(target, request.url));
     for (const c of response.cookies.getAll()) redirect.cookies.set(c);
     return redirect;
