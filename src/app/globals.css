@@ -62,8 +62,11 @@ body {
     box-shadow: 0 0 0 14px rgb(250 204 21 / 0);
   }
 }
+/* "Reduzir movimento": a rota continua animada (pedido do produto), só mais lenta e sem o pulso do marcador. */
 @media (prefers-reduced-motion: reduce) {
-  .route-flow,
+  .route-flow {
+    animation-duration: 1.6s;
+  }
   .route-walker {
     animation: none;
   }

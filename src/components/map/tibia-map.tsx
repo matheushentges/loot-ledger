@@ -141,7 +141,8 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
       group.clearLayers();
       const cell = (x: number, y: number) => toLatLng(x + 0.5, y + 0.5);
       const runs = runsOnFloor(points, floor);
-      const animate = !editable && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+      // Sempre animado fora do editor (inclusive com "reduzir movimento": aí a animação só fica mais lenta, via CSS).
+      const animate = !editable;
 
       // Enquadra o trecho da rota neste andar (a hunt), ao abrir e ao trocar de andar.
       if (!editable && fittedFloor.current !== floor) {
@@ -164,7 +165,7 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
           lib.polyline(latlngs, { color: "#0B1020", weight: 2.5, opacity: 1, lineCap: "round", lineJoin: "round", className: "route-flow", interactive: false }).addTo(group);
         }
       }
-      // Sem animação: setas fixas indicam o sentido.
+      // No editor: setas fixas indicam o sentido.
       if (!animate) {
         let since = ARROW_EVERY / 2;
         for (const run of runs) {
