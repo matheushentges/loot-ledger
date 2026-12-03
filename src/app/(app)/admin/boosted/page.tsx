@@ -4,6 +4,7 @@ import { AdminGate } from "@/components/admin-gate";
 import { Card, PageHeader } from "@/components/ui";
 import { requireOwner } from "@/lib/admin";
 import { gameDay } from "@/lib/boosted-day";
+import { allCreatureNames } from "@/lib/creature-image";
 import { creatureNames } from "@/lib/creatures";
 import { createClient } from "@/lib/supabase/server";
 import { BoostedForm, FetchNowButton } from "./boosted-form";
@@ -29,7 +30,7 @@ async function Manager() {
         <div className="mb-4">
           <FetchNowButton />
         </div>
-        <BoostedForm key={day} creature={today?.creature ?? ""} boss={today?.boss ?? ""} names={creatureNames()} />
+        <BoostedForm key={day} creature={today?.creature ?? ""} boss={today?.boss ?? ""} names={allCreatureNames(creatureNames())} />
       </Card>
       <Card title="Últimos dias">
         {rows.length === 0 ? (

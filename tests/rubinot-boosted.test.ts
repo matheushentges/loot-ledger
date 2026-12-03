@@ -29,3 +29,12 @@ describe("fetchBoosted", () => {
     expect(await fetchBoosted("https://example.test/api/boosted")).toEqual({ ok: true, pick: { boss: "Ghazbaran", creature: "dragon" } });
   });
 });
+
+import { creatureImage } from "../src/lib/creature-image";
+describe("creatureImage", () => {
+  it("acha bosses fora da base dos spots", () => {
+    expect(creatureImage("The Moonlight Aster")).toBe("/creatures/the-moonlight-aster.webp");
+    expect(creatureImage("crusader")).toBe("/creatures/crusader.webp");
+    expect(creatureImage("não existe")).toBeNull();
+  });
+});
