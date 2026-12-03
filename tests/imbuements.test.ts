@@ -22,3 +22,18 @@ describe("recommendImbuements", () => {
     expect(sagrado[0]).toBe("Strike");
   });
 });
+
+
+describe("recommendImbuements: quantidade", () => {
+  it("dano elemental, Strike e proteção 1x; Vampirism e Void 2x", () => {
+    const list = recommendImbuements({
+      bestElement: { element: "fire", mod: 115 },
+      damageTaken: [{ element: "death", max: 900 }, { element: "physical", max: 1200 }],
+    });
+    const counts = Object.fromEntries(list.map((i) => [i.name, i.count]));
+    expect(counts).toEqual({ Scorch: 1, Strike: 1, Vampirism: 2, Void: 2, "Lich Shroud": 1 });
+  });
+  it("todo imbuement sugerido tem quantidade", () => {
+    for (const i of recommendImbuements({ bestElement: null, damageTaken: [] })) expect(i.count).toBeGreaterThan(0);
+  });
+});

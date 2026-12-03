@@ -133,7 +133,7 @@ async function MapColumn({ slug, center }: { slug: string; center: { x: number; 
   );
 }
 
-type ImbueTile = { name: string; count?: number; title: string };
+type ImbueTile = { name: string; count: number; title: string };
 
 /** Requisitos, imbuements, suprimentos (por vocação) e trinket. Usa o kit do spot; sem kit, a rota da comunidade; sem rota, a sugestão automática. */
 async function RouteKit({ slug, levels, rune, imbues }: { slug: string; levels: SpotLevels; rune: string; imbues: ImbueTile[] }) {
@@ -165,8 +165,8 @@ async function RouteKit({ slug, levels, rune, imbues }: { slug: string; levels: 
         )}
       </Section>
       <Section title="IMBUEMENTS RECOMENDADOS">
-        <TileGrid>
-          {imbueTiles.map((i) => <IconTile key={i.name} src={imbuementIcon(i.name)} name={i.name} title={i.title} badge={i.count ? `${i.count}x` : undefined} />)}
+        <TileGrid gap="lg">
+          {imbueTiles.map((i) => <IconTile key={i.name} src={imbuementIcon(i.name)} name={i.name} title={i.title} badge={`${i.count}x`} size="lg" />)}
         </TileGrid>
       </Section>
       <Section title="SUPRIMENTOS RECOMENDADOS">
@@ -357,7 +357,7 @@ export default async function SpotPage({ params }: { params: Params }) {
               slug={slug}
               levels={place.level}
               rune={rune?.name ?? areaRune?.name ?? "Great Fireball"}
-              imbues={imbuements.map((i) => ({ name: i.name, title: `${i.name} · ${i.effect} (${i.slot}): ${i.reason}` }))}
+              imbues={imbuements.map((i) => ({ name: i.name, count: i.count, title: `${i.name} · ${i.effect} (${i.slot}): ${i.reason}` }))}
             />
           </Suspense>
           <Section title="QUEDA VALIOSA" right={kit?.valuable.length ? undefined : <a href={place.url} target="_blank" rel="noopener noreferrer" className="text-xs text-info hover:underline">TibiaWiki</a>}>
