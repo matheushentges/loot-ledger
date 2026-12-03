@@ -44,6 +44,13 @@ export async function getPublishedRoutes(opts: { spotSlug?: string; limit?: numb
   return (data ?? []) as unknown as RouteSummary[];
 }
 
+/** Rotas publicadas que citam este personagem. */
+export async function getCharacterRoutes(characterId: string): Promise<RouteSummary[]> {
+  const supabase = await createClient();
+  const { data } = await supabase.from("routes").select(SUMMARY).eq("status", "published").eq("character_id", characterId).order("score", { ascending: false }).limit(12);
+  return (data ?? []) as unknown as RouteSummary[];
+}
+
 export async function getMyRoutes(userId: string): Promise<RouteSummary[]> {
   const supabase = await createClient();
   const { data } = await supabase.from("routes").select(SUMMARY).eq("author_id", userId).eq("is_auto", false).order("updated_at", { ascending: false });

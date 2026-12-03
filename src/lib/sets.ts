@@ -29,11 +29,11 @@ export async function getActiveSet(characterId: string): Promise<CharacterSet | 
   return (data as CharacterSet | null) ?? null;
 }
 
-export type PublicCharacter = { id: string; name: string; vocation: string | null; level: number | null };
+export type PublicCharacter = { id: string; name: string; vocation: string | null; level: number | null; world: string | null };
 
 /** Personagem público (qualquer visitante). */
 export async function getPublicCharacter(id: string): Promise<PublicCharacter | null> {
   const supabase = await createClient();
-  const { data } = await supabase.from("characters").select("id, name, vocation, level").eq("id", id).eq("is_public", true).maybeSingle();
+  const { data } = await supabase.from("characters").select("id, name, vocation, level, world").eq("id", id).eq("is_public", true).maybeSingle();
   return (data as PublicCharacter | null) ?? null;
 }

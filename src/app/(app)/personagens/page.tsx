@@ -59,7 +59,7 @@ async function CharacterList() {
             </p>
             <p className="text-xs text-faint">
               Objetivo: {c.goal ? GOAL_LABEL[c.goal] : "—"}
-              {c.is_public && " · perfil público"}
+              {c.is_public && (c.show_stats ? " · perfil público com estatísticas" : " · perfil público")}
             </p>
             <div className="flex gap-4 rounded-lg border border-line bg-ink p-3">
               <Inventory items={resolved} size={38} />
@@ -82,6 +82,11 @@ async function CharacterList() {
             >
               Editar personagem e sets
             </Link>
+            {c.is_public && (
+              <Link href={`/personagem/${c.id}`} className="-mt-1 text-center text-xs font-medium text-yellow hover:underline">
+                Ver perfil público
+              </Link>
+            )}
           </article>
         );
       })}

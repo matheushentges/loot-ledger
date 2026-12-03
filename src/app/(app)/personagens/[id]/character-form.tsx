@@ -1,6 +1,6 @@
 "use client";
 
-import { useActionState } from "react";
+import { useActionState, useState } from "react";
 import { TibiaIcon } from "@/components/tibia-icon";
 import { outfitFor } from "@/lib/tibia-icons";
 import { updateCharacter, type ActionResult } from "../actions";
@@ -15,10 +15,12 @@ const VOCATIONS = [
   ["monk", "Monk"],
 ] as const;
 
-type Props = { id: string; name: string; vocation: string | null; level: number | null; goal: string | null; isPublic: boolean };
+type Props = { id: string; name: string; vocation: string | null; level: number | null; goal: string | null; isPublic: boolean; showStats: boolean };
 
-export function CharacterForm({ id, name, vocation, level, goal, isPublic }: Props) {
+export function CharacterForm({ id, name, vocation, level, goal, isPublic, showStats }: Props) {
   const [state, action, pending] = useActionState<ActionResult, FormData>(updateCharacter, {});
+  const [pub, setPub] = useState(isPublic);
+  const [stats, setStats] = useState(isPublic && showStats);
   return (
     <form action={action} className="flex flex-col gap-4">
       <input type="hidden" name="id" value={id} />
@@ -56,11 +58,30 @@ export function CharacterForm({ id, name, vocation, level, goal, isPublic }: Pro
         </label>
       </div>
       <label className="flex items-start gap-2.5 rounded-lg border border-line bg-ink p-3 text-sm">
-        <input type="checkbox" name="is_public" defaultChecked={isPublic} className="mt-0.5 accent-yellow" />
+        <input
+          type="checkbox"
+          name="is_public"
+          checked={pub}
+          onChange={(e) => {
+            setPub(e.target.checked);
+            if (!e.target.checked) setStats(false);
+          }}
+          className="mt-0.5 accent-yellow"
+        />
         <span>
           <span className="font-medium">Perfil público</span>
           <span className="block text-xs text-muted">
-            Qualquer pessoa vê o nome, a vocação, o level e o set em uso, inclusive nas rotas que você publicar com este personagem.
+            Aparece na Comunidade: qualquer pessoa vê o nome, a vocação, o level, o mundo e os seus sets, inclusive nas rotas que você publicar com este personagem.
+          </span>
+        </span>
+      </label>
+      <label className={`flex items-start gap-2.5 rounded-lg border border-line bg-ink p-3 text-sm ${pub ? "" : "opacity-50"}`}>
+        <input type="checkbox" name="show_stats" checked={stats} disabled={!pub} onChange={(e) => setStats(e.target.checked)} className="mt-0.5 accent-yellow" />
+        <span>
+          <span className="font-medium">Mostrar estatísticas das minhas hunts</span>
+          <span className="block text-xs text-muted">
+            XP/h e lucro/h medianos, horas caçadas e os spots onde você caça aparecem no seu perfil e no ranking da Comunidade. Hunts
+            individuais nunca são mostradas.{!pub && " Requer perfil público."}
           </span>
         </span>
       </label>

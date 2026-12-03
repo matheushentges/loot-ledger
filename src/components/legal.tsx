@@ -3,7 +3,7 @@ import type { ReactNode } from "react";
 import { LogoMark } from "@/components/brand/pixel-art";
 
 export const CONTACT_URL = "https://github.com/matheushentges/loot-ledger/issues";
-export const LAST_UPDATED = "2 de dezembro de 2026";
+export const LAST_UPDATED = "3 de dezembro de 2026";
 
 export function LegalPage({ title, children }: { title: string; children: ReactNode }) {
   return (

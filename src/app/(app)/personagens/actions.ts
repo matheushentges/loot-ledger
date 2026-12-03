@@ -27,6 +27,7 @@ export async function updateCharacter(_prev: ActionResult, form: FormData): Prom
   const level = Number(form.get("level"));
   const goal = String(form.get("goal") ?? "");
   const isPublic = form.get("is_public") === "on";
+  const showStats = isPublic && form.get("show_stats") === "on";
   if (name.length < 2 || name.length > 40) return { error: "O nome tem de 2 a 40 caracteres." };
   if (!VOCATIONS.includes(vocation)) return { error: "Escolha a vocação." };
   if (!Number.isInteger(level) || level < 1 || level > 5000) return { error: "Informe um level válido." };
@@ -35,7 +36,7 @@ export async function updateCharacter(_prev: ActionResult, form: FormData): Prom
   const { supabase, user } = await session();
   const { data, error } = await supabase
     .from("characters")
-    .update({ name, vocation, level, goal, is_public: isPublic })
+    .update({ name, vocation, level, goal, is_public: isPublic, show_stats: showStats })
     .eq("id", id)
     .eq("user_id", user.id)
     .select("id");

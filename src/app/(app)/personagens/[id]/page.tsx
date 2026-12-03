@@ -64,6 +64,7 @@ async function Content({ params, searchParams }: Props) {
             level={character.level}
             goal={character.goal}
             isPublic={character.is_public}
+            showStats={character.show_stats}
           />
         </aside>
       </div>

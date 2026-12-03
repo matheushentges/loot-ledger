@@ -50,8 +50,20 @@ export default function PrivacidadePage() {
         <ul>
           <li>Estatísticas agregadas da comunidade, sem nomes e só com o mínimo de jogadores descrito acima.</li>
           <li>Rotas publicadas após moderação. A página da rota não mostra o nome do autor. O placar mostra só o total de votos, nunca quem votou.</li>
+          <li>
+            <strong>Perfil público do personagem (opcional, desligado por padrão):</strong> nome, vocação, level, mundo e sets de
+            equipamento aparecem na página Comunidade e no perfil do personagem.
+          </li>
+          <li>
+            <strong>Estatísticas de hunt (opção à parte, desligada por padrão, exige perfil público):</strong> XP/h e lucro/h
+            medianos, número de hunts, horas caçadas e os hunting places onde você caça. Hunts individuais, logs e horários nunca são
+            mostrados.
+          </li>
         </ul>
-        <p className="mt-2">Seus personagens, hunts e histórico de level só são visíveis para você.</p>
+        <p className="mt-2">
+          Sem essas opções, seus personagens, hunts e histórico de level só são visíveis para você. Você liga ou desliga cada uma a
+          qualquer momento no cadastro do personagem, e o efeito é imediato.
+        </p>
       </section>
 
       <section>

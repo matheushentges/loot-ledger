@@ -1,7 +1,7 @@
 {
  "source": "https://tibia.fandom.com",
  "license": "Imagens do TibiaWiki (CC-BY-SA). Arte do Tibia © CipSoft GmbH.",
- "fetchedAt": "2026-12-03T01:58:08+00:00",
+ "fetchedAt": "2026-12-03T10:51:51+00:00",
  "icons": {
   "ind.crystal": {
    "w": 20,
@@ -182,6 +182,12 @@
    "h": 11,
    "source": "https://tibia.fandom.com/wiki/File:Map_Marker_Tick.png",
    "src": "/icons/ui/marker-tick.webp"
+  },
+  "nav.community": {
+   "w": 24,
+   "h": 24,
+   "source": "https://tibia.fandom.com/wiki/File:Golden_Trophy_of_Excellence.gif",
+   "src": "/icons/ui/nav-community.webp"
   },
   "nav.dashboard": {
    "w": 32,

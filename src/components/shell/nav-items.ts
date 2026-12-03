@@ -9,5 +9,6 @@ export const NAV_ITEMS: NavItem[] = [
   { href: "/evolucao", label: "Evolução", short: "Evolução", icon: "nav.evolution", mobile: true },
   { href: "/hunts", label: "Hunting places", short: "Hunts", icon: "nav.hunts", mobile: true },
   { href: "/rotas", label: "Rotas de hunt", short: "Rotas", icon: "nav.routes", mobile: false },
+  { href: "/comunidade", label: "Comunidade", short: "Comunidade", icon: "nav.community", mobile: false },
   { href: "/personagens", label: "Meus personagens", short: "Chars", icon: "outfit", mobile: false },
 ];

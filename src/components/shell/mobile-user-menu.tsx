@@ -28,6 +28,7 @@ export async function MobileUserMenu() {
       <div className="absolute right-0 z-[1000] mt-2 w-56 rounded-xl border border-line-strong bg-surface p-2 shadow-xl">
         <p className="truncate px-3 py-1.5 text-xs text-muted">{user.username}</p>
         <Link href="/rotas" className={item}><TibiaIcon name="nav.routes" size={20} />Rotas de hunt</Link>
+        <Link href="/comunidade" className={item}><TibiaIcon name="nav.community" size={20} />Comunidade</Link>
         <Link href="/personagens" className={item}><TibiaIcon name="outfit.none" size={20} />Meus personagens</Link>
         <Link href="/conta" className={item}><TibiaIcon name="ui.account" size={20} />Meus dados</Link>
         {admin && <Link href="/rotas/moderacao" className={item}><TibiaIcon name="ui.moderation" size={20} />Moderação</Link>}

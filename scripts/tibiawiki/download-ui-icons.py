@@ -29,6 +29,7 @@ ICONS = {
     "nav.evolution": "Exercise Sword.gif",
     "nav.hunts": "Skull (Item).gif",
     "nav.routes": "Treasure Map.gif",
+    "nav.community": "Golden Trophy of Excellence.gif",
     # conta e ações: botões da interface do cliente
     "ui.account": "ButtonVIP.png",
     "ui.moderation": "ButtonQuest.png",
