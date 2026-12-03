@@ -7,6 +7,7 @@ import {
   floorUrl, fromLatLng, GROUND_FLOOR, MAP_BOUNDS, POI_TYPE_LABEL, POINT_KIND_LABEL, toLatLng,
   type RoutePoi, type RoutePoint,
 } from "@/lib/routes";
+import { escapeHtml } from "@/lib/html";
 import { END_MARKER, POI_MARKER, POINT_MARKER, START_MARKER, STOP_MARKER, tibiaIcon, type TibiaIconKey } from "@/lib/tibia-icons";
 
 type Props = {
@@ -63,7 +64,7 @@ function markerIcon(lib: typeof Leaflet, key: TibiaIconKey, size: number, text =
     className: "",
     iconSize: [size, size],
     iconAnchor: [size / 2, size / 2],
-    html: `<span class="map-marker" style="width:${size}px;height:${size}px;background-image:url(${tibiaIcon(key).src})">${text}</span>`,
+    html: `<span class="map-marker" style="width:${size}px;height:${size}px;background-image:url(${tibiaIcon(key).src})">${escapeHtml(text)}</span>`,
   });
 }
 
@@ -234,7 +235,7 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
                   : markerIcon(lib, STOP_MARKER, 24, String(n));
           lib
             .marker(cell(p.x, p.y), { zIndexOffset: 1000, icon })
-            .bindTooltip(`${n}. ${change ? POINT_KIND_LABEL[p.kind] : i === 0 ? "Início" : "Parada"}${p.note && p.note !== "Parada" ? ` — ${p.note}` : ""}`)
+            .bindTooltip(escapeHtml(`${n}. ${change ? POINT_KIND_LABEL[p.kind] : i === 0 ? "Início" : "Parada"}${p.note && p.note !== "Parada" ? ` — ${p.note}` : ""}`))
             .addTo(group);
         });
       }
@@ -245,13 +246,13 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
         const marker = key
           ? lib.marker(cell(p.x, p.y), { zIndexOffset: 500, icon: markerIcon(lib, key, i === 0 ? 28 : 24) })
           : lib.circleMarker(cell(p.x, p.y), { radius: 3.5, color: "#1E3A8A", weight: 2, fillColor: "#FACC15", fillOpacity: 1 });
-        marker.bindTooltip(label).addTo(group);
+        marker.bindTooltip(escapeHtml(label)).addTo(group);
       });
       for (const p of pois) {
         if (p.z !== floor) continue;
         lib
           .marker(cell(p.x, p.y), { zIndexOffset: 800, icon: markerIcon(lib, POI_MARKER[p.type], 26) })
-          .bindTooltip(`${POI_TYPE_LABEL[p.type]}${p.label ? `: ${p.label}` : ""}`)
+          .bindTooltip(escapeHtml(`${POI_TYPE_LABEL[p.type]}${p.label ? `: ${p.label}` : ""}`))
           .addTo(group);
       }
     }
