@@ -6,6 +6,8 @@ import { Sprite } from "@/components/brand/pixel-art";
 import { NAV_ITEMS } from "./nav-items";
 
 function isActive(pathname: string, href: string) {
+  // As páginas dos spots ficam em /guia/[slug] e pertencem a "Hunting places".
+  if (href === "/hunts" && pathname.startsWith("/guia/")) return true;
   return pathname === href || pathname.startsWith(`${href}/`);
 }
 

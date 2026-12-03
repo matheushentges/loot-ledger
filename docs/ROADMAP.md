@@ -80,8 +80,10 @@ Referência de UX: phziin.com.br (que credita TibiaWiki + TibiaMaps). Nada copia
 7. ✅ Rotas automáticas (`scripts/routes/generate-auto-routes.py`): circuito pela área andável do mapa de caminhada do
    tibiamaps em volta da coordenada do TibiaWiki; 59 spots (só fora do térreo, onde a coordenada costuma ser a própria
    hunt). Marcadas como "automática", ficam atrás das rotas da comunidade.
-8. ✅ 133 rotas do TibiaDoZero importadas com autorização (crédito e link em cada rota; `data/tibiadozero/README.md`).
-9. 👤 Definir a regra do filtro "Double Forks" (mecânica de druid do RubinOT) para implementar.
+8. ✅ Guia e Hunting places unificados em `/hunts` (abas "Todas as hunts" e "Recomendadas para mim"; `/guia` redireciona).
+   Rotas com setas de sentido; trajeto e paradas numeradas separados.
+9. ✅ 133 rotas do TibiaDoZero importadas com autorização (crédito e link em cada rota; `data/tibiadozero/README.md`).
+10. 👤 Definir a regra do filtro "Double Forks" (mecânica de druid do RubinOT) para implementar.
 
 ## Etapa 7 — Lançamento
 1. ✅ Menu da conta no celular (rotas, personagens, meus dados, moderação, sair).

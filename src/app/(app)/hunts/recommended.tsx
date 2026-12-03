@@ -1,14 +1,12 @@
-import type { Metadata } from "next";
+// Aba "Recomendadas para mim" de /hunts (antigo /guia): ranking por vocação, level e objetivo,
+// com medianas da comunidade na faixa de level quando houver hunts suficientes.
 import Link from "next/link";
-import { Suspense } from "react";
-import { Card, Chip, PageHeader, Stars } from "@/components/ui";
+import { Card, Chip, Stars } from "@/components/ui";
 import { getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
 import { getCommunityStats } from "@/lib/community";
 import { GOALS, parseFilters, rankSpots, VOCATIONS, type GuideFilters, type Recommendation } from "@/lib/guide";
 import { formatCompact } from "@/lib/hunt-parser";
-import { getHuntingPlaces, TIBIAWIKI_FETCHED_AT } from "@/lib/tibiawiki";
-
-export const metadata: Metadata = { title: "Guia de hunts e builds" };
+import { getHuntingPlaces } from "@/lib/tibiawiki";
 
 const GOAL_LABEL = { xp: "Mais XP/h", lucro: "Mais lucro", equilibrio: "Equilíbrio" } as const;
 const control = "rounded-lg border border-line-strong bg-ink px-3 py-2.5 text-sm text-fg focus:border-yellow focus:outline-none";
@@ -16,7 +14,8 @@ type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 function Filters({ f }: { f: GuideFilters }) {
   return (
-    <form method="get" className="mb-6 grid grid-cols-2 gap-3 rounded-xl border border-line bg-surface p-4 md:grid-cols-[1fr_140px_1fr_auto] md:items-end">
+    <form method="get" action="/hunts" className="mb-6 grid grid-cols-2 gap-3 rounded-xl border border-line bg-surface p-4 md:grid-cols-[1fr_140px_1fr_auto] md:items-end">
+      <input type="hidden" name="modo" value="recomendadas" />
       <label className="flex flex-col gap-1.5 text-[11px] font-semibold tracking-[0.06em] text-faint">
         VOCAÇÃO
         <select name="vocacao" defaultValue={f.vocation} className={control}>
@@ -86,7 +85,7 @@ function SpotCard({ r, top }: { r: Recommendation; top: boolean }) {
   );
 }
 
-async function GuideContent({ searchParams }: { searchParams: SearchParams }) {
+export async function Recommended({ searchParams }: { searchParams: SearchParams }) {
   const [params, characters] = await Promise.all([searchParams, getMyCharacters()]);
   const c = characters[0];
   const defaults: GuideFilters = {
@@ -114,28 +113,6 @@ async function GuideContent({ searchParams }: { searchParams: SearchParams }) {
           </div>
         )}
       </Card>
-    </>
-  );
-}
-
-export default function GuiaPage({ searchParams }: { searchParams: SearchParams }) {
-  const fetched = new Date(TIBIAWIKI_FETCHED_AT).toLocaleDateString("pt-BR");
-  return (
-    <>
-      <PageHeader
-        title="Guia de hunts e builds"
-        subtitle="Recomendações pelo seu level, vocação e objetivo. Números reais da comunidade quando houver hunts suficientes."
-      />
-      <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-surface" />}>
-        <GuideContent searchParams={searchParams} />
-      </Suspense>
-      <p className="mt-6 text-xs text-faint">
-        Dados de hunting places:{" "}
-        <a className="underline" href="https://tibia.fandom.com/wiki/Category:Hunting_Places" target="_blank" rel="noopener noreferrer">TibiaWiki</a>, sob licença{" "}
-        <a className="underline" href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC-BY-SA 3.0</a>, adaptados (coleta em {fetched}).
-        Dados do Tibia global; áreas exclusivas do RubinOT podem não aparecer. Números da comunidade são medianas de
-        hunts de pelo menos 3 jogadores.
-      </p>
     </>
   );
 }

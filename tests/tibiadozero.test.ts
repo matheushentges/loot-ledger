@@ -15,12 +15,23 @@ describe("importação do TibiaDoZero", () => {
   it("troca de andar vira escada", () => {
     const pts = toPoints([
       { x: 1, y: 1, z: 7, type: "path" },
-      { x: 2, y: 1, z: 8, type: "path", label: "Start" },
+      { x: 2, y: 1, z: 8, type: "path" },
       { x: 3, y: 1, z: 7, type: "path" },
     ]);
     expect(pts.map((p: { kind: string }) => p.kind)).toEqual(["stairs_down", "stairs_up", "walk"]);
-    expect(pts[1].note).toBe("Início");
-    expect(toPoints([{ x: 1, y: 1, z: 7, type: "marker" }])[0].note).toBe("Parada");
+  });
+  it("linha só com o trajeto; paradas viram notas dos pontos mais próximos, em ordem", () => {
+    const pts = toPoints([
+      { x: 10, y: 10, z: 7, type: "marker", label: "Start" },
+      { x: 20, y: 10, z: 7, type: "marker" },
+      { x: 10, y: 10, z: 7, type: "path" },
+      { x: 15, y: 10, z: 7, type: "path" },
+      { x: 20, y: 11, z: 7, type: "path" },
+      { x: 10, y: 10, z: 7, type: "path" },
+    ]);
+    expect(pts.length).toBe(4);
+    expect(pts.map((p: { note: string | null }) => p.note)).toEqual(["Início", null, "Parada", null]);
+    expect(toPoints([{ x: 1, y: 1, z: 7, type: "marker" }, { x: 2, y: 1, z: 7, type: "marker" }])[1].note).toBe("Parada");
   });
   it("liga a hunt ao spot pelo nome ou pelas criaturas", () => {
     const places = getHuntingPlaces();

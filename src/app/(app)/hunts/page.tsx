@@ -1,15 +1,19 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
-import { ButtonLink, PageHeader } from "@/components/ui";
+import Link from "next/link";
+import { PageHeader } from "@/components/ui";
 import { CREATURES_FETCHED_AT } from "@/lib/creatures";
 import { VOCATIONS } from "@/lib/guide";
 import { buildHuntCards } from "@/lib/hunt-cards";
 import { createClient } from "@/lib/supabase/server";
 import { HuntFinder, type CommunityByVocation } from "./hunt-finder";
+import { Recommended } from "./recommended";
+
+type SearchParams = Promise<Record<string, string | string[] | undefined>>;
 
 export const metadata: Metadata = {
   title: "Hunting places",
-  description: "Todos os hunting places do Tibia com criaturas, fraquezas, level recomendado, rotas e XP/h real da comunidade.",
+  description: "Todos os hunting places do Tibia com criaturas, fraquezas, level recomendado, rotas e XP/h real da comunidade, e recomendações pelo seu personagem.",
 };
 
 async function Finder() {
@@ -38,22 +42,37 @@ async function Finder() {
   return <HuntFinder cards={buildHuntCards()} community={community} routeCounts={routeCounts} />;
 }
 
-export default function HuntsPage() {
+async function Tabs({ searchParams }: { searchParams: SearchParams }) {
+  const params = await searchParams;
+  const recommended = params.modo === "recomendadas";
+  const tab = (active: boolean) =>
+    `rounded-lg px-4 py-2 text-sm font-semibold ${active ? "bg-yellow text-ink" : "border border-line-strong text-muted hover:text-fg"}`;
+  return (
+    <>
+      <nav className="mb-4 flex gap-2" aria-label="Modo">
+        <Link href="/hunts" className={tab(!recommended)} aria-current={!recommended ? "page" : undefined}>Todas as hunts</Link>
+        <Link href="/hunts?modo=recomendadas" className={tab(recommended)} aria-current={recommended ? "page" : undefined}>Recomendadas para mim</Link>
+      </nav>
+      {recommended ? <Recommended searchParams={searchParams} /> : <Finder />}
+    </>
+  );
+}
+
+export default function HuntsPage({ searchParams }: { searchParams: SearchParams }) {
   const fetched = new Date(CREATURES_FETCHED_AT).toLocaleDateString("pt-BR");
   return (
     <>
       <PageHeader
         title="Hunting places"
-        subtitle="Todas as hunts com criaturas, fraquezas e level recomendado. XP/h e lucro/h reais da comunidade quando houver hunts suficientes."
-        actions={<ButtonLink href="/guia">Recomendadas para mim</ButtonLink>}
+        subtitle="Todas as hunts com criaturas, fraquezas, level e rotas, ou recomendadas pelo seu level, vocação e objetivo. XP/h e lucro/h reais da comunidade quando houver hunts suficientes."
       />
       <Suspense fallback={<div className="h-96 animate-pulse rounded-xl bg-surface" />}>
-        <Finder />
+        <Tabs searchParams={searchParams} />
       </Suspense>
       <p className="mt-6 text-xs text-faint">
         Dados das hunts e criaturas: <a className="underline" href="https://tibia.fandom.com" target="_blank" rel="noopener noreferrer">TibiaWiki</a>, CC-BY-SA 3.0,
         adaptados (coleta em {fetched}). Imagens: arte do Tibia © CipSoft, via TibiaWiki. Dados do Tibia global; áreas
-        exclusivas do RubinOT podem não aparecer.
+        exclusivas do RubinOT podem não aparecer. Números da comunidade são medianas de hunts de pelo menos 3 jogadores.
       </p>
     </>
   );

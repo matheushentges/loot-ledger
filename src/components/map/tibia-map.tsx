@@ -21,6 +21,8 @@ type Props = {
 };
 
 const FLOOR_CHANGE = new Set(["stairs_up", "stairs_down", "rope", "hole", "ladder", "teleport"]);
+/** Distância (sqm) entre as setas de sentido desenhadas sobre a rota. */
+const ARROW_EVERY = 7;
 
 function floorLabel(z: number) {
   if (z === GROUND_FLOOR) return `Andar ${z} (térreo)`;
@@ -85,12 +87,45 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
 
       group.clearLayers();
       const cell = (x: number, y: number) => toLatLng(x + 0.5, y + 0.5);
+      // Linha contínua por trecho no mesmo andar, com setas indicando o sentido do trajeto.
+      let run: Leaflet.LatLngExpression[] = [];
+      const flush = () => {
+        if (run.length > 1) lib.polyline(run, { color: "#FACC15", weight: 3, opacity: 0.9 }).addTo(group);
+        run = [];
+      };
+      let sinceArrow = ARROW_EVERY / 2;
       for (let i = 1; i < points.length; i++) {
         const a = points[i - 1], b = points[i];
-        if (a.z === floor && b.z === floor) {
-          lib.polyline([cell(a.x, a.y), cell(b.x, b.y)], { color: "#FACC15", weight: 3, opacity: 0.9 }).addTo(group);
+        if (a.z !== floor || b.z !== floor) {
+          flush();
+          continue;
         }
+        if (run.length === 0) run.push(cell(a.x, a.y));
+        run.push(cell(b.x, b.y));
+        const len = Math.hypot(b.x - a.x, b.y - a.y);
+        if (len === 0) continue;
+        const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+        // percorre o segmento colocando uma seta a cada ARROW_EVERY sqm de caminho
+        let t = ARROW_EVERY - sinceArrow;
+        while (t <= len) {
+          const k = t / len;
+          lib
+            .marker(cell(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k), {
+              interactive: false,
+              keyboard: false,
+              icon: lib.divIcon({
+                className: "",
+                iconSize: [10, 10],
+                iconAnchor: [5, 5],
+                html: `<span style="display:block;width:10px;height:10px;transform:rotate(${angle.toFixed(0)}deg)"><span style="display:block;margin:1px 0 0 2px;width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:7px solid #FACC15;filter:drop-shadow(0 0 1px #0B1020) drop-shadow(0 0 1px #0B1020)"></span></span>`,
+              }),
+            })
+            .addTo(group);
+          t += ARROW_EVERY;
+        }
+        sinceArrow = len - (t - ARROW_EVERY);
       }
+      flush();
       // Rotas longas com paradas marcadas (ex.: importadas): mostra só início, paradas e trocas de andar, numeradas.
       const stopsOnly = points.length > 30 && points.some((p) => p.note);
       if (stopsOnly) {

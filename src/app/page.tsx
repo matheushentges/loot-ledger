@@ -18,8 +18,8 @@ export default function LandingPage() {
         <span className="flex-1">
           <Wordmark />
         </span>
-        <Link href="/guia" className="hidden text-sm font-medium text-muted hover:text-fg sm:inline">
-          Guia
+        <Link href="/hunts" className="hidden text-sm font-medium text-muted hover:text-fg sm:inline">
+          Hunting places
         </Link>
       </header>
 
@@ -51,8 +51,8 @@ export default function LandingPage() {
           <h2 className="text-[22px] font-bold">Entrar na plataforma</h2>
           <p className="text-sm leading-relaxed text-muted">Use sua conta do Discord. Sem senha para criar ou lembrar.</p>
           <DiscordLoginButton />
-          <Link href="/guia" className="text-center text-sm font-medium text-yellow hover:underline">
-            Explorar o guia de hunts sem login
+          <Link href="/hunts" className="text-center text-sm font-medium text-yellow hover:underline">
+            Explorar as hunts sem login
           </Link>
           <p className="text-xs leading-relaxed text-faint">
             Ao continuar você aceita os{" "}

@@ -45,15 +45,38 @@ export function matchSpot(hunt, places) {
   return best?.place ?? null;
 }
 
-/** Waypoints -> pontos da rota; troca de andar vira escada (z maior = descer). */
+/**
+ * Waypoints -> pontos da rota. No TibiaDoZero as paradas numeradas ("marker") vêm primeiro e o trajeto ("path")
+ * depois: a linha usa só o trajeto e cada parada vira a nota do ponto mais próximo dele, em ordem.
+ * Troca de andar vira escada (z maior = descer). Sem trajeto, as paradas formam a linha.
+ */
 export function toPoints(waypoints) {
-  const pts = waypoints.filter((w) => Number.isInteger(w.x) && Number.isInteger(w.y) && w.z >= 0 && w.z <= 15);
-  return pts.map((w, i) => {
-    const next = pts[i + 1];
+  const valid = waypoints.filter((w) => Number.isInteger(w.x) && Number.isInteger(w.y) && w.z >= 0 && w.z <= 15);
+  const markers = valid.filter((w) => w.type === "marker");
+  const path = valid.filter((w) => w.type !== "marker");
+  const line = path.length >= 2 ? path : valid;
+  const notes = new Map();
+  if (line === path) {
+    let from = 0;
+    for (const m of markers) {
+      const dist = (i) => (line[i].z === m.z ? Math.hypot(line[i].x - m.x, line[i].y - m.y) : Infinity);
+      let best = -1;
+      for (let i = from; i < line.length; i++) if (!notes.has(i) && (best < 0 || dist(i) < dist(best))) best = i;
+      // parada fora de ordem: procura no trajeto inteiro
+      if (best < 0 || dist(best) > 6) {
+        for (let i = 0; i < line.length; i++) if (!notes.has(i) && (best < 0 || dist(i) < dist(best))) best = i;
+      }
+      if (best < 0 || dist(best) === Infinity) continue;
+      notes.set(best, m);
+      from = Math.max(from, best);
+    }
+  }
+  return line.map((w, i) => {
+    const next = line[i + 1];
     const kind = next && next.z !== w.z ? (next.z > w.z ? "stairs_down" : "stairs_up") : "walk";
-    const label = w.label === "Start" ? "Início" : w.label;
-    const note = label ? clip(label, 120) : w.type === "marker" ? "Parada" : null;
-    return { x: w.x, y: w.y, z: w.z, kind, note };
+    const m = line === path ? notes.get(i) : w.type === "marker" ? w : null;
+    const label = m ? (m.label === "Start" ? "Início" : m.label ?? "Parada") : null;
+    return { x: w.x, y: w.y, z: w.z, kind, note: label ? clip(label, 120) : null };
   });
 }
 
