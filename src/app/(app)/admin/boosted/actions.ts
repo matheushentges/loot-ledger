@@ -4,6 +4,7 @@ import { refresh, updateTag } from "next/cache";
 import { requireOwner } from "@/lib/admin";
 import { BOOSTED_TAG } from "@/lib/boosted";
 import { gameDay } from "@/lib/boosted-day";
+import { syncBoosted } from "@/lib/boosted-sync";
 import { createClient } from "@/lib/supabase/server";
 
 export type BoostedFormState = { error?: string; ok?: boolean };
@@ -22,6 +23,16 @@ export async function saveBoosted(_prev: BoostedFormState, form: FormData): Prom
     .from("boosted_daily")
     .upsert({ day: gameDay(new Date()), creature: creature || null, boss: boss || null, source: "manual", updated_at: new Date().toISOString() });
   if (error) return { error: "Não foi possível salvar." };
+  updateTag(BOOSTED_TAG);
+  refresh();
+  return { ok: true };
+}
+
+/** Busca agora na API do RubinOT e substitui o dia atual (só o dono). */
+export async function fetchBoostedNow(): Promise<BoostedFormState> {
+  await requireOwner("/admin/boosted");
+  const r = await syncBoosted({ force: true });
+  if (!r.ok) return { error: r.error };
   updateTag(BOOSTED_TAG);
   refresh();
   return { ok: true };
