@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { floorUrl, floorsUsed, mainFloor, fromLatLng, inBounds, MAP_BOUNDS, parseRoutePayload, toLatLng } from "../src/lib/routes";
+import { floorUrl, floorsUsed, formatLevelRange, mainFloor, fromLatLng, inBounds, MAP_BOUNDS, parseRoutePayload, toLatLng } from "../src/lib/routes";
 
 describe("coordenadas", () => {
   it("converte ida e volta entre jogo e mapa", () => {
@@ -53,5 +53,15 @@ describe("floorsUsed e mainFloor", () => {
     expect(mainFloor([P(0, 0, 7), P(1, 0, 7), P(1, 0, 10), P(40, 0, 10)])).toBe(10);
     expect(mainFloor([P(0, 0, 7)])).toBe(7);
     expect(mainFloor([])).toBeNull();
+  });
+});
+
+describe("formatLevelRange", () => {
+  it("formata faixas de level", () => {
+    expect(formatLevelRange(90, null)).toBe("90+");
+    expect(formatLevelRange(null, 200)).toBe("até 200");
+    expect(formatLevelRange(90, 200)).toBe("90–200");
+    expect(formatLevelRange(100, 100)).toBe("100");
+    expect(formatLevelRange(null, null)).toBeNull();
   });
 });

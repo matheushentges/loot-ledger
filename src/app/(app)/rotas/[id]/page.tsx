@@ -14,7 +14,7 @@ import { resolveSet } from "@/lib/equipment-data";
 import { formatCompact } from "@/lib/hunt-parser";
 import { VOCATION_LABELS } from "@/lib/labels";
 import { getMyVote, getRoute, isAdmin } from "@/lib/route-data";
-import { ROUTE_KIND_LABEL, STATUS_LABEL } from "@/lib/routes";
+import { formatLevelRange, ROUTE_KIND_LABEL, STATUS_LABEL } from "@/lib/routes";
 import { getActiveSet, getPublicCharacter } from "@/lib/sets";
 import { outfitFor } from "@/lib/tibia-icons";
 import { deleteRoute, moderateRoute, voteRoute } from "../actions";
@@ -74,7 +74,7 @@ async function RouteContent({ params }: { params: Params }) {
   if (!route) notFound();
   const [admin, myVote] = await Promise.all([isAdmin(user?.id), getMyVote(route.id, user?.id)]);
   const isAuthor = user?.id === route.author_id;
-  const levels = route.level_min || route.level_max ? `${route.level_min ?? "?"}–${route.level_max ?? "+"}` : "não informado";
+  const levels = formatLevelRange(route.level_min, route.level_max) ?? "não informado";
 
   return (
     <>

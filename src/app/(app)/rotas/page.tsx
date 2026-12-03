@@ -3,12 +3,13 @@ import { Suspense } from "react";
 import { ButtonLink, Card, EmptyState, PageHeader } from "@/components/ui";
 import { getCurrentUser } from "@/lib/auth";
 import { getMyRoutes, getPendingRoutes, getPublishedRoutes, isAdmin } from "@/lib/route-data";
+import { RouteBrowser } from "./route-browser";
 import { RouteCard } from "./route-card";
 
 export const metadata: Metadata = { title: "Rotas de hunt" };
 
 async function RoutesContent() {
-  const [published, user] = await Promise.all([getPublishedRoutes(), getCurrentUser()]);
+  const [published, user] = await Promise.all([getPublishedRoutes({ limit: 2000 }), getCurrentUser()]);
   const [mine, admin] = user ? await Promise.all([getMyRoutes(user.id), isAdmin(user.id)]) : [[], false];
   const pendingCount = admin ? (await getPendingRoutes()).length : 0;
 
@@ -29,17 +30,13 @@ async function RoutesContent() {
           </div>
         </Card>
       )}
-      <Card title="Rotas da comunidade" right="mais votadas primeiro">
-        {published.length === 0 ? (
-          <EmptyState title="Nenhuma rota publicada ainda" action={<ButtonLink href="/rotas/nova" variant="primary">Criar a primeira rota</ButtonLink>}>
-            Desenhe o trajeto de uma hunt no mapa, marque respawns e pontos de interesse e envie para revisão.
-          </EmptyState>
-        ) : (
-          <div className="grid gap-3 sm:grid-cols-2 xl:grid-cols-3">
-            {published.map((r) => <RouteCard key={r.id} r={r} />)}
-          </div>
-        )}
-      </Card>
+      {published.length === 0 ? (
+        <EmptyState title="Nenhuma rota publicada ainda" action={<ButtonLink href="/rotas/nova" variant="primary">Criar a primeira rota</ButtonLink>}>
+          Desenhe o trajeto de uma hunt no mapa, marque respawns e pontos de interesse e envie para revisão.
+        </EmptyState>
+      ) : (
+        <RouteBrowser routes={published} />
+      )}
     </div>
   );
 }

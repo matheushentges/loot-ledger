@@ -136,3 +136,11 @@ export const ROUTE_KIND_LABEL: Record<RouteKind, string> = { hunt: "Rota da hunt
 
 export const STATUS_LABEL = { draft: "Rascunho", pending: "Em revisão", published: "Publicada", rejected: "Recusada" } as const;
 export type RouteStatus = keyof typeof STATUS_LABEL;
+
+/** "90+", "até 200", "90–200" ou null quando a rota não informa level. */
+export function formatLevelRange(min: number | null, max: number | null): string | null {
+  if (min && max) return min === max ? String(min) : `${min}–${max}`;
+  if (min) return `${min}+`;
+  if (max) return `até ${max}`;
+  return null;
+}

@@ -4,7 +4,7 @@ import { useState } from "react";
 import { TibiaMap } from "@/components/map/tibia-map";
 import { TibiaIcon } from "@/components/tibia-icon";
 import { floorsUsed, GROUND_FLOOR, POI_TYPE_LABEL, POINT_KIND_LABEL, type RoutePoi, type RoutePoint } from "@/lib/routes";
-import { END_MARKER, POI_MARKER, POINT_MARKER, START_MARKER, type TibiaIconKey } from "@/lib/tibia-icons";
+import { END_MARKER, POI_MARKER, POINT_MARKER, START_MARKER, STOP_MARKER, type TibiaIconKey } from "@/lib/tibia-icons";
 
 export function RouteViewer({ points, pois }: { points: RoutePoint[]; pois: RoutePoi[] }) {
   const floors = floorsUsed(points, pois);
@@ -15,6 +15,8 @@ export function RouteViewer({ points, pois }: { points: RoutePoint[]; pois: Rout
     const key = POINT_MARKER[k];
     if (key && !legend.some(([m]) => m === key)) legend.push([key, POINT_KIND_LABEL[k]]);
   }
+  // Mesmo critério do TibiaMap para rotas longas mostradas só com paradas numeradas.
+  if (points.length > 30 && points.some((p) => p.note)) legend.push([STOP_MARKER, "Parada numerada"]);
   legend.push([END_MARKER, "Fim"]);
   for (const t of new Set(pois.map((p) => p.type))) legend.push([POI_MARKER[t], POI_TYPE_LABEL[t]]);
   return (
@@ -28,6 +30,9 @@ export function RouteViewer({ points, pois }: { points: RoutePoint[]; pois: Rout
           </span>
         ))}
       </div>
+      <p className="text-[11px] text-faint">
+        O traço animado segue o sentido do percurso. Toque ou passe o mouse nos marcadores para ver os detalhes; os andares destacados têm trechos da rota.
+      </p>
     </div>
   );
 }
