@@ -123,7 +123,7 @@ export default function SobrePage() {
             <TibiaIcon name="outfit.none" size={32} />
             <div>
               <p className="font-semibold">{SUPPORT.character}</p>
-              <p className="text-xs text-muted">no jogo, mundo {SUPPORT.world}</p>
+              <p className="text-xs text-muted">no jogo (RubinOT)</p>
             </div>
           </div>
           {SUPPORT.discordUser && (

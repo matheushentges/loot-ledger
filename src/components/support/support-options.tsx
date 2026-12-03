@@ -16,11 +16,11 @@ export function SupportOptions() {
           <TibiaIcon name="outfit.none" size={36} />
           <div className="min-w-0 flex-1">
             <p className="truncate font-semibold">{SUPPORT.character}</p>
-            <p className="text-xs text-muted">Mundo {SUPPORT.world}</p>
+            <p className="text-xs text-muted">Personagem no RubinOT</p>
           </div>
           <CopyButton text={SUPPORT.character} label="Copiar nome" />
         </div>
-        <p className="text-[11px] text-faint">Confira o nome e o mundo antes de enviar: transferências no jogo não podem ser desfeitas.</p>
+        <p className="text-[11px] text-faint">Confira o nome completo antes de enviar: transferências no jogo não podem ser desfeitas.</p>
       </div>
       <div className={`flex flex-col gap-3 rounded-xl border border-line bg-ink p-4 ${SUPPORT.livepixUrl ? "" : "opacity-60"}`}>
         <div className="flex items-center gap-2">
