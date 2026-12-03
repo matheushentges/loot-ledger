@@ -9,6 +9,7 @@ import { outfitFor } from "@/lib/tibia-icons";
 import { SidebarLinks, SidebarList, TabBarLinks, TabBarList } from "./nav-links";
 import { UserPanel } from "./user-panel";
 import { LoginPrompt } from "@/components/auth/login-prompt";
+import { BoostedToday } from "@/components/boosted/boosted-today";
 
 export function Wordmark({ size = 15 }: { size?: number }) {
   return (
@@ -65,7 +66,12 @@ export function AppShell({ children }: { children: ReactNode }) {
             <MobileUserMenu />
           </Suspense>
         </header>
-        <main className="flex-1 px-5 pb-28 pt-2 md:px-8 md:py-7">{children}</main>
+        <main className="flex-1 px-5 pb-28 pt-2 md:px-8 md:py-7">
+          <Suspense fallback={null}>
+            <BoostedToday className="mb-4 md:justify-end" />
+          </Suspense>
+          {children}
+        </main>
       </div>
 
       <div className="fixed inset-x-0 bottom-0 border-t border-line bg-surface px-2 py-2.5 md:hidden">

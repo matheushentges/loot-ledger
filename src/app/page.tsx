@@ -5,6 +5,8 @@ import { Chip } from "@/components/ui";
 import { DiscordLoginButton } from "@/components/auth/discord-login-button";
 import { SupportButton } from "@/components/support/support-button";
 import { SupportOptions } from "@/components/support/support-options";
+import { Suspense } from "react";
+import { BoostedToday } from "@/components/boosted/boosted-today";
 import { ShowcaseCarousel, type ShowcaseSlide } from "@/components/landing/showcase-carousel";
 
 const FEATURES = [
@@ -43,8 +45,13 @@ export default function LandingPage() {
     <div className="mx-auto flex min-h-dvh w-full max-w-[1760px] flex-col px-5 sm:px-8 lg:px-12 2xl:px-16">
       <header className="flex items-center gap-3 py-5">
         <LogoMark size={28} />
-        <span className="flex-1 whitespace-nowrap">
+        <span className="whitespace-nowrap">
           <Wordmark />
+        </span>
+        <span className="flex flex-1 justify-center">
+          <Suspense fallback={null}>
+            <BoostedToday className="hidden lg:flex" />
+          </Suspense>
         </span>
         <Link href="/hunts" className="hidden text-sm font-medium text-muted hover:text-fg sm:inline">
           Hunting places
@@ -57,6 +64,9 @@ export default function LandingPage() {
         </SupportButton>
         <DiscordLoginButton size="sm" />
       </header>
+      <Suspense fallback={null}>
+        <BoostedToday className="lg:hidden" />
+      </Suspense>
 
       <section className="grid flex-1 grid-cols-[minmax(0,1fr)] items-center gap-10 py-8 md:py-12 lg:grid-cols-[minmax(0,5fr)_minmax(0,7fr)] xl:gap-16">
         <div className="flex flex-col gap-6">

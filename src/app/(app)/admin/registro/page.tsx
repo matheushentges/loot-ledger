@@ -6,7 +6,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export const metadata: Metadata = { robots: { index: false, follow: false } };
 
-const TABLE: Record<string, string> = { routes: "Rota", streamers: "Streamer", supporters: "Apoiador" };
+const TABLE: Record<string, string> = { routes: "Rota", streamers: "Streamer", supporters: "Apoiador", boosted_daily: "Boostado" };
 const ACTION: Record<string, string> = { insert: "criou", update: "alterou", delete: "removeu" };
 const STATUS: Record<string, string> = { draft: "rascunho", pending: "em revisão", published: "publicada", rejected: "rejeitada" };
 

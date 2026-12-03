@@ -23,6 +23,11 @@ export type Creature = {
 const data = raw as unknown as { fetchedAt: string; creatures: Record<string, Creature> };
 export const CREATURES_FETCHED_AT = data.fetchedAt;
 
+/** Nomes de todas as criaturas conhecidas (para sugestões em formulários). */
+export function creatureNames(): string[] {
+  return Object.values(data.creatures).map((c) => c.name).sort((a, b) => a.localeCompare(b));
+}
+
 export function getCreature(name: string): Creature | null {
   return data.creatures[name.toLowerCase()] ?? null;
 }
