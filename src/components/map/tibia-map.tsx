@@ -157,9 +157,11 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
       // Linha base + traços que correm no sentido do trajeto.
       for (const run of runs) {
         const latlngs = run.map((p) => cell(p.x, p.y));
-        lib.polyline(latlngs, { color: "#FACC15", weight: 4, opacity: animate ? 0.45 : 0.9, lineJoin: "round" }).addTo(group);
+        // Contorno escuro: mantém a rota legível sobre áreas amarelas/claras do minimapa.
+        lib.polyline(latlngs, { color: "#0B1020", weight: 8, opacity: 0.85, lineCap: "round", lineJoin: "round", interactive: false }).addTo(group);
+        lib.polyline(latlngs, { color: "#FACC15", weight: 4, opacity: 1, lineCap: "round", lineJoin: "round" }).addTo(group);
         if (animate) {
-          lib.polyline(latlngs, { color: "#FFF7CC", weight: 3, opacity: 1, lineCap: "round", lineJoin: "round", className: "route-flow", interactive: false }).addTo(group);
+          lib.polyline(latlngs, { color: "#0B1020", weight: 2.5, opacity: 1, lineCap: "round", lineJoin: "round", className: "route-flow", interactive: false }).addTo(group);
         }
       }
       // Sem animação: setas fixas indicam o sentido.
@@ -192,7 +194,7 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
               interactive: false,
               keyboard: false,
               zIndexOffset: 2000,
-              icon: lib.divIcon({ className: "", iconSize: [16, 16], iconAnchor: [8, 8], html: '<span class="route-walker"></span>' }),
+              icon: lib.divIcon({ className: "", iconSize: [22, 22], iconAnchor: [11, 11], html: '<span class="route-walker"></span>' }),
             })
             .addTo(group);
           const start = performance.now();

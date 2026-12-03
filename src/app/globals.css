@@ -38,8 +38,8 @@ body {
 
 /* Rota animada no mapa: traços correndo no sentido do trajeto e marcador percorrendo o caminho. */
 .route-flow {
-  stroke-dasharray: 2 12;
-  animation: route-flow 0.9s linear infinite;
+  stroke-dasharray: 5 9;
+  animation: route-flow 0.7s linear infinite;
 }
 @keyframes route-flow {
   to {
@@ -48,17 +48,18 @@ body {
 }
 .route-walker {
   display: block;
-  width: 16px;
-  height: 16px;
+  width: 22px;
+  height: 22px;
   border-radius: 9999px;
   background: #facc15;
-  border: 3px solid #0b1020;
-  box-shadow: 0 0 0 0 rgb(250 204 21 / 0.7);
+  border: 4px solid #0b1020;
+  outline: 2px solid #fff7cc;
+  box-shadow: 0 0 0 0 rgb(250 204 21 / 0.8);
   animation: route-walker 1.4s ease-out infinite;
 }
 @keyframes route-walker {
   to {
-    box-shadow: 0 0 0 10px rgb(250 204 21 / 0);
+    box-shadow: 0 0 0 14px rgb(250 204 21 / 0);
   }
 }
 @media (prefers-reduced-motion: reduce) {
