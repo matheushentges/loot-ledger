@@ -138,6 +138,7 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
           const bg = i === 0 ? "#4ADE80" : change ? "#FACC15" : "#2563EB";
           lib
             .marker(cell(p.x, p.y), {
+              zIndexOffset: 1000,
               icon: lib.divIcon({
                 className: "",
                 iconSize: [20, 20],
