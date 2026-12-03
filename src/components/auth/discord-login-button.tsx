@@ -4,7 +4,7 @@ import { useState } from "react";
 import { safeNext } from "@/lib/safe-next";
 import { createClient } from "@/lib/supabase/client";
 
-export function DiscordLoginButton() {
+export function DiscordLoginButton({ size = "lg" }: { size?: "lg" | "sm" }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
@@ -28,9 +28,19 @@ export function DiscordLoginButton() {
         type="button"
         onClick={login}
         disabled={pending}
-        className="rounded-[10px] bg-discord py-3.5 text-[15px] font-semibold text-white transition hover:brightness-110 disabled:opacity-60"
+        className={`bg-discord font-semibold text-white transition hover:brightness-110 disabled:opacity-60 ${
+          size === "sm" ? "whitespace-nowrap rounded-lg px-3.5 py-2 text-sm" : "rounded-[10px] px-6 py-3.5 text-[15px]"
+        }`}
       >
-        {pending ? "Abrindo o Discord…" : "Continuar com Discord"}
+        {pending ? (
+          "Abrindo o Discord…"
+        ) : size === "sm" ? (
+          <>
+            Entrar<span className="hidden sm:inline"> com Discord</span>
+          </>
+        ) : (
+          "Continuar com Discord"
+        )}
       </button>
       {error && <p className="text-xs text-negative" role="alert">{error}</p>}
     </div>

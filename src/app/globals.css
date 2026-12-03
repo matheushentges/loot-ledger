@@ -110,3 +110,13 @@ body {
     animation: none;
   }
 }
+
+/* Barra de progresso do autoplay do carrossel da página inicial. */
+@keyframes showcase-progress {
+  from {
+    width: 0%;
+  }
+  to {
+    width: 100%;
+  }
+}

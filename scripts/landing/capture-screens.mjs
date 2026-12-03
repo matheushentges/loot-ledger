@@ -10,14 +10,17 @@ const { chromium } = createRequire(import.meta.url)("playwright");
 const base = (process.argv.find((a) => a.startsWith("--base="))?.split("=")[1] ?? "http://localhost:3100").replace(/\/$/, "");
 const only = process.argv.find((a) => a.startsWith("--only="))?.split("=")[1]?.split(",");
 
+// Recorte focado (não a página inteira), sempre em 16:10, para o texto ficar legível no carrossel.
+// offsetY: quanto pular do topo do <main> (em px CSS).
 const SHOTS = [
-  { name: "dashboard", url: "/vitrine-demo", height: 1010 },
-  { name: "hunts", url: "/hunts", height: 1010 },
-  { name: "spot", url: "/guia/asura-palace", height: 1010 },
+  { name: "dashboard", url: "/vitrine-demo", offsetY: 0 },
+  { name: "hunts", url: "/hunts", offsetY: 0 },
+  { name: "spot", url: "/guia/asura-palace", offsetY: 0 },
 ];
+const RATIO = 10 / 16;
 
 const browser = await chromium.launch();
-const page = await browser.newPage({ viewport: { width: 1360, height: 1100 }, deviceScaleFactor: 2 });
+const page = await browser.newPage({ viewport: { width: 1440, height: 1100 }, deviceScaleFactor: 2 });
 
 for (const shot of SHOTS.filter((s) => !only || only.includes(s.name))) {
   await page.goto(base + shot.url, { waitUntil: "networkidle" });
@@ -33,10 +36,10 @@ for (const shot of SHOTS.filter((s) => !only || only.includes(s.name))) {
   await page.waitForTimeout(800);
   // só a área de conteúdo (sem a barra lateral)
   const main = await page.locator("main").first().boundingBox();
-  const clip = { x: main.x, y: 0, width: main.width, height: Math.min(shot.height, main.y + main.height) };
-  const png = await page.screenshot({ clip });
+  const clip = { x: main.x, y: main.y + shot.offsetY, width: main.width, height: Math.round(main.width * RATIO) };
+  const png = await page.screenshot({ clip, fullPage: true });
   const out = `public/landing/${shot.name}.webp`;
-  const info = await sharp(png).resize({ width: 1600, withoutEnlargement: true }).webp({ quality: 82 }).toFile(out);
+  const info = await sharp(png).webp({ quality: 90 }).toFile(out);
   console.log(out, `${info.width}x${info.height}`, `${Math.round(info.size / 1024)} KB`);
 }
 await browser.close();
