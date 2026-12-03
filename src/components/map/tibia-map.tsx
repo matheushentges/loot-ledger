@@ -91,8 +91,30 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
           lib.polyline([cell(a.x, a.y), cell(b.x, b.y)], { color: "#FACC15", weight: 3, opacity: 0.9 }).addTo(group);
         }
       }
+      // Rotas longas com paradas marcadas (ex.: importadas): mostra só início, paradas e trocas de andar, numeradas.
+      const stopsOnly = points.length > 30 && points.some((p) => p.note);
+      if (stopsOnly) {
+        let n = 0;
+        points.forEach((p, i) => {
+          const change = FLOOR_CHANGE.has(p.kind);
+          if (i !== 0 && !p.note && !change) return;
+          n++;
+          if (p.z !== floor) return;
+          const bg = i === 0 ? "#4ADE80" : change ? "#FACC15" : "#2563EB";
+          lib
+            .marker(cell(p.x, p.y), {
+              icon: lib.divIcon({
+                className: "",
+                iconSize: [20, 20],
+                html: `<span style="display:grid;place-items:center;width:20px;height:20px;border-radius:9999px;background:${bg};border:2px solid #0B1020;color:${i === 0 || change ? "#0B1020" : "#fff"};font:700 10px/1 ui-monospace,monospace">${n}</span>`,
+              }),
+            })
+            .bindTooltip(`${n}. ${change ? POINT_KIND_LABEL[p.kind] : i === 0 ? "Início" : "Parada"}${p.note && p.note !== "Parada" ? ` — ${p.note}` : ""}`)
+            .addTo(group);
+        });
+      }
       points.forEach((p, i) => {
-        if (p.z !== floor) return;
+        if (stopsOnly || p.z !== floor) return;
         const change = FLOOR_CHANGE.has(p.kind);
         lib
           .circleMarker(cell(p.x, p.y), {

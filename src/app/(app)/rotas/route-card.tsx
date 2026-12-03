@@ -11,6 +11,7 @@ export function RouteCard({ r, showStatus }: { r: RouteSummary; showStatus?: boo
       <div className="flex items-start gap-2">
         <h3 className="flex-1 font-semibold">{r.title}</h3>
         {r.is_auto && <Chip tone="muted">Automática</Chip>}
+        {r.source_name && <Chip tone="info">{r.source_name}</Chip>}
         {showStatus ? (
           <Chip tone={r.status === "published" ? "positive" : r.status === "pending" ? "info" : r.status === "rejected" ? "muted" : "yellow"}>
             {STATUS_LABEL[r.status]}

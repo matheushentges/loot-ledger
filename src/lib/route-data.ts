@@ -10,6 +10,9 @@ export type RouteSummary = {
   kind: RouteKind;
   /** Gerada automaticamente pelo Loot Ledger (scripts/routes/generate-auto-routes.py). */
   is_auto: boolean;
+  /** Site de origem de rotas importadas com autorização (crédito). */
+  source_name: string | null;
+  source_url: string | null;
   vocations: string[];
   level_min: number | null;
   level_max: number | null;
@@ -25,7 +28,7 @@ export type RouteDetail = RouteSummary & {
   pois: RoutePoi[];
 };
 
-const SUMMARY = "id, title, score, status, kind, is_auto, vocations, level_min, level_max, spot:spots(name, slug)";
+const SUMMARY = "id, title, score, status, kind, is_auto, source_name, source_url, vocations, level_min, level_max, spot:spots(name, slug)";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function getPublishedRoutes(opts: { spotSlug?: string; limit?: number } = {}): Promise<RouteSummary[]> {
