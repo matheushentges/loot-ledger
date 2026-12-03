@@ -19,7 +19,7 @@ function RouteMap({ route, center }: { route: MapRoute; center: { x: number; y: 
       floor={floor}
       onFloorChange={setFloor}
       floorsHighlighted={floors}
-      center={points[0] ?? center ?? null}
+      center={center ?? null}
       className="h-[460px]"
     />
   );

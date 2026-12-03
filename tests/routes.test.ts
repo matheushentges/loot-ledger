@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { floorUrl, floorsUsed, fromLatLng, inBounds, MAP_BOUNDS, parseRoutePayload, toLatLng } from "../src/lib/routes";
+import { floorUrl, floorsUsed, mainFloor, fromLatLng, inBounds, MAP_BOUNDS, parseRoutePayload, toLatLng } from "../src/lib/routes";
 
 describe("coordenadas", () => {
   it("converte ida e volta entre jogo e mapa", () => {
@@ -41,8 +41,17 @@ describe("parseRoutePayload", () => {
   });
 });
 
-describe("floorsUsed", () => {
-  it("lista andares na ordem em que aparecem", () => {
-    expect(floorsUsed([{ z: 7 }, { z: 8 }, { z: 7 }], [{ z: 9 }])).toEqual([7, 8, 9]);
+describe("floorsUsed e mainFloor", () => {
+  const P = (x: number, y: number, z: number) => ({ x, y, z });
+  it("lista andares com o andar principal primeiro", () => {
+    expect(floorsUsed([P(0, 0, 7), P(1, 0, 8), P(0, 0, 7)], [{ z: 9 }])).toEqual([7, 8, 9]);
+    // entrada no térreo, circuito longo no andar 8
+    const route = [P(0, 0, 7), P(2, 0, 7), P(2, 0, 8), P(30, 0, 8), P(30, 30, 8), P(2, 0, 8), P(2, 0, 7)];
+    expect(floorsUsed(route)).toEqual([8, 7]);
+  });
+  it("andar principal é o de maior trajeto", () => {
+    expect(mainFloor([P(0, 0, 7), P(1, 0, 7), P(1, 0, 10), P(40, 0, 10)])).toBe(10);
+    expect(mainFloor([P(0, 0, 7)])).toBe(7);
+    expect(mainFloor([])).toBeNull();
   });
 });

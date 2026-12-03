@@ -106,10 +106,28 @@ export function parseRoutePayload(pointsJson: string, poisJson: string): Payload
 }
 
 /** Andares usados na rota, em ordem de aparição (para o seletor de andar). */
-export function floorsUsed(points: { z: number }[], pois: { z: number }[] = []): number[] {
+/** Andares usados pela rota; o andar principal (onde fica a hunt) vem primeiro. */
+export function floorsUsed(points: { x: number; y: number; z: number }[], pois: { z: number }[] = []): number[] {
   const out: number[] = [];
   for (const p of [...points, ...pois]) if (!out.includes(p.z)) out.push(p.z);
-  return out;
+  const main = mainFloor(points);
+  return main == null ? out : [main, ...out.filter((z) => z !== main)];
+}
+
+/**
+ * Andar onde a rota passa mais tempo: maior comprimento de trajeto no mesmo andar (o circuito da hunt),
+ * não o andar da entrada. Empate ou rota sem trechos: andar com mais pontos.
+ */
+export function mainFloor(points: { x: number; y: number; z: number }[]): number | null {
+  if (points.length === 0) return null;
+  const length = new Map<number, number>();
+  const count = new Map<number, number>();
+  points.forEach((p, i) => {
+    count.set(p.z, (count.get(p.z) ?? 0) + 1);
+    const prev = points[i - 1];
+    if (prev && prev.z === p.z) length.set(p.z, (length.get(p.z) ?? 0) + Math.hypot(p.x - prev.x, p.y - prev.y));
+  });
+  return [...count.keys()].sort((a, b) => (length.get(b) ?? 0) - (length.get(a) ?? 0) || (count.get(b) ?? 0) - (count.get(a) ?? 0))[0];
 }
 
 export const ROUTE_KINDS = ["hunt", "acesso"] as const;

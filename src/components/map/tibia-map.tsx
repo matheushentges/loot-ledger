@@ -21,8 +21,39 @@ type Props = {
 };
 
 const FLOOR_CHANGE = new Set(["stairs_up", "stairs_down", "rope", "hole", "ladder", "teleport"]);
-/** Distância (sqm) entre as setas de sentido desenhadas sobre a rota. */
+/** Distância (sqm) entre as setas de sentido (só sem animação). */
 const ARROW_EVERY = 7;
+/** Velocidade do marcador que percorre a rota (sqm por segundo). */
+const WALK_SPEED = 9;
+
+type Pt = { x: number; y: number };
+
+/** Trechos contínuos da rota em um andar. */
+function runsOnFloor(points: RoutePoint[], floor: number): Pt[][] {
+  const runs: Pt[][] = [];
+  let run: Pt[] = [];
+  for (let i = 1; i < points.length; i++) {
+    const a = points[i - 1], b = points[i];
+    if (a.z !== floor || b.z !== floor) {
+      if (run.length > 1) runs.push(run);
+      run = [];
+      continue;
+    }
+    if (run.length === 0) run.push(a);
+    run.push(b);
+  }
+  if (run.length > 1) runs.push(run);
+  return runs;
+}
+
+function arrowIcon(lib: typeof Leaflet, angle: number) {
+  return lib.divIcon({
+    className: "",
+    iconSize: [10, 10],
+    iconAnchor: [5, 5],
+    html: `<span style="display:block;width:10px;height:10px;transform:rotate(${angle.toFixed(0)}deg)"><span style="display:block;margin:1px 0 0 2px;width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:7px solid #FACC15;filter:drop-shadow(0 0 1px #0B1020) drop-shadow(0 0 1px #0B1020)"></span></span>`,
+  });
+}
 
 function floorLabel(z: number) {
   if (z === GROUND_FLOOR) return `Andar ${z} (térreo)`;
@@ -42,7 +73,17 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
     clickRef.current = onMapClick;
     floorRef.current = floor;
   }, [onMapClick, floor]);
-  const initialCenter = useRef(center ?? (points[0] ? { x: points[0].x, y: points[0].y } : { x: 32369, y: 32241 }));
+  const initialCenter = useRef(
+    (() => {
+      const onFloor = points.filter((p) => p.z === floor);
+      const base = onFloor.length ? onFloor : points;
+      if (base.length === 0) return center ?? { x: 32369, y: 32241 };
+      const xs = base.map((p) => p.x), ys = base.map((p) => p.y);
+      return { x: (Math.min(...xs) + Math.max(...xs)) / 2, y: (Math.min(...ys) + Math.max(...ys)) / 2 };
+    })(),
+  );
+  const fittedFloor = useRef<number | null>(null);
+  const raf = useRef<number | null>(null);
 
   // cria o mapa uma única vez
   useEffect(() => {
@@ -87,45 +128,77 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
 
       group.clearLayers();
       const cell = (x: number, y: number) => toLatLng(x + 0.5, y + 0.5);
-      // Linha contínua por trecho no mesmo andar, com setas indicando o sentido do trajeto.
-      let run: Leaflet.LatLngExpression[] = [];
-      const flush = () => {
-        if (run.length > 1) lib.polyline(run, { color: "#FACC15", weight: 3, opacity: 0.9 }).addTo(group);
-        run = [];
-      };
-      let sinceArrow = ARROW_EVERY / 2;
-      for (let i = 1; i < points.length; i++) {
-        const a = points[i - 1], b = points[i];
-        if (a.z !== floor || b.z !== floor) {
-          flush();
-          continue;
+      const runs = runsOnFloor(points, floor);
+      const animate = !editable && !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+
+      // Enquadra o trecho da rota neste andar (a hunt), ao abrir e ao trocar de andar.
+      if (!editable && fittedFloor.current !== floor) {
+        const onFloor = points.filter((p) => p.z === floor);
+        if (onFloor.length > 1) {
+          m.fitBounds(lib.latLngBounds(onFloor.map((p) => cell(p.x, p.y))), { padding: [28, 28], maxZoom: 3 });
+        } else if (onFloor.length === 1) {
+          m.setView(cell(onFloor[0].x, onFloor[0].y), 2);
         }
-        if (run.length === 0) run.push(cell(a.x, a.y));
-        run.push(cell(b.x, b.y));
-        const len = Math.hypot(b.x - a.x, b.y - a.y);
-        if (len === 0) continue;
-        const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
-        // percorre o segmento colocando uma seta a cada ARROW_EVERY sqm de caminho
-        let t = ARROW_EVERY - sinceArrow;
-        while (t <= len) {
-          const k = t / len;
-          lib
-            .marker(cell(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k), {
+        fittedFloor.current = floor;
+      }
+
+      // Linha base + traços que correm no sentido do trajeto.
+      for (const run of runs) {
+        const latlngs = run.map((p) => cell(p.x, p.y));
+        lib.polyline(latlngs, { color: "#FACC15", weight: 4, opacity: animate ? 0.45 : 0.9, lineJoin: "round" }).addTo(group);
+        if (animate) {
+          lib.polyline(latlngs, { color: "#FFF7CC", weight: 3, opacity: 1, lineCap: "round", lineJoin: "round", className: "route-flow", interactive: false }).addTo(group);
+        }
+      }
+      // Sem animação: setas fixas indicam o sentido.
+      if (!animate) {
+        let since = ARROW_EVERY / 2;
+        for (const run of runs) {
+          for (let i = 1; i < run.length; i++) {
+            const a = run[i - 1], b = run[i];
+            const len = Math.hypot(b.x - a.x, b.y - a.y);
+            if (len === 0) continue;
+            const angle = (Math.atan2(b.y - a.y, b.x - a.x) * 180) / Math.PI;
+            let t = ARROW_EVERY - since;
+            while (t <= len) {
+              const k = t / len;
+              lib.marker(cell(a.x + (b.x - a.x) * k, a.y + (b.y - a.y) * k), { interactive: false, keyboard: false, icon: arrowIcon(lib, angle) }).addTo(group);
+              t += ARROW_EVERY;
+            }
+            since = len - (t - ARROW_EVERY);
+          }
+        }
+      }
+      // Marcador que percorre a rota em loop.
+      if (animate && runs.length) {
+        const segs: { a: Pt; b: Pt; len: number }[] = [];
+        for (const run of runs) for (let i = 1; i < run.length; i++) segs.push({ a: run[i - 1], b: run[i], len: Math.hypot(run[i].x - run[i - 1].x, run[i].y - run[i - 1].y) });
+        const total = segs.reduce((acc, sg) => acc + sg.len, 0);
+        if (total > 0) {
+          const walker = lib
+            .marker(cell(segs[0].a.x, segs[0].a.y), {
               interactive: false,
               keyboard: false,
-              icon: lib.divIcon({
-                className: "",
-                iconSize: [10, 10],
-                iconAnchor: [5, 5],
-                html: `<span style="display:block;width:10px;height:10px;transform:rotate(${angle.toFixed(0)}deg)"><span style="display:block;margin:1px 0 0 2px;width:0;height:0;border-top:4px solid transparent;border-bottom:4px solid transparent;border-left:7px solid #FACC15;filter:drop-shadow(0 0 1px #0B1020) drop-shadow(0 0 1px #0B1020)"></span></span>`,
-              }),
+              zIndexOffset: 2000,
+              icon: lib.divIcon({ className: "", iconSize: [16, 16], iconAnchor: [8, 8], html: '<span class="route-walker"></span>' }),
             })
             .addTo(group);
-          t += ARROW_EVERY;
+          const start = performance.now();
+          const tick = (now: number) => {
+            let d = (((now - start) / 1000) * WALK_SPEED) % total;
+            for (const sg of segs) {
+              if (d <= sg.len) {
+                const k = sg.len ? d / sg.len : 0;
+                walker.setLatLng(cell(sg.a.x + (sg.b.x - sg.a.x) * k, sg.a.y + (sg.b.y - sg.a.y) * k));
+                break;
+              }
+              d -= sg.len;
+            }
+            raf.current = requestAnimationFrame(tick);
+          };
+          raf.current = requestAnimationFrame(tick);
         }
-        sinceArrow = len - (t - ARROW_EVERY);
       }
-      flush();
       // Rotas longas com paradas marcadas (ex.: importadas): mostra só início, paradas e trocas de andar, numeradas.
       const stopsOnly = points.length > 30 && points.some((p) => p.note);
       if (stopsOnly) {
@@ -171,7 +244,11 @@ export function TibiaMap({ points, pois, floor, onFloorChange, floorsHighlighted
           .addTo(group);
       }
     }
-  }, [ready, floor, points, pois]);
+    return () => {
+      if (raf.current) cancelAnimationFrame(raf.current);
+      raf.current = null;
+    };
+  }, [ready, floor, points, pois, editable]);
 
   return (
     <div className="flex flex-col gap-2">

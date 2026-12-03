@@ -35,3 +35,35 @@ body {
 .pixelated {
   image-rendering: pixelated;
 }
+
+/* Rota animada no mapa: traços correndo no sentido do trajeto e marcador percorrendo o caminho. */
+.route-flow {
+  stroke-dasharray: 2 12;
+  animation: route-flow 0.9s linear infinite;
+}
+@keyframes route-flow {
+  to {
+    stroke-dashoffset: -14;
+  }
+}
+.route-walker {
+  display: block;
+  width: 16px;
+  height: 16px;
+  border-radius: 9999px;
+  background: #facc15;
+  border: 3px solid #0b1020;
+  box-shadow: 0 0 0 0 rgb(250 204 21 / 0.7);
+  animation: route-walker 1.4s ease-out infinite;
+}
+@keyframes route-walker {
+  to {
+    box-shadow: 0 0 0 10px rgb(250 204 21 / 0);
+  }
+}
+@media (prefers-reduced-motion: reduce) {
+  .route-flow,
+  .route-walker {
+    animation: none;
+  }
+}
