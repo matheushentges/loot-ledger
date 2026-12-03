@@ -16,7 +16,7 @@ import { ELEMENT_COLOR, ELEMENT_ICON, ELEMENT_LABEL, ELEMENTS, spotCreatures, sp
 import { confidence, VOCATIONS } from "@/lib/guide";
 import { formatCompact } from "@/lib/hunt-parser";
 import { majorCharm, minorCharm, recommendedRune, TIER_ICON, type CharmPick } from "@/lib/charms";
-import { damageIcon, imbuementIcon, itemIcon } from "@/lib/hunt-assets";
+import { damageIcon, imbuementIcon, itemIcon, supplyIcon } from "@/lib/hunt-assets";
 import { recommendImbuements } from "@/lib/imbuements";
 import { getPublishedRoutes, getRoute } from "@/lib/route-data";
 import { ROUTE_KIND_LABEL } from "@/lib/routes";
@@ -139,7 +139,18 @@ async function RouteRequirements({ slug }: { slug: string }) {
         {detail?.requirements ? <p className="whitespace-pre-line text-sm">{detail.requirements}</p> : <p className="text-sm text-faint">Nenhum requisito informado pela comunidade.</p>}
       </Section>
       <Section title="SUPRIMENTOS RECOMENDADOS">
-        {detail?.supplies ? <p className="whitespace-pre-line text-sm">{detail.supplies}</p> : <p className="text-sm text-faint">Ainda sem sugestão da comunidade. Adicione na sua rota.</p>}
+        {detail?.supplies ? (
+          <ul className="flex flex-col gap-1.5 text-sm">
+            {detail.supplies.split(/\n|,/).map((l) => l.trim()).filter(Boolean).map((l, i) => (
+              <li key={i} className="flex items-center gap-2">
+                <span className="grid size-8 shrink-0 place-items-center rounded bg-ink">
+                  <Icon src={supplyIcon(l)} alt="" size={32} />
+                </span>
+                <span className="min-w-0">{l}</span>
+              </li>
+            ))}
+          </ul>
+        ) : <p className="text-sm text-faint">Ainda sem sugestão da comunidade. Adicione na sua rota.</p>}
       </Section>
     </>
   );
