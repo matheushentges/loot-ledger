@@ -6,9 +6,10 @@ import { Suspense, type ReactNode } from "react";
 import { Chip, Stars } from "@/components/ui";
 import { VOCATION_LABEL } from "@/lib/auth";
 import { getSpotCommunity } from "@/lib/community";
-import { ELEMENT_COLOR, ELEMENT_LABEL, ELEMENTS, recommendedCharm, spotCreatures, spotProfile, type Creature, type Element } from "@/lib/creatures";
+import { ELEMENT_COLOR, ELEMENT_LABEL, ELEMENTS, spotCreatures, spotProfile, type Creature, type Element } from "@/lib/creatures";
 import { confidence, VOCATIONS } from "@/lib/guide";
 import { formatCompact } from "@/lib/hunt-parser";
+import { majorCharm, minorCharm, recommendedRune, TIER_ICON, type CharmPick } from "@/lib/charms";
 import { recommendImbuements } from "@/lib/imbuements";
 import { getPublishedRoutes, getRoute } from "@/lib/route-data";
 import { ROUTE_KIND_LABEL } from "@/lib/routes";
@@ -152,8 +153,18 @@ function ElementChip({ element, mod }: { element: Element; mod: number | null })
   );
 }
 
+function CharmBadge({ pick }: { pick: CharmPick }) {
+  const ring = pick.tier === "major" ? "border-[#F472B6]/60 bg-[#F472B6]/10" : "border-[#A78BFA]/60 bg-[#A78BFA]/10";
+  return (
+    <span className={`group relative flex items-center gap-1.5 rounded-lg border px-1.5 py-1 ${ring}`} title={`${pick.tier === "major" ? "Major" : "Minor"} charm: ${pick.name} — ${pick.reason}`}>
+      <Image src={pick.icon} alt="" width={24} height={24} unoptimized className="size-6" />
+      <span className="hidden text-[11px] font-semibold sm:inline">{pick.name}</span>
+      <Image src={TIER_ICON[pick.tier]} alt={pick.tier === "major" ? "Major" : "Minor"} width={12} height={12} unoptimized className="size-3" />
+    </span>
+  );
+}
+
 function CreatureRow({ c }: { c: Creature }) {
-  const charm = recommendedCharm(c);
   return (
     <div className="rounded-xl border border-line bg-surface">
       <div className="flex items-center gap-3 p-3">
@@ -166,13 +177,10 @@ function CreatureRow({ c }: { c: Creature }) {
           <p className="font-mono text-xs"><span className="text-negative">♥</span> {c.hp?.toLocaleString("pt-BR") ?? "—"}</p>
           <p className="font-mono text-xs"><span className="text-yellow">xp</span> {c.exp?.toLocaleString("pt-BR") ?? "—"}</p>
         </div>
-        {charm && charm.mod > 100 && (
-          <div className="text-right">
-            <p className="text-[10px] text-faint">CHARM</p>
-            <p className="text-sm font-semibold" style={{ color: ELEMENT_COLOR[charm.element] }}>{charm.charm}</p>
-            <p className="text-[10px] text-muted">{ELEMENT_LABEL[charm.element]} {charm.mod}%</p>
-          </div>
-        )}
+        <div className="flex flex-col gap-1.5">
+          <CharmBadge pick={majorCharm(c)} />
+          <CharmBadge pick={minorCharm(c)} />
+        </div>
       </div>
       <details className="border-t border-line">
         <summary className="cursor-pointer list-none py-2 text-center text-[11px] font-semibold tracking-wide text-muted hover:text-fg [&::-webkit-details-marker]:hidden">
@@ -194,6 +202,7 @@ export default async function SpotPage({ params }: { params: Params }) {
   const creatures = spotCreatures(place);
   const profile = spotProfile(creatures);
   const imbuements = recommendImbuements(profile);
+  const rune = recommendedRune(profile.bestElement);
 
   return (
     <>
@@ -231,6 +240,23 @@ export default async function SpotPage({ params }: { params: Params }) {
           <Suspense fallback={<div className="h-32 animate-pulse rounded-xl bg-surface" />}>
             <RouteRequirements slug={slug} />
           </Suspense>
+          <Section title="RUNAS RECOMENDADAS">
+            {rune ? (
+              <div className="flex items-center gap-3">
+                <Image src={rune.icon} alt={rune.name} width={32} height={32} unoptimized className="size-8" />
+                <div className="text-sm">
+                  <p className="font-semibold">{rune.name} Rune</p>
+                  <p className="text-xs text-faint">{rune.area ? "área" : "alvo único"} · fraqueza média do spot</p>
+                </div>
+              </div>
+            ) : (
+              <p className="text-sm text-faint">Sem runa de ataque para a fraqueza deste spot (físico, sagrado ou sem fraqueza clara).</p>
+            )}
+            <div className="mt-3 flex items-center gap-3 border-t border-line pt-2 text-[11px] text-faint">
+              <span className="flex items-center gap-1"><Image src={TIER_ICON.major} alt="" width={12} height={12} unoptimized className="size-3" /> Major charm</span>
+              <span className="flex items-center gap-1"><Image src={TIER_ICON.minor} alt="" width={12} height={12} unoptimized className="size-3" /> Minor charm</span>
+            </div>
+          </Section>
           <Section title="IMBUEMENTS RECOMENDADOS">
             <ul className="flex flex-col gap-2">
               {imbuements.map((i) => (
@@ -315,7 +341,7 @@ export default async function SpotPage({ params }: { params: Params }) {
           )}
           <p className="text-xs text-faint">
             Fonte: <a href={place.url} target="_blank" rel="noopener noreferrer" className="underline">{place.title} no TibiaWiki</a> e páginas das criaturas
-            (CC-BY-SA 3.0), adaptado. Imagens: arte do Tibia © CipSoft. Imbuements e charms: sugestão automática do Loot Ledger.
+            (CC-BY-SA 3.0), adaptado. Imagens: arte do Tibia © CipSoft. Charms, runas e imbuements: sugestão automática do Loot Ledger a partir das fraquezas e do dano.
           </p>
         </div>
       </div>

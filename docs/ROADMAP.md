@@ -74,7 +74,9 @@ Referência de UX: phziin.com.br (que credita TibiaWiki + TibiaMaps). Nada copia
    cards com criaturas e XP/h/lucro/h da comunidade (ou estrelas do TibiaWiki).
 4. ✅ Página do spot: criaturas e charms, perfil do spot, mapa da rota mais votada; rotas com tipo "Rota da hunt" ou
    "Como chegar".
-5. 👤 Definir a regra do filtro "Double Forks" (mecânica de druid do RubinOT) para implementar.
+5. ✅ Página do spot no formato rota + criaturas + recomendações: nível, XP/h e lucro/h no topo; "Como chegar aqui";
+   charms Major (rosa) e Minor (roxo) por criatura; runa de ataque; imbuements; fraquezas; queda valiosa.
+6. 👤 Definir a regra do filtro "Double Forks" (mecânica de druid do RubinOT) para implementar.
 
 ## Etapa 7 — Lançamento
 1. ✅ Menu da conta no celular (rotas, personagens, meus dados, moderação, sair).

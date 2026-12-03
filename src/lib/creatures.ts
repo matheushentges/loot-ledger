@@ -1,5 +1,6 @@
 // Criaturas do TibiaWiki (CC-BY-SA; imagens © CipSoft): charm recomendado e perfil elemental dos spots.
 import raw from "../../data/tibiawiki/creatures.json";
+import { damageEntries, maxHit as creatureMaxHit } from "./charms";
 import { CHARM_BY_ELEMENT, ELEMENTS, type Element } from "./elements";
 import type { HuntingPlace } from "./tibiawiki";
 
@@ -79,10 +80,10 @@ export function spotProfile(creatures: Creature[]): SpotProfile {
   const bestElement = weakestElement({ mods: avgMods });
 
   const dmg = new Map<string, number>();
-  for (const c of base) for (const [el, v] of Object.entries(c.maxDamage)) dmg.set(el, Math.max(dmg.get(el) ?? 0, v));
+  for (const c of base) for (const [el, v] of damageEntries(c.maxDamage)) dmg.set(el, Math.max(dmg.get(el) ?? 0, v));
   const damageTaken = [...dmg].map(([element, max]) => ({ element, max })).sort((a, b) => b.max - a.max);
   const maxHit = base.reduce<number | null>((m, c) => {
-    const total = Object.values(c.maxDamage).reduce((a, b) => a + b, 0);
+    const total = creatureMaxHit(c);
     return total ? Math.max(m ?? 0, total) : m;
   }, null);
 

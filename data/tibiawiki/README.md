@@ -9,6 +9,8 @@ Gerados a partir do [TibiaWiki](https://tibia.fandom.com) pela API oficial do Me
 - `public/creatures/*.webp`: imagens das criaturas, baixadas dos endereços oficiais informados pela API
   (`scripts/tibiawiki/download-creature-images.mjs`). Elas ficam hospedadas no próprio site porque o Fandom não
   permite exibir as imagens diretamente em outros sites.
+- `public/icons/charms` e `public/icons/runes`: ícones oficiais de charms (Major/Minor) e runas de ataque
+  (`scripts/tibiawiki/download-icons.mjs`).
 
 ## Licença e créditos
 - O conteúdo do TibiaWiki é licenciado sob **CC-BY-SA 3.0** ([licenciamento do Fandom](https://www.fandom.com/licensing)).
@@ -23,5 +25,6 @@ A licença CC-BY-SA vale apenas para os dados desta pasta, não para o código d
 node scripts/tibiawiki/import-hunting-places.mjs
 node scripts/tibiawiki/import-creatures.mjs
 node scripts/tibiawiki/download-creature-images.mjs
+node scripts/tibiawiki/download-icons.mjs
 ```
 Os scripts esperam entre requisições (1,5 s na API, 0,25 s nas imagens) e buscam até 50 páginas por chamada.
