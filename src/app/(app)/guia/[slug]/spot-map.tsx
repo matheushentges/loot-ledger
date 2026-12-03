@@ -26,7 +26,8 @@ function RouteMap({ route, center }: { route: MapRoute; center: { x: number; y: 
 }
 
 export function SpotMap({ slug, hunt, access, center }: { slug: string; hunt: MapRoute; access: MapRoute; center: { x: number; y: number; z: number } | null }) {
-  const [mode, setMode] = useState<"hunt" | "acesso">("hunt");
+  // Sem rota da hunt, abre no "Como chegar" (quando existe) para não mostrar um mapa sem trajeto.
+  const [mode, setMode] = useState<"hunt" | "acesso">(!hunt && access ? "acesso" : "hunt");
   const route = mode === "hunt" ? hunt : access;
   return (
     <div className="overflow-hidden rounded-xl border border-line bg-surface">
@@ -36,20 +37,29 @@ export function SpotMap({ slug, hunt, access, center }: { slug: string; hunt: Ma
             key={m}
             type="button"
             onClick={() => setMode(m)}
-            className={`rounded-lg px-3 py-1.5 text-xs font-semibold ${mode === m ? "bg-yellow text-ink" : "text-muted hover:text-fg"}`}
+            className={`shrink-0 whitespace-nowrap rounded-lg px-3 py-1.5 text-xs font-semibold ${mode === m ? "bg-yellow text-ink" : "text-muted hover:text-fg"}`}
           >
             {m === "hunt" ? "Rota da hunt" : "Como chegar"}
           </button>
         ))}
         <span className="flex-1" />
         {route ? (
-          <Link href={`/rotas/${route.id}`} className="truncate text-xs text-info hover:underline">{route.title}</Link>
+          <Link href={`/rotas/${route.id}`} className="min-w-0 truncate text-xs text-info hover:underline">{route.title}</Link>
         ) : (
-          <span className="text-xs text-faint">{mode === "hunt" ? "Sem rota publicada" : "Sem caminho publicado"}</span>
+          <Link href={`/rotas/nova?spot=${slug}${mode === "acesso" ? "&tipo=acesso" : ""}`} className="text-xs text-yellow hover:underline">
+            {mode === "hunt" ? "Sem rota ainda · desenhar" : "Sem caminho ainda · desenhar"}
+          </Link>
         )}
       </div>
-      <div className="p-3">
+      <div className="relative p-3">
         <RouteMap key={mode} route={route} center={center} />
+        {!route && (
+          <p className="pointer-events-none absolute inset-x-6 bottom-6 z-[500] rounded-lg bg-ink/85 px-3 py-2 text-center text-xs text-muted">
+            {mode === "hunt"
+              ? "Ninguém publicou a rota desta hunt ainda. O mapa mostra só a entrada."
+              : "Ninguém publicou o caminho até esta hunt ainda."}
+          </p>
+        )}
       </div>
       {mode === "hunt" ? (
         access ? (

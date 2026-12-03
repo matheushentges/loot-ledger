@@ -1,0 +1,24 @@
+-- Gerado por scripts/routes/link-orphans.mjs. Não edite à mão.
+update public.routes set spot_id = (select id from public.spots where slug = 'oramond-western-plains') where id = '7a6d9ae8-95bc-5648-bcdb-274d8935aba3' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'cemetery-quarter') where id = '2c29f829-9538-5173-8137-d6b5a79b8b8f' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'vandura-mountain') where id = '2a1fe613-4df9-5372-a860-49bf81affc38' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'alchemist-quarter') where id = 'deeffd1d-85f9-5e01-8279-212a85b6c2e8' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'alchemist-quarter') where id = '2fafd66b-141d-5a78-b142-85d3e485db8f' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'corym-mines') where id = 'bea0fa5a-fcb6-50e3-9a1e-41a767f08202' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'tarpit-tomb') where id = '82bc7572-2f8c-57ae-be87-7eb0ab1c058a' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'tarpit-tomb') where id = '3aebf8c4-fd37-5214-a6ee-69f974d6f0d4' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'tarpit-tomb') where id = '87f1ae6d-0829-515e-95db-d126b6bc5b37' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'darashia-dragon-lair') where id = '1d1216b1-ae77-5cd5-844d-93c693babdc6' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'darashia-dragon-lair') where id = '47e959b5-2d76-5788-b79a-6dc1dcb1df76' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'alchemist-quarter') where id = '5aaf825a-1b83-5af9-a0cb-06f7858cb314' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'alchemist-quarter') where id = '9e002aac-b9f1-557a-ac9a-d05741be3768' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'corym-mines') where id = 'e65074d9-6c2c-5bc8-ae98-3e6d97d04264' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'corym-mines') where id = '227abdf0-195c-5233-9f38-f5e2c07f0336' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'oramond-western-plains') where id = '83a52b17-32f2-5141-8013-b4677f1d5e70' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'oramond-western-plains') where id = '9a7126fe-2252-5644-83d9-a5ae616a7490' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'vandura-mountain') where id = 'dd2fc1b7-6303-565b-836b-adc0b00449c4' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'vandura-mountain') where id = '60cc1fea-f5b5-5a6f-b4de-8e9511429dfb' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'cemetery-quarter') where id = '08594708-1a93-5511-9343-247a3b7928d3' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'cemetery-quarter') where id = '728d29e9-b5a3-54b2-aad6-32efb75f91ad' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'alchemist-quarter') where id = 'ac802e56-a956-5570-8008-459b69899adb' and spot_id is null;
+update public.routes set spot_id = (select id from public.spots where slug = 'alchemist-quarter') where id = 'de6bbdf6-3d2c-5136-aba9-0ca16153b2cf' and spot_id is null;
