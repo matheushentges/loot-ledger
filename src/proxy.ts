@@ -29,6 +29,14 @@ export async function proxy(request: NextRequest) {
   } = await supabase.auth.getUser();
 
   const path = request.nextUrl.pathname;
+  // A landing (/) é estática e sempre mostra "Entrar com Discord": quem já está logado vai direto para o app.
+  if (user && path === "/") {
+    const next = request.nextUrl.searchParams.get("next");
+    const target = next && next.startsWith("/") && !next.startsWith("//") && !next.startsWith("/\\") ? next : "/dashboard";
+    const redirect = NextResponse.redirect(new URL(target, request.url));
+    for (const c of response.cookies.getAll()) redirect.cookies.set(c);
+    return redirect;
+  }
   const needsLogin =
     PROTECTED.some((p) => path === p || path.startsWith(`${p}/`)) ||
     path === "/rotas/nova" ||
