@@ -2,7 +2,7 @@ import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
 
 // Rotas que exigem login. O Guia e as páginas legais continuam públicos.
-const PROTECTED = ["/dashboard", "/importar", "/evolucao", "/personagens", "/onboarding", "/conta"];
+const PROTECTED = ["/dashboard", "/importar", "/evolucao", "/personagens", "/onboarding", "/conta", "/sobre/apoiadores"];
 
 export async function proxy(request: NextRequest) {
   let response = NextResponse.next({ request });

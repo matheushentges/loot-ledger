@@ -5,7 +5,7 @@ import { getHuntingPlaces, TIBIAWIKI_FETCHED_AT } from "@/lib/tibiawiki";
 
 export default function sitemap(): MetadataRoute.Sitemap {
   const dataDate = new Date(TIBIAWIKI_FETCHED_AT);
-  const pages = ["", "/hunts", "/rotas", "/comunidade", "/termos", "/privacidade"].map((p) => ({
+  const pages = ["", "/hunts", "/rotas", "/comunidade", "/sobre", "/termos", "/privacidade"].map((p) => ({
     url: `${SITE_URL}${p}`,
     changeFrequency: "weekly" as const,
     priority: p === "" ? 1 : 0.7,

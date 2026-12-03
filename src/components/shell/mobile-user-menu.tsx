@@ -31,7 +31,9 @@ export async function MobileUserMenu() {
         <Link href="/comunidade" className={item}><TibiaIcon name="nav.community" size={20} />Comunidade</Link>
         <Link href="/personagens" className={item}><TibiaIcon name="outfit.none" size={20} />Meus personagens</Link>
         <Link href="/conta" className={item}><TibiaIcon name="ui.account" size={20} />Meus dados</Link>
+        <Link href="/sobre" className={item}><TibiaIcon name="ui.help" size={20} />Sobre o projeto</Link>
         {admin && <Link href="/rotas/moderacao" className={item}><TibiaIcon name="ui.moderation" size={20} />Moderação</Link>}
+        {admin && <Link href="/sobre/apoiadores" className={item}><TibiaIcon name="ind.crystal" size={20} />Apoiadores</Link>}
         <form action="/auth/signout" method="post">
           <button type="submit" className="flex w-full items-center gap-2.5 rounded-md px-3 py-2 text-left text-sm text-negative hover:bg-raised"><TibiaIcon name="ui.logout" size={20} />Sair</button>
         </form>

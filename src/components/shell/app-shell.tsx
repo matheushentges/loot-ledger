@@ -1,6 +1,8 @@
 import Link from "next/link";
 import { Suspense, type ReactNode } from "react";
 import { LogoMark } from "@/components/brand/pixel-art";
+import { SupportButton } from "@/components/support/support-button";
+import { SupportOptions } from "@/components/support/support-options";
 import { MobileUserMenu } from "./mobile-user-menu";
 import { getMyCharacters } from "@/lib/auth";
 import { outfitFor } from "@/lib/tibia-icons";
@@ -30,6 +32,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <LogoMark size={28} />
           <Wordmark />
         </Link>
+        <SupportButton>
+          <SupportOptions />
+        </SupportButton>
         <Suspense fallback={<SidebarList />}>
           <Nav variant="sidebar" />
         </Suspense>
@@ -37,6 +42,7 @@ export function AppShell({ children }: { children: ReactNode }) {
         <Suspense fallback={<div className="h-28 animate-pulse rounded-xl bg-raised" />}>
           <UserPanel />
         </Suspense>
+        <Link href="/sobre" className="px-2 text-xs text-faint hover:text-yellow">Sobre o projeto</Link>
       </aside>
 
       <div className="flex min-w-0 flex-1 flex-col">
@@ -45,6 +51,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <span className="flex-1">
             <Wordmark size={14} />
           </span>
+          <SupportButton compact>
+            <SupportOptions />
+          </SupportButton>
           <Suspense fallback={<div className="size-[30px] rounded-full bg-raised" />}>
             <MobileUserMenu />
           </Suspense>

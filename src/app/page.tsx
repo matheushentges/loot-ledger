@@ -3,6 +3,8 @@ import { LogoMark } from "@/components/brand/pixel-art";
 import { Wordmark } from "@/components/shell/app-shell";
 import { Chip } from "@/components/ui";
 import { DiscordLoginButton } from "@/components/auth/discord-login-button";
+import { SupportButton } from "@/components/support/support-button";
+import { SupportOptions } from "@/components/support/support-options";
 
 const FEATURES = [
   "Importação em segundos, sem baixar nada",
@@ -21,6 +23,12 @@ export default function LandingPage() {
         <Link href="/hunts" className="hidden text-sm font-medium text-muted hover:text-fg sm:inline">
           Hunting places
         </Link>
+        <Link href="/sobre" className="hidden text-sm font-medium text-muted hover:text-fg sm:inline">
+          Sobre
+        </Link>
+        <SupportButton compact>
+          <SupportOptions />
+        </SupportButton>
       </header>
 
       <section className="grid flex-1 items-center gap-12 py-10 md:grid-cols-[1fr_440px] md:py-14">

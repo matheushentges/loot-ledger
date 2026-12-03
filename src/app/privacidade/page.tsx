@@ -61,6 +61,11 @@ export default function PrivacidadePage() {
           </li>
         </ul>
         <p className="mt-2">
+          <strong>Mural de apoiadores:</strong> quem apoia o projeto só aparece na página Sobre com permissão, com o nome do personagem,
+          o mundo e uma mensagem opcional; basta pedir pelo contato da página Sobre para sair do mural. Contribuições via Pix são feitas
+          no Livepix, que tem política de privacidade própria: o Loot Ledger não recebe nem guarda dados de pagamento.
+        </p>
+        <p className="mt-2">
           Sem essas opções, seus personagens, hunts e histórico de level só são visíveis para você. Você liga ou desliga cada uma a
           qualquer momento no cadastro do personagem, e o efeito é imediato.
         </p>
