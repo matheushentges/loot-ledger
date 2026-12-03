@@ -12,7 +12,7 @@ export const metadata: Metadata = { title: "Rotas de hunt" };
 
 async function RoutesContent() {
   const [published, user, favs] = await Promise.all([getPublishedRoutes({ limit: 2000 }), getCurrentUser(), getFavoriteIds()]);
-  const [mine, admin] = user ? await Promise.all([getMyRoutes(user.id), isOwner()]) : [[], false];
+  const [mine, admin] = user ? await Promise.all([getMyRoutes(), isOwner()]) : [[], false];
   const pendingCount = admin ? (await getPendingRoutes()).length : 0;
 
   return (

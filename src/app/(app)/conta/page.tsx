@@ -17,7 +17,7 @@ async function AccountContent() {
     if (column) q = q.eq(column, user.id);
     return (await q).count ?? 0;
   };
-  const [characters, hunts, routes] = await Promise.all([count("characters"), count("hunts", "user_id"), count("routes", "author_id")]);
+  const [characters, hunts, routes] = await Promise.all([count("characters"), count("hunts", "user_id"), supabase.rpc("my_routes", undefined, { count: "exact", head: true }).then((r) => r.count ?? 0)]);
 
   return (
     <div className="grid gap-4 lg:grid-cols-2">

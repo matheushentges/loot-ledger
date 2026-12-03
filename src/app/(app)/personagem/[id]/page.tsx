@@ -9,9 +9,9 @@ import { SLOT_LABEL, SLOTS, sumResist, totalArmor, type SetItems } from "@/lib/e
 import { resolveSet } from "@/lib/equipment-data";
 import { formatCompact } from "@/lib/hunt-parser";
 import { VOCATION_LABELS } from "@/lib/labels";
-import { getCharacterPublicStats, getPublicSets } from "@/lib/public-characters";
+import { getCharacterPublicStats } from "@/lib/public-characters";
 import { getCharacterRoutes } from "@/lib/route-data";
-import { getPublicCharacter } from "@/lib/sets";
+import { getPublicCharacter, getPublicSets } from "@/lib/sets";
 import { coinFor, outfitFor, type TibiaIconKey } from "@/lib/tibia-icons";
 import { RouteCard } from "../../rotas/route-card";
 import { SetTabs } from "./set-tabs";

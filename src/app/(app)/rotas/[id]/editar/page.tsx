@@ -15,7 +15,7 @@ async function Editor({ params }: { params: Params }) {
   const { id } = await params;
   const [route, user, mine] = await Promise.all([getRoute(id), getCurrentUser(), getMyCharacters()]);
   if (!route) notFound();
-  if (user?.id !== route.author_id || route.status === "published") {
+  if (!user || !route.is_mine || route.status === "published") {
     return <EmptyState title="Esta rota não pode ser editada">Só o autor edita, e apenas antes da publicação.</EmptyState>;
   }
   const spotNames = [...new Set(getHuntingPlaces().map((p) => p.name))].sort();

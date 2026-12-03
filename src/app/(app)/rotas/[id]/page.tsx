@@ -17,7 +17,7 @@ import { getMyVote, getRoute } from "@/lib/route-data";
 import { getFavoriteIds } from "@/lib/favorites";
 import { FavoriteButton } from "@/components/favorite-button";
 import { formatLevelRange, ROUTE_KIND_LABEL, STATUS_LABEL } from "@/lib/routes";
-import { getActiveSet, getPublicCharacter } from "@/lib/sets";
+import { getPublicActiveSet, getPublicCharacter } from "@/lib/sets";
 import { outfitFor } from "@/lib/tibia-icons";
 import { deleteRoute, moderateRoute, voteRoute } from "../actions";
 import { RouteViewer } from "../route-viewer";
@@ -47,7 +47,7 @@ async function SpotNumbers({ slug }: { slug: string }) {
 async function AuthorCharacter({ characterId }: { characterId: string }) {
   const character = await getPublicCharacter(characterId);
   if (!character) return null;
-  const set = await getActiveSet(character.id);
+  const set = await getPublicActiveSet(character.id);
   const items = resolveSet(set?.items);
   return (
     <Card title="Personagem do autor" right={<Link href={`/personagem/${character.id}`} className="text-info hover:underline">ver perfil</Link>}>
@@ -76,7 +76,7 @@ async function RouteContent({ params }: { params: Params }) {
   const [route, user] = await Promise.all([getRoute(id), getCurrentUser()]);
   if (!route) notFound();
   const [admin, myVote, favs] = await Promise.all([isOwner(), getMyVote(route.id, user?.id), getFavoriteIds()]);
-  const isAuthor = user?.id === route.author_id;
+  const isAuthor = route.is_mine;
   const levels = formatLevelRange(route.level_min, route.level_max) ?? "não informado";
 
   return (

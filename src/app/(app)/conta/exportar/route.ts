@@ -18,10 +18,10 @@ export async function GET() {
     supabase.from("hunts").select("*").eq("user_id", user.id),
     supabase.from("hunt_monsters").select("*"),
     supabase.from("hunt_items").select("*"),
-    supabase.from("routes").select("*").eq("author_id", user.id),
+    supabase.rpc("my_routes").select("*"),
     supabase.from("route_votes").select("*").eq("user_id", user.id),
   ]);
-  const routeIds = (routes.data ?? []).map((r) => r.id as string);
+  const routeIds = ((routes.data ?? []) as { id: string }[]).map((r) => r.id);
   const [points, pois] = routeIds.length
     ? await Promise.all([
         supabase.from("route_points").select("*").in("route_id", routeIds),

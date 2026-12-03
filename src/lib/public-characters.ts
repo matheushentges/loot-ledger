@@ -1,6 +1,5 @@
 import "server-only";
 import type { CommunityCharacter } from "@/lib/community-filter";
-import type { CharacterSet } from "@/lib/sets";
 import { createClient } from "@/lib/supabase/server";
 
 const num = (v: unknown) => (v == null ? null : Number(v));
@@ -43,16 +42,4 @@ export async function getCharacterPublicStats(id: string): Promise<{ overall: Hu
     .map((r) => ({ ...toStats(r), spot_id: Number(r.spot_id), spot_name: String(r.spot_name), spot_slug: String(r.spot_slug) }))
     .sort((a, b) => b.hours - a.hours || b.hunts - a.hunts);
   return { overall: toStats(overall), spots };
-}
-
-/** Todos os sets de um personagem público (em uso primeiro). */
-export async function getPublicSets(characterId: string): Promise<CharacterSet[]> {
-  const supabase = await createClient();
-  const { data } = await supabase
-    .from("character_sets")
-    .select("id, character_id, name, is_active, items")
-    .eq("character_id", characterId)
-    .order("is_active", { ascending: false })
-    .order("name");
-  return (data ?? []) as CharacterSet[];
 }
