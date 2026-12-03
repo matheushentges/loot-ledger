@@ -140,8 +140,7 @@ export default function SobrePage() {
 
       <p className="text-xs leading-5 text-faint">
         Projeto de fãs, sem vínculo com a CipSoft ou com o RubinOT. Tibia é marca da CipSoft GmbH. Dados e imagens de criaturas, itens e
-        mapas vêm do TibiaWiki (CC-BY-SA) e do tibiamaps.io; rotas importadas com autorização do TibiaDoZero e do phziin, com crédito em
-        cada rota. Veja também os <Link href="/termos" className="underline">termos</Link> e a{" "}
+        mapas vêm do TibiaWiki (CC-BY-SA) e do tibiamaps.io. Veja também os <Link href="/termos" className="underline">termos</Link> e a{" "}
         <Link href="/privacidade" className="underline">política de privacidade</Link>.
       </p>
     </div>

@@ -101,7 +101,7 @@ async function main() {
     const tips = clip(
       [
         h.teamSize && `Formato: ${h.teamSize}.`,
-        (h.rawExp || h.profit) && `Segundo o ${SOURCE}: ${h.rawExp ?? "?"} de XP/h e ${h.profit ?? "?"} de lucro/h.`,
+        (h.rawExp || h.profit) && `Estimativa: ${h.rawExp ?? "?"} de XP/h e ${h.profit ?? "?"} de lucro/h.`,
         h.imbues.length && `Imbuements: ${h.imbues.join(", ")}.`,
         h.creatures.length && `Criaturas: ${h.creatures.join(", ")}.`,
       ].filter(Boolean).join("\n"),

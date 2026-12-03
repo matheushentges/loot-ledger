@@ -57,7 +57,7 @@ function insertRoute(lines, r, kind, path, place) {
     kind === "hunt"
       ? clip(
           [
-            (r.rawExp || r.profit) && `Segundo o phziin: ${r.rawExp ?? "?"} de XP/h e ${r.profit ?? "?"} de lucro/h.`,
+            (r.rawExp || r.profit) && `Estimativa: ${r.rawExp ?? "?"} de XP/h e ${r.profit ?? "?"} de lucro/h.`,
             r.creatures.length && `Criaturas: ${r.creatures.join(", ")}.`,
           ].filter(Boolean).join("\n"),
           2000,

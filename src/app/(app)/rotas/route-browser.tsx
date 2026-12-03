@@ -32,7 +32,7 @@ export function RouteBrowser({ routes }: { routes: RouteSummary[] }) {
       if (vocation && r.vocations.length > 0 && !r.vocations.includes(vocation)) return false;
       if (lvl && ((r.level_min ?? 0) > lvl || (r.level_max != null && r.level_max < lvl))) return false;
       if (terms.length) {
-        const hay = norm(`${r.title} ${r.spot?.name ?? ""} ${r.source_name ?? ""}`);
+        const hay = norm(`${r.title} ${r.spot?.name ?? ""}`);
         if (!terms.every((t) => hay.includes(t))) return false;
       }
       return true;

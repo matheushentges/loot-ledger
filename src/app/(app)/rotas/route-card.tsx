@@ -12,7 +12,6 @@ export function RouteCard({ r, showStatus }: { r: RouteSummary; showStatus?: boo
         <span className={r.kind === "hunt" ? "text-yellow" : "text-info"}>{ROUTE_KIND_LABEL[r.kind].toUpperCase()}</span>
         <span className="flex-1" />
         {r.is_auto && <Chip tone="muted">Automática</Chip>}
-        {r.source_name && <Chip tone="info">{r.source_name}</Chip>}
         {showStatus ? (
           <Chip tone={r.status === "published" ? "positive" : r.status === "pending" ? "info" : r.status === "rejected" ? "muted" : "yellow"}>
             {STATUS_LABEL[r.status]}

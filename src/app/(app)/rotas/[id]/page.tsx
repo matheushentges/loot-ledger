@@ -120,18 +120,6 @@ async function RouteContent({ params }: { params: Params }) {
               {route.requirements && <div><dt className="text-xs text-faint">Requisitos e acessos</dt><dd className="whitespace-pre-line">{route.requirements}</dd></div>}
               {route.supplies && <div><dt className="text-xs text-faint">Supplies</dt><dd className="whitespace-pre-line">{route.supplies}</dd></div>}
               {route.tips && <div><dt className="text-xs text-faint">Dicas</dt><dd className="whitespace-pre-line">{route.tips}</dd></div>}
-              {route.source_name && (
-                <div>
-                  <dt className="text-xs text-faint">Fonte</dt>
-                  <dd>
-                    Rota de{" "}
-                    {route.source_url ? (
-                      <a href={route.source_url} target="_blank" rel="noopener noreferrer" className="text-info hover:underline">{route.source_name}</a>
-                    ) : route.source_name}
-                    , usada com autorização.
-                  </dd>
-                </div>
-              )}
             </dl>
           </Card>
           {route.character_id && (
