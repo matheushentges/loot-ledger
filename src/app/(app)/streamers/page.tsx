@@ -1,6 +1,8 @@
 import type { Metadata } from "next";
 import Link from "next/link";
+import { after } from "next/server";
 import { Suspense } from "react";
+import { captureFrames } from "@/lib/streamer-frames";
 import { EmptyState, PageHeader } from "@/components/ui";
 import { getStreamerViews } from "@/lib/streamer-data";
 import { SUPPORT } from "@/lib/support";
@@ -14,6 +16,8 @@ export const metadata: Metadata = {
 
 async function Content() {
   const [{ views, statusAvailable }, admin] = await Promise.all([getStreamerViews(), isOwner()]);
+  // Depois da resposta: guarda o frame de quem está ao vivo, para o card de offline mostrar a última live.
+  after(() => captureFrames(views).catch(() => {}));
   return (
     <>
       {admin && (
@@ -24,7 +28,7 @@ async function Content() {
       {views.length === 0 ? (
         <EmptyState title="Nenhum parceiro ainda">Em breve, as lives dos streamers parceiros do Loot Ledger aparecem aqui.</EmptyState>
       ) : (
-        <StreamerGrid views={views} statusAvailable={statusAvailable} />
+        <StreamerGrid views={views} statusAvailable={statusAvailable} supabaseUrl={process.env.NEXT_PUBLIC_SUPABASE_URL!} />
       )}
     </>
   );

@@ -5,7 +5,7 @@ import { createClient } from "@/lib/supabase/server";
 
 export async function getStreamers(): Promise<Streamer[]> {
   const supabase = await createClient();
-  const { data } = await supabase.from("streamers").select("id, name, twitch_login, kick_slug, featured, sort_order").order("sort_order").order("name");
+  const { data } = await supabase.from("streamers").select("id, name, twitch_login, kick_slug, featured, sort_order, last_frame_at, avatar_url").order("sort_order").order("name");
   return (data ?? []) as Streamer[];
 }
 

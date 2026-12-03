@@ -1,6 +1,6 @@
 import "server-only";
 import { cacheLife } from "next/cache";
-import { parseKickChannels, parseTwitchStreams, type LiveInfo, type LiveMap } from "@/lib/streamers";
+import { parseKickChannels, parseTwitchStreams, parseTwitchUsers, type LiveInfo, type LiveMap } from "@/lib/streamers";
 
 // Status ao vivo pelas APIs oficiais (Twitch Helix e Kick public v1), com token de app (client_credentials).
 // Chaves só em variáveis de ambiente: TWITCH_CLIENT_ID/SECRET e KICK_CLIENT_ID/SECRET.
@@ -38,6 +38,14 @@ async function twitchStatus(logins: string[]): Promise<Record<string, LiveInfo> 
     const res = await fetch(`https://api.twitch.tv/helix/streams?first=100&${qs}`, { headers: { "Client-Id": id, Authorization: `Bearer ${token}` }, cache: "no-store" });
     if (!res.ok) return null;
     Object.assign(out, parseTwitchStreams(await res.json(), part));
+    // Foto do canal (para os cards de quem está offline). Falhar aqui não derruba o status.
+    const users = await fetch(`https://api.twitch.tv/helix/users?${part.map((l) => `login=${encodeURIComponent(l)}`).join("&")}`, {
+      headers: { "Client-Id": id, Authorization: `Bearer ${token}` },
+      cache: "no-store",
+    }).catch(() => null);
+    if (users?.ok) {
+      for (const [key, avatar] of Object.entries(parseTwitchUsers(await users.json()))) if (out[key]) out[key] = { ...out[key], avatar };
+    }
   }
   return out;
 }
