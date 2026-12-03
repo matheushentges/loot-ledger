@@ -17,7 +17,7 @@ export default function PrivacidadePage() {
       <section>
         <h2>1. Quem é o responsável</h2>
         <p>
-          O controlador dos dados é <strong>Matheus Hentges</strong>, responsável pelo projeto comunitário Loot Ledger.
+          O controlador dos dados é a <strong>equipe Loot Ledger</strong>, responsável pelo projeto comunitário.
           Pedidos sobre seus dados podem ser feitos pela página <Link href="/conta">Meus dados</Link> ou abrindo uma issue em{" "}
           <a href={CONTACT_URL} target="_blank" rel="noopener noreferrer">github.com/matheushentges/loot-ledger/issues</a>.
           Não coloque informações pessoais sensíveis na issue, que é pública.

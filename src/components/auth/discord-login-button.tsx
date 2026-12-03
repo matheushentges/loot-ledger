@@ -4,14 +4,14 @@ import { useState } from "react";
 import { safeNext } from "@/lib/safe-next";
 import { createClient } from "@/lib/supabase/client";
 
-export function DiscordLoginButton({ size = "lg" }: { size?: "lg" | "sm" }) {
+export function DiscordLoginButton({ size = "lg", next: nextPath }: { size?: "lg" | "sm"; next?: string }) {
   const [pending, setPending] = useState(false);
   const [error, setError] = useState<string | null>(null);
 
   async function login() {
     setPending(true);
     setError(null);
-    const next = safeNext(new URLSearchParams(window.location.search).get("next"));
+    const next = safeNext(nextPath ?? new URLSearchParams(window.location.search).get("next"));
     const { error } = await createClient().auth.signInWithOAuth({
       provider: "discord",
       options: { redirectTo: `${window.location.origin}/auth/callback?next=${encodeURIComponent(next)}`, scopes: "identify" },

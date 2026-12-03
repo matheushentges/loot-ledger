@@ -16,7 +16,7 @@ export default function TermosPage() {
       <section>
         <h2>1. O que é o Loot Ledger</h2>
         <p>
-          Um projeto comunitário, gratuito e sem fins lucrativos, mantido por Matheus Hentges, para analisar hunts, acompanhar
+          Um projeto comunitário, gratuito e sem fins lucrativos, mantido pela equipe Loot Ledger, para analisar hunts, acompanhar
           a evolução de personagens e compartilhar guias e rotas. O Loot Ledger <strong>não é afiliado</strong> à CipSoft
           GmbH nem ao RubinOT. Tibia e seus elementos são marcas e propriedade da CipSoft GmbH.
         </p>

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TibiaIcon } from "@/components/tibia-icon";
+import { LoginTrigger } from "@/components/auth/login-prompt";
 import { getCurrentUser, getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
 import { outfitFor } from "@/lib/tibia-icons";
 
@@ -8,9 +9,9 @@ export async function UserPanel() {
   const user = await getCurrentUser();
   if (!user) {
     return (
-      <Link href="/" className="rounded-xl border border-line bg-raised p-3.5 text-sm font-medium text-yellow hover:underline">
+      <LoginTrigger className="rounded-xl border border-line bg-raised p-3.5 text-left text-sm font-medium text-yellow hover:underline">
         Entrar com Discord
-      </Link>
+      </LoginTrigger>
     );
   }
   const [active] = await getMyCharacters();

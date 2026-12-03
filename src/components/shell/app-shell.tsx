@@ -4,10 +4,11 @@ import { LogoMark } from "@/components/brand/pixel-art";
 import { SupportButton } from "@/components/support/support-button";
 import { SupportOptions } from "@/components/support/support-options";
 import { MobileUserMenu } from "./mobile-user-menu";
-import { getMyCharacters } from "@/lib/auth";
+import { getCurrentUser, getMyCharacters } from "@/lib/auth";
 import { outfitFor } from "@/lib/tibia-icons";
 import { SidebarLinks, SidebarList, TabBarLinks, TabBarList } from "./nav-links";
 import { UserPanel } from "./user-panel";
+import { LoginPrompt } from "@/components/auth/login-prompt";
 
 export function Wordmark({ size = 15 }: { size?: number }) {
   return (
@@ -22,6 +23,12 @@ async function Nav({ variant }: { variant: "sidebar" | "tabbar" }) {
   const [main] = await getMyCharacters();
   const outfit = outfitFor(main?.vocation);
   return variant === "sidebar" ? <SidebarLinks outfit={outfit} /> : <TabBarLinks outfit={outfit} />;
+}
+
+/** Popup de login só para quem não está logado (lê a sessão: fica dentro de <Suspense>). */
+async function LoginPromptGate() {
+  const user = await getCurrentUser();
+  return user ? null : <LoginPrompt />;
 }
 
 export function AppShell({ children }: { children: ReactNode }) {
@@ -66,6 +73,9 @@ export function AppShell({ children }: { children: ReactNode }) {
           <Nav variant="tabbar" />
         </Suspense>
       </div>
+      <Suspense fallback={null}>
+        <LoginPromptGate />
+      </Suspense>
     </div>
   );
 }

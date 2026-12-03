@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { TibiaIcon } from "@/components/tibia-icon";
+import { LoginTrigger } from "@/components/auth/login-prompt";
 import { getCurrentUser } from "@/lib/auth";
 import { isOwner } from "@/lib/admin";
 
@@ -10,9 +11,9 @@ export async function MobileUserMenu() {
   const user = await getCurrentUser();
   if (!user) {
     return (
-      <Link href="/" className="rounded-lg border border-line-strong px-3 py-1.5 text-xs font-semibold text-yellow">
+      <LoginTrigger className="rounded-lg border border-line-strong px-3 py-1.5 text-xs font-semibold text-yellow">
         Entrar
-      </Link>
+      </LoginTrigger>
     );
   }
   const admin = await isOwner();

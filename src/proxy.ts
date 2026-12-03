@@ -1,9 +1,7 @@
 import { createServerClient } from "@supabase/ssr";
 import { NextResponse, type NextRequest } from "next/server";
+import { requiresLogin } from "@/lib/protected-paths";
 
-// Rotas que exigem login. O Guia e as páginas legais continuam públicos.
-// As áreas de admin ficam de fora de propósito: quem não é o dono recebe 404 (sem revelar que existem).
-const PROTECTED = ["/dashboard", "/importar", "/evolucao", "/personagens", "/onboarding", "/conta", "/sessoes"];
 // Áreas de admin: só o dono do site (public.is_owner(), pelo ID do Discord). Os outros recebem 404 aqui mesmo.
 const ADMIN = ["/admin", "/rotas/moderacao", "/streamers/admin", "/sobre/apoiadores"];
 
@@ -37,10 +35,7 @@ export async function proxy(request: NextRequest) {
     for (const c of response.cookies.getAll()) redirect.cookies.set(c);
     return redirect;
   }
-  const needsLogin =
-    PROTECTED.some((p) => path === p || path.startsWith(`${p}/`)) ||
-    path === "/rotas/nova" ||
-    /^\/rotas\/[^/]+\/editar$/.test(path);
+  const needsLogin = requiresLogin(path);
   if (ADMIN.some((p) => path === p || path.startsWith(`${p}/`))) {
     const owner = user ? (await supabase.rpc("is_owner")).data === true : false;
     if (!owner) {
