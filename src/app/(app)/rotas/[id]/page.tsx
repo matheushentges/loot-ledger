@@ -46,7 +46,7 @@ async function RouteContent({ params }: { params: Params }) {
       <PageHeader
         title={route.title}
         subtitle={[ROUTE_KIND_LABEL[route.kind], route.spot?.name, route.vocations.map((v) => VOCATION_LABELS[v] ?? v).join(", ")].filter(Boolean).join(" · ") || undefined}
-        actions={route.status !== "published" ? <Chip tone="info">{STATUS_LABEL[route.status]}</Chip> : undefined}
+        actions={route.status !== "published" ? <Chip tone="info">{STATUS_LABEL[route.status]}</Chip> : route.is_auto ? <Chip tone="muted">Rota automática</Chip> : undefined}
       />
       <div className="grid gap-4 xl:grid-cols-[1fr_360px]">
         <Card>

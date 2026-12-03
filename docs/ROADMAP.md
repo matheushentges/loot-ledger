@@ -77,7 +77,11 @@ Referência de UX: phziin.com.br (que credita TibiaWiki + TibiaMaps). Nada copia
 5. ✅ Página do spot no formato rota + criaturas + recomendações: nível, XP/h e lucro/h no topo; "Como chegar aqui";
    charms Major (rosa) e Minor (roxo) por criatura; runa de ataque; imbuements; fraquezas; queda valiosa.
 6. ✅ Ícones oficiais de imbuements, elementos (fraquezas, resistências e dano recebido) e itens da queda valiosa.
-7. 👤 Definir a regra do filtro "Double Forks" (mecânica de druid do RubinOT) para implementar.
+7. ✅ Rotas automáticas (`scripts/routes/generate-auto-routes.py`): circuito pela área andável do mapa de caminhada do
+   tibiamaps em volta da coordenada do TibiaWiki; 59 spots (só fora do térreo, onde a coordenada costuma ser a própria
+   hunt). Marcadas como "automática", ficam atrás das rotas da comunidade.
+8. 👤 Pedir permissão aos donos das bases de rotas (tibiaroute / phziin / tibiadozero) se quiser importá-las.
+9. 👤 Definir a regra do filtro "Double Forks" (mecânica de druid do RubinOT) para implementar.
 
 ## Etapa 7 — Lançamento
 1. ✅ Menu da conta no celular (rotas, personagens, meus dados, moderação, sair).

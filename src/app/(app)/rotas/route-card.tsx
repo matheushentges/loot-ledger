@@ -10,6 +10,7 @@ export function RouteCard({ r, showStatus }: { r: RouteSummary; showStatus?: boo
     <Link href={`/rotas/${r.id}`} className="flex flex-col gap-2 rounded-xl border border-line bg-surface p-4 transition hover:bg-raised">
       <div className="flex items-start gap-2">
         <h3 className="flex-1 font-semibold">{r.title}</h3>
+        {r.is_auto && <Chip tone="muted">Automática</Chip>}
         {showStatus ? (
           <Chip tone={r.status === "published" ? "positive" : r.status === "pending" ? "info" : r.status === "rejected" ? "muted" : "yellow"}>
             {STATUS_LABEL[r.status]}

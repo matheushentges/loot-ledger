@@ -109,6 +109,7 @@ async function MapColumn({ slug, center }: { slug: string; center: { x: number; 
             <li key={r.id} className="flex items-center gap-2 py-2 text-sm">
               <span className="rounded border border-line-strong px-1.5 py-0.5 text-[10px] text-muted">{ROUTE_KIND_LABEL[r.kind]}</span>
               <Link href={`/rotas/${r.id}`} className="flex-1 truncate hover:text-yellow hover:underline">{r.title}</Link>
+              {r.is_auto && <span className="text-[10px] text-faint">automática</span>}
               <span className="font-mono text-xs text-muted">{r.score > 0 ? `+${r.score}` : r.score}</span>
             </li>
           ))}

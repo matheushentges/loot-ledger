@@ -8,6 +8,8 @@ export type RouteSummary = {
   score: number;
   status: RouteStatus;
   kind: RouteKind;
+  /** Gerada automaticamente pelo Loot Ledger (scripts/routes/generate-auto-routes.py). */
+  is_auto: boolean;
   vocations: string[];
   level_min: number | null;
   level_max: number | null;
@@ -23,12 +25,12 @@ export type RouteDetail = RouteSummary & {
   pois: RoutePoi[];
 };
 
-const SUMMARY = "id, title, score, status, kind, vocations, level_min, level_max, spot:spots(name, slug)";
+const SUMMARY = "id, title, score, status, kind, is_auto, vocations, level_min, level_max, spot:spots(name, slug)";
 const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/i;
 
 export async function getPublishedRoutes(opts: { spotSlug?: string; limit?: number } = {}): Promise<RouteSummary[]> {
   const supabase = await createClient();
-  let q = supabase.from("routes").select(SUMMARY).eq("status", "published").order("score", { ascending: false }).limit(opts.limit ?? 50);
+  let q = supabase.from("routes").select(SUMMARY).eq("status", "published").order("is_auto").order("score", { ascending: false }).limit(opts.limit ?? 50);
   if (opts.spotSlug) {
     const { data: spot } = await supabase.from("spots").select("id").eq("slug", opts.spotSlug).maybeSingle();
     if (!spot) return [];
@@ -40,7 +42,7 @@ export async function getPublishedRoutes(opts: { spotSlug?: string; limit?: numb
 
 export async function getMyRoutes(userId: string): Promise<RouteSummary[]> {
   const supabase = await createClient();
-  const { data } = await supabase.from("routes").select(SUMMARY).eq("author_id", userId).order("updated_at", { ascending: false });
+  const { data } = await supabase.from("routes").select(SUMMARY).eq("author_id", userId).eq("is_auto", false).order("updated_at", { ascending: false });
   return (data ?? []) as unknown as RouteSummary[];
 }
 
