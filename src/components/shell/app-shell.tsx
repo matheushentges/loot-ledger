@@ -6,7 +6,8 @@ import { SupportOptions } from "@/components/support/support-options";
 import { MobileUserMenu } from "./mobile-user-menu";
 import { getCurrentUser, getMyCharacters } from "@/lib/auth";
 import { outfitFor } from "@/lib/tibia-icons";
-import { SidebarLinks, SidebarList, TabBarLinks, TabBarList } from "./nav-links";
+import { isOwner } from "@/lib/admin";
+import { AdminSidebarLink, SidebarLinks, SidebarList, TabBarLinks, TabBarList } from "./nav-links";
 import { UserPanel } from "./user-panel";
 import { LoginPrompt } from "@/components/auth/login-prompt";
 import { BoostedToday } from "@/components/boosted/boosted-today";
@@ -24,6 +25,11 @@ async function Nav({ variant }: { variant: "sidebar" | "tabbar" }) {
   const [main] = await getMyCharacters();
   const outfit = outfitFor(main?.vocation);
   return variant === "sidebar" ? <SidebarLinks outfit={outfit} /> : <TabBarLinks outfit={outfit} />;
+}
+
+/** Link do painel admin na sidebar, só para o dono do site (lê a sessão: fica dentro de <Suspense>). */
+async function AdminNavLink() {
+  return (await isOwner()) ? <AdminSidebarLink /> : null;
 }
 
 /** Popup de login só para quem não está logado (lê a sessão: fica dentro de <Suspense>). */
@@ -45,6 +51,9 @@ export function AppShell({ children }: { children: ReactNode }) {
         </SupportButton>
         <Suspense fallback={<SidebarList />}>
           <Nav variant="sidebar" />
+        </Suspense>
+        <Suspense fallback={null}>
+          <AdminNavLink />
         </Suspense>
         <div className="flex-1" />
         <Suspense fallback={<div className="h-28 animate-pulse rounded-xl bg-raised" />}>

@@ -3,6 +3,7 @@
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { TibiaIcon } from "@/components/tibia-icon";
+import { ADMIN_HOME, isAdminPath } from "@/lib/admin-links";
 import type { TibiaIconKey } from "@/lib/tibia-icons";
 import { NAV_ITEMS, type NavItem } from "./nav-items";
 
@@ -24,6 +25,25 @@ export function SidebarLinks({ outfit = "outfit.none" }: Props) {
 
 export function TabBarLinks({ outfit = "outfit.none" }: Props) {
   return <TabBarList pathname={usePathname()} outfit={outfit} />;
+}
+
+/** Entrada do painel admin na sidebar (só renderizada para o dono). Fica ativa em qualquer ferramenta de admin. */
+export function AdminSidebarLink() {
+  const active = isAdminPath(usePathname());
+  return (
+    <div className="mt-1 border-t border-line pt-2">
+      <Link
+        href={ADMIN_HOME}
+        aria-current={active ? "page" : undefined}
+        className={`flex items-center gap-3 rounded-lg px-3 py-2.5 text-sm transition-colors ${
+          active ? "bg-blue-soft font-semibold text-yellow" : "font-medium text-muted hover:bg-raised hover:text-fg"
+        }`}
+      >
+        <TibiaIcon name="ui.moderation" size={26} />
+        Painel admin
+      </Link>
+    </div>
+  );
 }
 
 /** Versões sem `usePathname` (sem item ativo), para o fallback do <Suspense>. */
