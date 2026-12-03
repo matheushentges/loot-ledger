@@ -1,7 +1,6 @@
 #!/usr/bin/env node
-// Baixa do TibiaWiki (endereços oficiais via API) os ícones de imbuements, elementos e itens de loot e os mapas
-// das hunts, converte para webp e grava um índice em data/tibiawiki/assets.json.
-// Arte do Tibia © CipSoft; mapas anotados pelos editores do TibiaWiki (CC-BY-SA).
+// Baixa do TibiaWiki (endereços oficiais via API) os ícones de imbuements, elementos e itens de loot,
+// converte para webp e grava um índice em data/tibiawiki/assets.json. Arte do Tibia © CipSoft.
 // Uso: node scripts/tibiawiki/download-hunt-assets.mjs
 
 import { mkdir, readFile, writeFile } from "node:fs/promises";
@@ -9,7 +8,6 @@ import sharp from "sharp";
 
 const API = "https://tibia.fandom.com/api.php";
 const USER_AGENT = "LootLedger-importer/0.1 (community project)";
-const MAP_MAX_WIDTH = 1200;
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 const slug = (s) => s.toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-+|-+$/g, "");
 
@@ -84,7 +82,6 @@ async function fetchGroup(label, entries, opts) {
 
 async function main() {
   for (const d of ["imbuements", "elements", "items"]) await mkdir(`public/icons/${d}`, { recursive: true });
-  await mkdir("public/maps", { recursive: true });
   const places = JSON.parse(await readFile("data/tibiawiki/hunting-places.json", "utf8")).items;
 
   const imbuements = await fetchGroup(
@@ -100,21 +97,13 @@ async function main() {
     "Itens",
     itemNames.map((n) => ({ key: n, file: `${n}.gif`, target: `/icons/items/${slug(n)}.webp` })),
   );
-  const mapFiles = [...new Set(places.flatMap((p) => p.maps ?? []))].sort();
-  const maps = await fetchGroup(
-    "Mapas",
-    mapFiles.map((f) => ({ key: f, file: f.replace(/_/g, " "), target: `/maps/${slug(f.replace(/\.\w+$/, ""))}.webp` })),
-    { maxWidth: MAP_MAX_WIDTH },
-  );
-
   const manifest = {
     source: "https://tibia.fandom.com",
-    license: "Ícones e sprites © CipSoft GmbH; mapas anotados por editores do TibiaWiki (CC-BY-SA 3.0)",
+    license: "Ícones e sprites © CipSoft GmbH",
     fetchedAt: new Date().toISOString(),
     imbuements,
     elements,
     items,
-    maps,
   };
   await writeFile("data/tibiawiki/assets.json", JSON.stringify(manifest, null, 1) + "\n");
   console.error("OK: data/tibiawiki/assets.json");

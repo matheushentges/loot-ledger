@@ -10,7 +10,7 @@ import { ELEMENT_COLOR, ELEMENT_ICON, ELEMENT_LABEL, ELEMENTS, spotCreatures, sp
 import { confidence, VOCATIONS } from "@/lib/guide";
 import { formatCompact } from "@/lib/hunt-parser";
 import { majorCharm, minorCharm, recommendedRune, TIER_ICON, type CharmPick } from "@/lib/charms";
-import { damageIcon, huntMaps, imbuementIcon, itemIcon, type HuntMap } from "@/lib/hunt-assets";
+import { damageIcon, imbuementIcon, itemIcon } from "@/lib/hunt-assets";
 import { recommendImbuements } from "@/lib/imbuements";
 import { getPublishedRoutes, getRoute } from "@/lib/route-data";
 import { ROUTE_KIND_LABEL } from "@/lib/routes";
@@ -69,38 +69,6 @@ function Icon({ src, alt = "", size = 16, className = "" }: { src: string | null
   return <Image src={src} alt={alt} width={size} height={size} unoptimized className={`pixelated shrink-0 ${className}`} style={{ width: size, height: size }} />;
 }
 
-function WikiHuntMaps({ maps, url, title }: { maps: HuntMap[]; url: string; title: string }) {
-  if (maps.length === 0) return null;
-  return (
-    <Section
-      title={maps.some((m) => m.route) ? "ROTA DA HUNT (TIBIAWIKI)" : "MAPA DA HUNT (TIBIAWIKI)"}
-      right={<a href={url} target="_blank" rel="noopener noreferrer" className="text-xs text-info hover:underline">TibiaWiki</a>}
-    >
-      <div className="flex flex-col gap-3">
-        {maps.map((m, i) => (
-          <figure key={m.file} className="flex flex-col gap-1">
-            <a href={m.path} target="_blank" rel="noopener noreferrer" className="block overflow-hidden rounded-lg border border-line bg-ink">
-              <Image
-                src={m.path}
-                alt={`${m.route ? "Rota" : "Mapa"} de ${title}${maps.length > 1 ? ` (${i + 1})` : ""}`}
-                width={m.width}
-                height={m.height}
-                unoptimized
-                className="h-auto w-full"
-                loading={i === 0 ? "eager" : "lazy"}
-              />
-            </a>
-            <figcaption className="text-[10px] text-faint">
-              {m.route ? "Rota" : "Mapa"} feito por editores do{" "}
-              {m.source ? <a href={m.source} target="_blank" rel="noopener noreferrer" className="underline">TibiaWiki</a> : "TibiaWiki"} (CC-BY-SA 3.0) · clique para ampliar
-            </figcaption>
-          </figure>
-        ))}
-      </div>
-    </Section>
-  );
-}
-
 function recommendedLevelText(place: HuntingPlace) {
   const all = [place.level.knights, place.level.paladins, place.level.mages].filter((v): v is number => v != null);
   return all.length ? `${Math.min(...all)}+` : "—";
@@ -130,14 +98,11 @@ async function MapAndRouteInfo({ slug, center }: { slug: string; center: { x: nu
   return { map: <SpotMap slug={slug} hunt={toMapRoute(hunt)} access={toMapRoute(access)} center={center} />, hunt, routes };
 }
 
-async function MapColumn({ slug, center, place }: { slug: string; center: { x: number; y: number; z: number } | null; place: HuntingPlace }) {
-  const { map, routes, hunt } = await MapAndRouteInfo({ slug, center });
-  const wiki = <WikiHuntMaps maps={huntMaps(place)} url={place.url} title={place.name} />;
+async function MapColumn({ slug, center }: { slug: string; center: { x: number; y: number; z: number } | null }) {
+  const { map, routes } = await MapAndRouteInfo({ slug, center });
   return (
     <div className="flex flex-col gap-3">
-      {!hunt && wiki}
       {map}
-      {hunt && wiki}
       {routes.length > 0 && (
         <ul className="flex flex-col divide-y divide-line rounded-xl border border-line bg-surface px-3">
           {routes.map((r) => (
@@ -269,7 +234,7 @@ export default async function SpotPage({ params }: { params: Params }) {
       <div className="grid gap-5 xl:grid-cols-[1.25fr_1fr_0.9fr]">
         <div className="flex flex-col gap-3">
           <Suspense fallback={<div className="h-[560px] animate-pulse rounded-xl bg-surface" />}>
-            <MapColumn slug={slug} center={c} place={place} />
+            <MapColumn slug={slug} center={c} />
           </Suspense>
         </div>
 
@@ -413,7 +378,7 @@ export default async function SpotPage({ params }: { params: Params }) {
           )}
           <p className="text-xs text-faint">
             Fonte: <a href={place.url} target="_blank" rel="noopener noreferrer" className="underline">{place.title} no TibiaWiki</a> e páginas das criaturas
-            (CC-BY-SA 3.0), adaptado. Imagens e ícones: arte do Tibia © CipSoft; mapas anotados pelos editores do TibiaWiki. Charms, runas e imbuements: sugestão automática do Loot Ledger a partir das fraquezas e do dano.
+            (CC-BY-SA 3.0), adaptado. Imagens e ícones: arte do Tibia © CipSoft; Charms, runas e imbuements: sugestão automática do Loot Ledger a partir das fraquezas e do dano.
           </p>
         </div>
       </div>

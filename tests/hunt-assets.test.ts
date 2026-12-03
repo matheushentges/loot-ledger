@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { damageIcon, huntMaps, imbuementIcon, itemIcon } from "../src/lib/hunt-assets";
+import { damageIcon, imbuementIcon, itemIcon } from "../src/lib/hunt-assets";
 import { getHuntingPlaces } from "../src/lib/tibiawiki";
 
 describe("assets do TibiaWiki", () => {
@@ -14,12 +14,5 @@ describe("assets do TibiaWiki", () => {
   it("tem ícone para todos os itens de queda valiosa", () => {
     const missing = getHuntingPlaces().flatMap((p) => p.bestLoot).filter((l) => !itemIcon(l));
     expect(missing).toEqual([]);
-  });
-  it("mapas de rota vêm primeiro", () => {
-    const sewers = getHuntingPlaces().find((p) => p.title === "Abandoned Sewers")!;
-    const maps = huntMaps(sewers);
-    expect(maps.length).toBe(2);
-    expect(maps[0].route).toBe(true);
-    expect(huntMaps({ maps: undefined })).toEqual([]);
   });
 });
