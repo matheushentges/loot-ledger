@@ -273,7 +273,7 @@ function CharmBadge({ pick }: { pick: CharmPick }) {
   return (
     <span className={`group relative flex items-center gap-1.5 rounded-lg border px-1.5 py-1 ${ring}`} title={`${pick.tier === "major" ? "Major" : "Minor"} charm: ${pick.name} — ${pick.reason}`}>
       <Image src={pick.icon} alt="" width={24} height={24} unoptimized className="size-6" />
-      <span className="hidden text-[11px] font-semibold sm:inline">{pick.name}</span>
+      <span className="hidden text-[11px] font-semibold @[28rem]:inline">{pick.name}</span>
       <Image src={TIER_ICON[pick.tier]} alt={pick.tier === "major" ? "Major" : "Minor"} width={12} height={12} unoptimized className="size-3" />
     </span>
   );
@@ -281,18 +281,18 @@ function CharmBadge({ pick }: { pick: CharmPick }) {
 
 function CreatureRow({ c }: { c: Creature }) {
   return (
-    <div className="rounded-xl border border-line bg-surface">
+    <div className="@container rounded-xl border border-line bg-surface">
       <div className="flex items-center gap-3 p-3">
         <div className="grid size-14 shrink-0 place-items-center">
           {c.image && <Image src={c.image} alt={c.name} width={56} height={56} unoptimized className="pixelated size-14 object-contain" />}
         </div>
         <div className="min-w-0 flex-1">
-          <a href={c.url} target="_blank" rel="noopener noreferrer" className="font-bold uppercase tracking-wide hover:text-yellow">{c.name}</a>
+          <a href={c.url} target="_blank" rel="noopener noreferrer" className="break-words font-bold uppercase tracking-wide hover:text-yellow">{c.name}</a>
           {c.isBoss && <span className="ml-2 text-[10px] font-semibold text-negative">BOSS</span>}
           <p className="flex items-center gap-1.5 font-mono text-xs"><TibiaIcon name="ind.hp" size={11} alt="HP" /> {c.hp?.toLocaleString("pt-BR") ?? "—"}</p>
           <p className="flex items-center gap-1.5 font-mono text-xs"><TibiaIcon name="ind.xp" size={11} alt="XP" /> {c.exp?.toLocaleString("pt-BR") ?? "—"}</p>
         </div>
-        <div className="flex flex-col gap-1.5">
+        <div className="flex shrink-0 flex-col gap-1.5">
           <CharmBadge pick={majorCharm(c)} />
           <CharmBadge pick={minorCharm(c)} />
         </div>

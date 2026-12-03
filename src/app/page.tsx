@@ -5,11 +5,37 @@ import { Chip } from "@/components/ui";
 import { DiscordLoginButton } from "@/components/auth/discord-login-button";
 import { SupportButton } from "@/components/support/support-button";
 import { SupportOptions } from "@/components/support/support-options";
+import { BrowserFrame } from "@/components/landing/browser-frame";
 
 const FEATURES = [
   "Importação em segundos, sem baixar nada",
   "Evolução de level e XP ao longo do tempo",
   "Guia de hunts por vocação, level e set",
+];
+
+const SHOWCASE = [
+  {
+    title: "Dashboard",
+    text: "Lucro, XP/h e evolução de cada sessão, a partir do Hunt Analyser.",
+    src: "/landing/dashboard.webp",
+    path: "/dashboard",
+    alt: "Dashboard com KPIs de XP/h e lucro, gráfico de XP por hunt, top monstros e últimas hunts",
+    badge: "Dados de exemplo",
+  },
+  {
+    title: "Hunting places",
+    text: "Mais de 400 hunts com level, fraquezas e XP/h real da comunidade.",
+    src: "/landing/hunts.webp",
+    path: "/hunts",
+    alt: "Lista de hunting places com filtros por vocação, cidade e level",
+  },
+  {
+    title: "Rotas e kit",
+    text: "O caminho no mapa, andar por andar, com imbuements e supplies recomendados.",
+    src: "/landing/spot.webp",
+    path: "/guia/asura-palace",
+    alt: "Página de um hunting place com a rota no mapa, criaturas e kit recomendado",
+  },
 ];
 
 export default function LandingPage() {
@@ -73,6 +99,29 @@ export default function LandingPage() {
             </Link>
             .
           </p>
+        </div>
+      </section>
+
+      <section aria-labelledby="vitrine" className="border-t border-line py-16 md:py-20">
+        <h2 id="vitrine" className="text-center text-3xl font-bold md:text-4xl">
+          Veja por dentro
+        </h2>
+        <div className="mt-12 flex flex-col gap-16 md:gap-20">
+          {SHOWCASE.map((s, i) => (
+            <div key={s.src} className={`grid items-center gap-8 md:gap-12 ${i % 2 === 1 ? "md:grid-cols-[1.6fr_1fr]" : "md:grid-cols-[1fr_1.6fr]"}`}>
+              <div className={i % 2 === 1 ? "md:order-2" : undefined}>
+                <h3 className="text-2xl font-bold">{s.title}</h3>
+                <p className="mt-3 text-lg leading-7 text-muted">{s.text}</p>
+              </div>
+              <BrowserFrame src={s.src} alt={s.alt} path={s.path} badge={s.badge} />
+            </div>
+          ))}
+        </div>
+        <div className="mx-auto mt-16 flex max-w-sm flex-col gap-4">
+          <DiscordLoginButton />
+          <Link href="/hunts" className="text-center text-sm font-medium text-yellow hover:underline">
+            Explorar as hunts sem login
+          </Link>
         </div>
       </section>
 
