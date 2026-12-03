@@ -1,5 +1,6 @@
-import type { Metadata } from "next";
+import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import { SpeedInsights } from "@vercel/speed-insights/next";
 import { Cinzel, Inter, JetBrains_Mono } from "next/font/google";
 import { SITE_URL } from "@/lib/site";
 import "./globals.css";
@@ -24,12 +25,18 @@ export const metadata: Metadata = {
     images: [{ url: "/brand/logo-mark.svg", width: 512, height: 512, alt: "Loot Ledger" }],
   },
   twitter: { card: "summary", title: "Loot Ledger", description: DESCRIPTION },
+  appleWebApp: { capable: true, title: "Loot Ledger", statusBarStyle: "black-translucent" },
 };
+
+export const viewport: Viewport = { themeColor: "#070b17" };
 
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="pt-BR" className={`${inter.variable} ${jetbrains.variable} ${cinzel.variable} h-full antialiased`}>
-      <body className="min-h-full font-sans">{children}</body>
+      <body className="min-h-full font-sans">
+        {children}
+        <SpeedInsights />
+      </body>
     </html>
   );
 }
