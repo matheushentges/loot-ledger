@@ -5,7 +5,7 @@ export const SUPPORT = {
   /** Página do Livepix (ex.: "https://livepix.gg/aberama"). Enquanto null, a opção Pix aparece como "em breve". */
   livepixUrl: null as string | null,
   /** Usuário do Discord para contato. Enquanto null, o contato mostra só o personagem. */
-  discordUser: null as string | null,
+  discordUser: "aberamahgold" as string | null,
 };
 
 export const SUPPORT_METHOD_LABEL = { coins: "Rubini Coins", pix: "Pix" } as const;
