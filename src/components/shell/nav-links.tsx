@@ -80,7 +80,7 @@ export function TabBarList({ pathname = "", outfit = "outfit.none" }: Props & { 
             key={item.href}
             href={item.href}
             aria-current={active ? "page" : undefined}
-            className={`flex w-20 flex-col items-center gap-1 text-[11px] ${active ? "font-semibold text-yellow" : "font-medium text-muted"}`}
+            className={`flex min-w-0 flex-1 flex-col items-center gap-1 text-[11px] ${active ? "font-semibold text-yellow" : "font-medium text-muted"}`}
           >
             <NavIcon item={item} outfit={outfit} size={24} />
             {item.short}

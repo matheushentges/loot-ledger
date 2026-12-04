@@ -40,6 +40,7 @@ export default function PrivacidadePage() {
         <ul>
           <li><strong>Funcionamento da sua conta e das ferramentas</strong> (dashboard, evolução, guia, rotas): execução do serviço que você pediu (art. 7º, V).</li>
           <li><strong>Estatísticas da comunidade</strong> (medianas de XP/h e lucro/h por spot e sets mais usados): legítimo interesse (art. 7º, IX). Só são exibidas quando reúnem pelo menos 3 jogadores e 5 hunts, sem identificar ninguém.</li>
+          <li><strong>Ranking mensal</strong> (total do mês de XP e de profit dos 3 primeiros): legítimo interesse (art. 7º, IX), com opção de sair a qualquer momento no cadastro do personagem.</li>
           <li><strong>Segurança e prevenção de abuso</strong> (limites de uso, moderação de rotas): legítimo interesse (art. 7º, IX).</li>
         </ul>
         <p className="mt-2">Não vendemos dados, não usamos publicidade e não usamos ferramentas de rastreamento ou analytics.</p>
@@ -48,7 +49,12 @@ export default function PrivacidadePage() {
       <section>
         <h2>4. O que fica público</h2>
         <ul>
-          <li>Estatísticas agregadas da comunidade, sem nomes e só com o mínimo de jogadores descrito acima.</li>
+          <li>Estatísticas agregadas da comunidade (medianas por spot), sem nomes e só com o mínimo de jogadores descrito acima.</li>
+          <li>
+            <strong>Ranking mensal (ligado por padrão, dá para sair):</strong> os 3 personagens com mais XP e os 3 com mais profit no
+            mês aparecem com nome, vocação, mundo e o total do mês, somando todas as hunts importadas. Hunts individuais, logs e horários
+            nunca são mostrados. Para sair, marque &quot;Ocultar do ranking mensal&quot; no cadastro do personagem.
+          </li>
           <li>Rotas publicadas após moderação. A página da rota não mostra o nome do autor. O placar mostra só o total de votos, nunca quem votou.</li>
           <li>
             <strong>Perfil público do personagem (opcional, desligado por padrão):</strong> nome, vocação, level, mundo e sets de

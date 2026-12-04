@@ -15,9 +15,9 @@ const VOCATIONS = [
   ["monk", "Monk"],
 ] as const;
 
-type Props = { id: string; name: string; vocation: string | null; level: number | null; goal: string | null; isPublic: boolean; showStats: boolean };
+type Props = { id: string; name: string; vocation: string | null; level: number | null; goal: string | null; isPublic: boolean; showStats: boolean; hideFromRanking: boolean };
 
-export function CharacterForm({ id, name, vocation, level, goal, isPublic, showStats }: Props) {
+export function CharacterForm({ id, name, vocation, level, goal, isPublic, showStats, hideFromRanking }: Props) {
   const [state, action, pending] = useActionState<ActionResult, FormData>(updateCharacter, {});
   const [pub, setPub] = useState(isPublic);
   const [stats, setStats] = useState(isPublic && showStats);
@@ -82,6 +82,16 @@ export function CharacterForm({ id, name, vocation, level, goal, isPublic, showS
           <span className="block text-xs text-muted">
             XP/h e lucro/h medianos, horas caçadas e os spots onde você caça aparecem no seu perfil e no ranking da Comunidade. Hunts
             individuais nunca são mostradas.{!pub && " Requer perfil público."}
+          </span>
+        </span>
+      </label>
+      <label className="flex items-start gap-2.5 rounded-lg border border-line bg-ink p-3 text-sm">
+        <input type="checkbox" name="hide_from_ranking" defaultChecked={hideFromRanking} className="mt-0.5 accent-yellow" />
+        <span>
+          <span className="font-medium">Ocultar do ranking mensal</span>
+          <span className="block text-xs text-muted">
+            Por padrão, o nome, a vocação, o mundo e o total de XP e de profit do mês podem aparecer no pódio do ranking mensal. Hunts
+            individuais nunca são mostradas.
           </span>
         </span>
       </label>

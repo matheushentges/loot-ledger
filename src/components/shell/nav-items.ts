@@ -4,6 +4,7 @@ import type { TibiaIconKey } from "@/lib/tibia-icons";
 export type NavItem = { href: string; label: string; short: string; icon: TibiaIconKey | "outfit"; mobile: boolean };
 
 export const NAV_ITEMS: NavItem[] = [
+  { href: "/ranking", label: "Ranking mensal", short: "Ranking", icon: "ind.star", mobile: true },
   { href: "/dashboard", label: "Dashboard", short: "Início", icon: "nav.dashboard", mobile: true },
   { href: "/importar", label: "Importar hunt", short: "Importar", icon: "nav.import", mobile: true },
   { href: "/evolucao", label: "Evolução", short: "Evolução", icon: "nav.evolution", mobile: true },
