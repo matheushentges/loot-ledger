@@ -18,4 +18,4 @@ jobs:
       - run: npm run lint
       - run: npm run typecheck
       - run: npm test
-      - run: npm run build
+      # O build fica com a Vercel (tem as variáveis do Supabase); aqui não há como pré-renderizar as páginas que leem o banco.
