@@ -3,7 +3,7 @@ import Link from "next/link";
 import { Suspense } from "react";
 import { ButtonLink, Card, EmptyState, PageHeader } from "@/components/ui";
 import { TibiaIcon } from "@/components/tibia-icon";
-import { getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
+import { getActiveCharacter, getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
 import { formatHuntDate } from "@/lib/format";
 import { formatCompact, formatDuration, perHour } from "@/lib/hunt-parser";
 import { huntXp, MIN_RANKING_SECONDS, spotRanking, type RankSort } from "@/lib/hunt-stats";
@@ -23,7 +23,7 @@ const SORTS: { key: RankSort; label: string }[] = [
 
 async function Content({ searchParams }: { searchParams: SearchParams }) {
   const params = await searchParams;
-  const characters = await getMyCharacters();
+  const [characters, active] = await Promise.all([getMyCharacters(), getActiveCharacter()]);
   if (characters.length === 0) {
     return (
       <EmptyState title="Cadastre seu personagem" action={<ButtonLink href="/onboarding" variant="primary">Cadastrar personagem</ButtonLink>}>
@@ -31,7 +31,7 @@ async function Content({ searchParams }: { searchParams: SearchParams }) {
       </EmptyState>
     );
   }
-  const character = characters.find((c) => c.id === params.personagem) ?? characters[0];
+  const character = characters.find((c) => c.id === params.personagem) ?? active ?? characters[0];
   const sort = (SORTS.find((s) => s.key === params.ordem)?.key ?? "lucro") as RankSort;
   const hunts = await getCharacterHunts(character.id);
   const ranking = spotRanking(hunts, sort);

@@ -1,14 +1,14 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ButtonLink, EmptyState, PageHeader } from "@/components/ui";
-import { getMyCharacters } from "@/lib/auth";
+import { getActiveCharacter, getMyCharacters } from "@/lib/auth";
 import { getHuntingPlaces } from "@/lib/tibiawiki";
 import { ImportForm } from "./import-form";
 
 export const metadata: Metadata = { title: "Importar hunt" };
 
 async function ImportSection() {
-  const characters = await getMyCharacters();
+  const [characters, active] = await Promise.all([getMyCharacters(), getActiveCharacter()]);
   if (characters.length === 0) {
     return (
       <EmptyState title="Cadastre um personagem primeiro" action={<ButtonLink href="/onboarding" variant="primary">Cadastrar personagem</ButtonLink>}>
@@ -17,7 +17,7 @@ async function ImportSection() {
     );
   }
   const spotNames = [...new Set(getHuntingPlaces().map((p) => p.name))].sort();
-  return <ImportForm characters={characters.map(({ id, name }) => ({ id, name }))} spotNames={spotNames} />;
+  return <ImportForm characters={characters.map(({ id, name }) => ({ id, name }))} spotNames={spotNames} defaultCharacterId={active?.id} />;
 }
 
 export default function ImportarPage() {

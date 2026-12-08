@@ -1,7 +1,7 @@
 import type { Metadata } from "next";
 import { Suspense } from "react";
 import { ButtonLink, Card, EmptyState, PageHeader } from "@/components/ui";
-import { getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
+import { getActiveCharacter, VOCATION_LABEL } from "@/lib/auth";
 import { buildEvolution, type Point } from "@/lib/evolution";
 import { formatCompact } from "@/lib/hunt-parser";
 import { createClient } from "@/lib/supabase/server";
@@ -52,7 +52,7 @@ function LevelChart({ points }: { points: Point[] }) {
 }
 
 async function EvolutionContent() {
-  const [character] = await getMyCharacters();
+  const character = await getActiveCharacter();
   if (!character) {
     return (
       <EmptyState title="Cadastre seu personagem" action={<ButtonLink href="/onboarding" variant="primary">Cadastrar personagem</ButtonLink>}>

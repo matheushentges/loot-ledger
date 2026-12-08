@@ -2,8 +2,9 @@ import Image from "next/image";
 import Link from "next/link";
 import { TibiaIcon } from "@/components/tibia-icon";
 import { LoginTrigger } from "@/components/auth/login-prompt";
-import { getCurrentUser } from "@/lib/auth";
+import { getActiveCharacter, getCurrentUser, getMyCharacters } from "@/lib/auth";
 import { isOwner } from "@/lib/admin";
+import { CharacterOptions } from "./character-switcher";
 
 const item = "flex items-center gap-2.5 rounded-md px-3 py-2 text-sm text-fg hover:bg-raised";
 
@@ -16,7 +17,7 @@ export async function MobileUserMenu() {
       </LoginTrigger>
     );
   }
-  const admin = await isOwner();
+  const [admin, characters, active] = await Promise.all([isOwner(), getMyCharacters(), getActiveCharacter()]);
   return (
     <details className="relative">
       <summary className="flex cursor-pointer list-none items-center rounded-full [&::-webkit-details-marker]:hidden" aria-label="Menu da conta">
@@ -28,6 +29,12 @@ export async function MobileUserMenu() {
       </summary>
       <div className="absolute right-0 z-[1000] mt-2 w-56 rounded-xl border border-line-strong bg-surface p-2 shadow-xl">
         <p className="truncate px-3 py-1.5 text-xs text-muted">{user.username}</p>
+        {active && characters.length > 1 && (
+          <div className="mb-1.5 border-b border-line pb-1.5">
+            <p className="px-3 pb-1 text-[10px] font-semibold tracking-[0.08em] text-faint">PERSONAGEM ATIVO</p>
+            <CharacterOptions characters={characters.map(({ id, name, vocation, level }) => ({ id, name, vocation, level }))} activeId={active.id} />
+          </div>
+        )}
         <Link href="/sessoes" className={item}><TibiaIcon name="ind.gold" size={20} />Minhas hunts</Link>
         <Link href="/rotas" className={item}><TibiaIcon name="nav.routes" size={20} />Rotas de hunt</Link>
         <Link href="/comunidade" className={item}><TibiaIcon name="nav.community" size={20} />Comunidade</Link>

@@ -3,7 +3,7 @@ import { getFavoriteIds } from "@/lib/favorites";
 import { FavoriteButton } from "@/components/favorite-button";
 import Image from "next/image";
 import { TibiaIcon } from "@/components/tibia-icon";
-import { getMyCharacters } from "@/lib/auth";
+import { getActiveCharacter } from "@/lib/auth";
 import { isSlot, protectionNotes, SLOT_LABEL, sumResist, type Slot } from "@/lib/equipment";
 import { equipItem, resolveSet } from "@/lib/equipment-data";
 import { getActiveSet } from "@/lib/sets";
@@ -186,9 +186,9 @@ async function RouteKit({ slug, levels, rune, imbues }: { slug: string; levels: 
   );
 }
 
-/** Proteção do set em uso (personagem principal) contra os elementos que mais machucam no spot. */
+/** Proteção do set em uso (personagem ativo) contra os elementos que mais machucam no spot. */
 async function MySetHere({ damageTaken }: { damageTaken: { element: string; max: number }[] }) {
-  const [main] = await getMyCharacters();
+  const main = await getActiveCharacter();
   if (!main) return <p className="text-sm text-faint"><Link href="/" className="text-yellow hover:underline">Entre</Link> e monte seu set para ver a proteção contra o dano deste spot.</p>;
   const set = await getActiveSet(main.id);
   const items = resolveSet(set?.items);

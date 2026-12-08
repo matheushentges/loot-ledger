@@ -4,7 +4,7 @@ import Link from "next/link";
 import { TibiaIcon } from "@/components/tibia-icon";
 import { coinFor } from "@/lib/tibia-icons";
 import { Card, Chip, Stars } from "@/components/ui";
-import { getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
+import { getActiveCharacter, VOCATION_LABEL } from "@/lib/auth";
 import { getCommunityStats } from "@/lib/community";
 import { GOALS, parseFilters, rankSpots, VOCATIONS, type GuideFilters, type Recommendation } from "@/lib/guide";
 import { formatCompact } from "@/lib/hunt-parser";
@@ -109,8 +109,7 @@ function SpotCard({ r, top, resist }: { r: Recommendation; top: boolean; resist:
 }
 
 export async function Recommended({ searchParams }: { searchParams: SearchParams }) {
-  const [params, characters] = await Promise.all([searchParams, getMyCharacters()]);
-  const c = characters[0];
+  const [params, c] = await Promise.all([searchParams, getActiveCharacter()]);
   const defaults: GuideFilters = {
     vocation: (c?.vocation as GuideFilters["vocation"]) ?? "knight",
     level: c?.level ?? 100,
@@ -119,7 +118,7 @@ export async function Recommended({ searchParams }: { searchParams: SearchParams
   const f = parseFilters(params, defaults);
   const [statsBySlug, activeSet] = await Promise.all([getCommunityStats(f.vocation, f.level), c ? getActiveSet(c.id) : null]);
   const setItems = resolveSet(activeSet?.items);
-  // Só compara com o set quando os filtros são os do personagem principal.
+  // Só compara com o set quando os filtros são os do personagem ativo.
   const resist = c && f.vocation === c.vocation && Object.keys(setItems).length ? sumResist(setItems) : null;
   const recs = rankSpots({ ...f, places: getHuntingPlaces(), statsBySlug });
   const withData = recs.filter((r) => r.stats).length;

@@ -2,8 +2,8 @@ import Image from "next/image";
 import Link from "next/link";
 import { TibiaIcon } from "@/components/tibia-icon";
 import { LoginTrigger } from "@/components/auth/login-prompt";
-import { getCurrentUser, getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
-import { outfitFor } from "@/lib/tibia-icons";
+import { getActiveCharacter, getCurrentUser, getMyCharacters } from "@/lib/auth";
+import { CharacterSwitcher } from "./character-switcher";
 
 export async function UserPanel() {
   const user = await getCurrentUser();
@@ -14,31 +14,24 @@ export async function UserPanel() {
       </LoginTrigger>
     );
   }
-  const [active] = await getMyCharacters();
+  const [characters, active] = await Promise.all([getMyCharacters(), getActiveCharacter()]);
 
   return (
     <div className="flex flex-col gap-3">
-      <div className="ti-host rounded-xl border border-line bg-raised p-3.5">
-        <p className="text-[10px] font-semibold tracking-[0.08em] text-faint">PERSONAGEM ATIVO</p>
-        {active ? (
-          <div className="mt-1.5 flex items-center gap-2.5">
-            <TibiaIcon name={outfitFor(active.vocation)} size={36} />
-            <div className="min-w-0">
-              <p className="truncate text-sm font-semibold">{active.name}</p>
-              <p className="text-xs text-muted">
-                {active.vocation ? VOCATION_LABEL[active.vocation] : "Vocação ?"} · Level {active.level ?? "?"}
-              </p>
-            </div>
-          </div>
-        ) : (
-          <>
-            <p className="mt-1.5 text-sm font-semibold">Nenhum personagem</p>
-            <Link href="/onboarding" className="text-xs text-muted hover:text-yellow hover:underline">
-              Cadastrar personagem
-            </Link>
-          </>
-        )}
-      </div>
+      {active ? (
+        <CharacterSwitcher
+          characters={characters.map(({ id, name, vocation, level }) => ({ id, name, vocation, level }))}
+          activeId={active.id}
+        />
+      ) : (
+        <div className="rounded-xl border border-line bg-raised p-3.5">
+          <p className="text-[10px] font-semibold tracking-[0.08em] text-faint">PERSONAGEM ATIVO</p>
+          <p className="mt-1.5 text-sm font-semibold">Nenhum personagem</p>
+          <Link href="/onboarding" className="text-xs text-muted hover:text-yellow hover:underline">
+            Cadastrar personagem
+          </Link>
+        </div>
+      )}
       <div className="flex items-center gap-2.5 px-1.5">
         {user.avatarUrl ? (
           <Image src={user.avatarUrl} alt="" width={32} height={32} className="rounded-full" />

@@ -4,7 +4,7 @@ import { LogoMark } from "@/components/brand/pixel-art";
 import { SupportButton } from "@/components/support/support-button";
 import { SupportOptions } from "@/components/support/support-options";
 import { MobileUserMenu } from "./mobile-user-menu";
-import { getCurrentUser, getMyCharacters } from "@/lib/auth";
+import { getActiveCharacter, getCurrentUser } from "@/lib/auth";
 import { outfitFor } from "@/lib/tibia-icons";
 import { isOwner } from "@/lib/admin";
 import { AdminSidebarLink, SidebarLinks, SidebarList, TabBarLinks, TabBarList } from "./nav-links";
@@ -20,10 +20,10 @@ export function Wordmark({ size = 15 }: { size?: number }) {
   );
 }
 
-/** Menu com o outfit da vocação do personagem principal (lê a sessão: fica dentro de <Suspense>). */
+/** Menu com o outfit da vocação do personagem ativo (lê a sessão: fica dentro de <Suspense>). */
 async function Nav({ variant }: { variant: "sidebar" | "tabbar" }) {
-  const [main] = await getMyCharacters();
-  const outfit = outfitFor(main?.vocation);
+  const active = await getActiveCharacter();
+  const outfit = outfitFor(active?.vocation);
   return variant === "sidebar" ? <SidebarLinks outfit={outfit} /> : <TabBarLinks outfit={outfit} />;
 }
 

@@ -2,7 +2,7 @@ import type { Metadata } from "next";
 import Link from "next/link";
 import { Suspense } from "react";
 import { ButtonLink, Card, EmptyState, PageHeader } from "@/components/ui";
-import { getMyCharacters, VOCATION_LABEL } from "@/lib/auth";
+import { getActiveCharacter, VOCATION_LABEL } from "@/lib/auth";
 import { getDashboard } from "@/lib/hunts";
 import { getMyFavorites } from "@/lib/favorites";
 import { ROUTE_KIND_LABEL } from "@/lib/routes";
@@ -11,7 +11,7 @@ import { DashboardView } from "./dashboard-view";
 export const metadata: Metadata = { title: "Dashboard" };
 
 async function DashboardContent() {
-  const [character] = await getMyCharacters();
+  const character = await getActiveCharacter();
   if (!character) {
     return (
       <EmptyState title="Cadastre seu personagem" action={<ButtonLink href="/onboarding" variant="primary">Cadastrar personagem</ButtonLink>}>

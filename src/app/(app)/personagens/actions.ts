@@ -1,7 +1,9 @@
 "use server";
 
 import { refresh } from "next/cache";
+import { cookies } from "next/headers";
 import { redirect } from "next/navigation";
+import { ACTIVE_CHARACTER_COOKIE } from "@/lib/active-character";
 import { cleanSetItems, SET_NAME_MAX } from "@/lib/equipment";
 import { itemExists } from "@/lib/equipment-data";
 import { createClient } from "@/lib/supabase/server";
@@ -43,6 +45,22 @@ export async function updateCharacter(_prev: ActionResult, form: FormData): Prom
     .select("id");
   if (error?.code === "23505") return { error: "Você já tem um personagem com esse nome." };
   if (error || !data?.length) return { error: "Não foi possível salvar o personagem." };
+  refresh();
+  return { ok: true };
+}
+
+/** Troca o personagem ativo do app (cookie por navegador; só aceita personagem do próprio usuário). */
+export async function setActiveCharacter(id: string): Promise<ActionResult> {
+  const { supabase, user } = await session();
+  const { data: character } = await supabase.from("characters").select("id").eq("id", id).eq("user_id", user.id).maybeSingle();
+  if (!character) return { error: "Personagem não encontrado." };
+  (await cookies()).set(ACTIVE_CHARACTER_COOKIE, character.id, {
+    httpOnly: true,
+    sameSite: "lax",
+    secure: process.env.NODE_ENV === "production",
+    path: "/",
+    maxAge: 60 * 60 * 24 * 365,
+  });
   refresh();
   return { ok: true };
 }

@@ -4,11 +4,11 @@ import { useActionState, useMemo, useState } from "react";
 import { formatCompact, formatDuration, parseHuntLog, perHour } from "@/lib/hunt-parser";
 import { saveHunt, type ImportState } from "./actions";
 
-type Props = { characters: { id: string; name: string }[]; spotNames: string[] };
+type Props = { characters: { id: string; name: string }[]; spotNames: string[]; defaultCharacterId?: string };
 
 const control = "rounded-lg border border-line-strong bg-ink px-3 py-2.5 text-sm text-fg focus:border-yellow focus:outline-none";
 
-export function ImportForm({ characters, spotNames }: Props) {
+export function ImportForm({ characters, spotNames, defaultCharacterId }: Props) {
   const [log, setLog] = useState("");
   const [state, action, pending] = useActionState<ImportState, FormData>(saveHunt, {});
   const result = useMemo(() => (log.trim() ? parseHuntLog(log) : null), [log]);
@@ -79,7 +79,7 @@ export function ImportForm({ characters, spotNames }: Props) {
 
         <label className="flex flex-col gap-1.5 text-[13px] font-medium text-muted">
           Personagem
-          <select name="character_id" required defaultValue={characters[0]?.id} className={control}>
+          <select name="character_id" required defaultValue={defaultCharacterId ?? characters[0]?.id} className={control}>
             {characters.map((c) => (
               <option key={c.id} value={c.id}>
                 {c.name}

@@ -1,4 +1,7 @@
 import "server-only";
+import { cookies } from "next/headers";
+import { cache } from "react";
+import { ACTIVE_CHARACTER_COOKIE, pickActiveCharacter } from "@/lib/active-character";
 import { createClient } from "@/lib/supabase/server";
 
 export type CurrentUser = { id: string; username: string; avatarUrl: string | null };
@@ -30,7 +33,8 @@ export type Character = {
   hide_from_ranking: boolean;
 };
 
-export async function getMyCharacters(): Promise<Character[]> {
+/** Personagens do usuário logado, do mais antigo ao mais novo. Memorizado por request. */
+export const getMyCharacters = cache(async (): Promise<Character[]> => {
   const supabase = await createClient();
   const {
     data: { user },
@@ -43,6 +47,12 @@ export async function getMyCharacters(): Promise<Character[]> {
     .eq("user_id", user.id)
     .order("created_at", { ascending: true });
   return data ?? [];
+});
+
+/** Personagem ativo (escolhido no seletor da sidebar); o primeiro cadastrado quando não há escolha válida. */
+export async function getActiveCharacter(): Promise<Character | null> {
+  const [characters, store] = await Promise.all([getMyCharacters(), cookies()]);
+  return pickActiveCharacter(characters, store.get(ACTIVE_CHARACTER_COOKIE)?.value);
 }
 
 export { VOCATION_LABELS as VOCATION_LABEL } from "./labels";
